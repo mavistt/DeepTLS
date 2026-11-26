@@ -19,6 +19,10 @@ Completed gates:
   centers, so it is not reused as the RGB sampling universe.
 - Phase 4: annotation-centered raw-WSI RGB tile manifest and explicit crop/pad
   reader. Tile size and padding are experimental settings, not paper claims.
+- Phase 5: official torchvision Mask R-CNN compatibility smoke. The
+  `maskrcnn_resnet50_fpn_v2` model accepted one raw RGB tile and the preserved
+  TLS Polygon targets for loss forward, one backward pass, and eval forward;
+  no weights were downloaded and no parameters were updated.
 
 Phase 4 entry point:
 
@@ -29,4 +33,15 @@ scripts/deeptls/build_rgb_tile_manifest.py
 Generated reports and manifests are under `reports/deeptls/` and
 `data/manifests/deeptls/`. Cell Mask R-CNN supervision remains incomplete until
 an independently verified cell-level annotation source is found.
+
+Phase 5 entry point:
+
+```text
+scripts/deeptls/smoke_maskrcnn.py
+```
+
+The smoke report is `reports/deeptls/phase5_maskrcnn_smoke.md` and its machine-
+readable companion is `reports/deeptls/phase5_maskrcnn_smoke.json`. This does
+not establish the paper's undisclosed training recipe, pretrained weights,
+Swin/SENet fusion, or reported accuracy.
 

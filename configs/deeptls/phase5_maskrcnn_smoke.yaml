@@ -1,0 +1,20 @@
+# Phase 5 official torchvision Mask R-CNN compatibility smoke test.
+# This is not a training recipe and does not claim to reproduce undisclosed
+# paper parameters or pretrained weights.
+task: tls_instance_segmentation_smoke
+model: torchvision_official_maskrcnn
+requested_variant: resnet50_fpn_v2
+weights: null
+weights_backbone: null
+num_classes: 3
+class_mapping:
+  0: background
+  1: Primary TLS
+  2: Secondary TLS
+resize_min_size: 256
+resize_max_size: 256
+device: auto
+backward_once: true
+cell_ground_truth: NOT_FOUND
+paper_matched_architecture: NOT_ESTABLISHED
+

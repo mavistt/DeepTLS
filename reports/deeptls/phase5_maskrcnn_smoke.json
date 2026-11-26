@@ -1,0 +1,67 @@
+{
+  "status": "PASS_WITH_LIMITATION",
+  "task": "TLS instance segmentation smoke",
+  "paper_matched_architecture": "NOT_ESTABLISHED",
+  "cell_mask_rcnn": "BLOCKED_NOT_FOUND_CELL_GT",
+  "torchvision_constructor": "maskrcnn_resnet50_fpn_v2",
+  "requested_variant": "resnet50_fpn_v2",
+  "resolved_variant": "resnet50_fpn_v2",
+  "model_class": "torchvision.models.detection.mask_rcnn.MaskRCNN",
+  "weights": null,
+  "weights_backbone": null,
+  "weights_downloaded": false,
+  "num_classes": 3,
+  "device": "cuda:0",
+  "torch_version": "2.3.0+cu121",
+  "torchvision_version": "0.18.0+cu121",
+  "tile_id": "PA2018767-11-12__x109724__y70770__s1024",
+  "wsi_id": "PA2018767-11-12",
+  "split_v2": "test",
+  "raw_wsi": "/data2/lyt/TLS_Detection_Starter/outputs/prepath/full/labeled_wsi_links/PA2018767-11-12.svs",
+  "image_shape_chw": [
+    3,
+    1024,
+    1024
+  ],
+  "resize_min_size": 256,
+  "resize_max_size": 256,
+  "target_instance_count": 1,
+  "target_class_ids": [
+    1
+  ],
+  "target_instance_ids": [
+    "PA2018767-11-12::Primary TLS.xml::5"
+  ],
+  "padding": {
+    "pad_left": 0,
+    "pad_top": 0,
+    "pad_right": 0,
+    "pad_bottom": 0,
+    "visible_width": 1024,
+    "visible_height": 1024
+  },
+  "losses": {
+    "loss_classifier": 0.9835575819015503,
+    "loss_box_reg": 0.002832463476806879,
+    "loss_mask": 3.05648136138916,
+    "loss_objectness": 0.6924052834510803,
+    "loss_rpn_box_reg": 0.0010551477316766977
+  },
+  "loss_total": 4.736331939697266,
+  "backward_once": true,
+  "backward_seconds": 18.224529593251646,
+  "prediction_keys": [
+    "boxes",
+    "labels",
+    "masks",
+    "scores"
+  ],
+  "prediction_count": 10,
+  "cuda_peak_memory_mb": 596.369140625,
+  "notes": [
+    "This is a compatibility smoke test, not a training run or paper reproduction result.",
+    "No model weights were downloaded; the model is randomly initialized.",
+    "TLS polygons come from the audited XML-derived clipped target map.",
+    "Cell-level GT was not found, so Cell Mask R-CNN is not executed."
+  ]
+}
