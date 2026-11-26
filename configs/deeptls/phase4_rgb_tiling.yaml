@@ -1,0 +1,12 @@
+# DeepTLS Phase 4 experimental RGB tile plan.
+# These values are not claimed to be paper-disclosed parameters.
+tile_plan: annotation_centered_raw_wsi
+tile_size_level0: 1024
+pad_mode: constant
+pad_value: 255
+sampling: one_centered_tile_per_unique_origin
+legacy_h5_grid_used: false
+coordinate_frame: level0_upper_left
+polygon_policy: preserve_points_translate_and_flag_boundary_crossing
+cell_ground_truth: NOT_FOUND
+
