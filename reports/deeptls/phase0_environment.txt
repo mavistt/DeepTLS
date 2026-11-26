@@ -1,0 +1,57 @@
+TLS / DeepTLS Phase 0 Environment Read-only Audit
+Audit date: 2026-11-26 (Asia/Shanghai)
+Remote host: jhcpu4
+Remote project: /data2/lyt/TLS_Detection_Starter
+Scope: read-only inspection; no dependency installation, model download, training, branch switch, commit, push, or source/data/config/checkpoint modification.
+
+Python and packages from /data2/lyt/TLS_Detection_Starter/.venv/bin/python:
+Python: 3.10.12
+PyTorch: 2.3.0+cu121
+Torchvision: 0.18.0+cu121
+torch.version.cuda: 12.1
+torch.cuda.is_available: True
+torch.cuda.device_count: 8
+OpenSlide library: 3.4.1
+openslide-python: 1.2.0
+cuCIM: NOT FOUND (ModuleNotFoundError)
+Detectron2: NOT FOUND (ModuleNotFoundError)
+timm: 1.0.15
+h5py: 3.8.0
+Pillow: 11.2.1
+NumPy: 1.25.2
+pandas: 1.5.3
+scikit-learn: 1.7.2
+opencv-python/cv2: 4.7.0
+lxml: NOT FOUND (ModuleNotFoundError)
+transformers: import emitted a compatibility warning because installed PyTorch 2.3 is below the package warning threshold; exact transformers version was not used as a gate.
+
+GPU inventory from nvidia-smi:
+Driver: 580.178.04
+GPU 0: NVIDIA GeForce RTX 3090, 25296044032 bytes total, 14793 MiB free at audit
+GPU 1: NVIDIA GeForce RTX 3090, 25296044032 bytes total, 13149 MiB free at audit
+GPU 2: NVIDIA GeForce RTX 3090, 25296044032 bytes total, 13175 MiB free at audit
+GPU 3: NVIDIA GeForce RTX 3090, 25296044032 bytes total, 11687 MiB free at audit
+GPU 4: NVIDIA GeForce RTX 3090, 25296044032 bytes total, 11741 MiB free at audit
+GPU 5: NVIDIA GeForce RTX 3090, 25296044032 bytes total, 12905 MiB free at audit
+GPU 6: NVIDIA GeForce RTX 3090, 25296044032 bytes total, 7101 MiB free at audit
+GPU 7: NVIDIA GeForce RTX 3090, 25296044032 bytes total, 9212 MiB free at audit
+
+Constructor-only model support probes; no pretrained weights were downloaded:
+Torchvision Mask R-CNN with weights=None and weights_backbone=None: PASS
+  class: torchvision.models.detection.mask_rcnn.MaskRCNN
+  parameter count: 44,454,513
+  RPN / ROI heads / mask head: present
+Torchvision Swin-T with weights=None: PASS
+  class: torchvision.models.swin_transformer.SwinTransformer
+  parameter count: 28,288,354
+timm swin_tiny_patch4_window7_224 with pretrained=False: PASS
+timm senet154 with pretrained=False: PASS
+Repository-level official Microsoft Swin implementation: NOT FOUND
+Repository-level Mask R-CNN implementation or cell-mask ground truth/checkpoint: NOT FOUND
+Repository-level SENet fusion implementation: NOT FOUND
+
+Runtime/process notes:
+No active process whose command line contained /data2/lyt/TLS_Detection_Starter was found at the audit checkpoint.
+Other users' processes were visible on the host and account for varying GPU free memory; they were not started by this audit.
+
+The environment supports constructing official torchvision Mask R-CNN and Swin modules, but this does not establish that the complete DeepTLS pipeline, RGB WSI input path, cell-mask annotations, pretrained weights, or paper-matched training configuration is available.
