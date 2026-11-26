@@ -1,0 +1,50 @@
+{
+  "generated_at_utc": "2026-11-26T11:29:35.552081+00:00",
+  "status": "PASS_WITH_LIMITATION",
+  "old_root_read_only": "/data2/lyt/TLS_Detection_Starter",
+  "deeptls_root": "/data2/lyt/TLS_Detection_Starter/DeepTLS",
+  "tile_plan": "annotation_centered_raw_wsi",
+  "tile_size_level0": 8192,
+  "pad_value": 255,
+  "parameters_are_paper_disclosed": false,
+  "parameter_note": "Tile size and pad value are explicit experimental choices, not recovered paper parameters.",
+  "wsi_count": 281,
+  "annotation_count": 2878,
+  "tile_count": 2877,
+  "annotation_map_count": 2878,
+  "annotation_instance_set_match": true,
+  "split_tile_counts": {
+    "train": 2047,
+    "val": 549,
+    "test": 281
+  },
+  "split_annotation_instance_counts": {
+    "train": 2048,
+    "val": 549,
+    "test": 281
+  },
+  "tile_anchor_policy_counts": {
+    "bbox_center": 2877
+  },
+  "polygon_boundary_crossing_annotation_count": 126,
+  "center_coverage_fraction": 1.0,
+  "legacy_h5_grid_used": false,
+  "sample_requested_count": 0,
+  "sample_success_count": 1,
+  "sample_failure_count": 0,
+  "hard_fail": [],
+  "limitations": [
+    "This manifest is positive/annotation-centered only; it is not a full negative/tissue grid and is not yet a complete detector training sampler.",
+    "Tile size, pad value, and annotation-centered sampling are experimental choices because the paper does not disclose the complete tiling protocol.",
+    "Polygon points are preserved and translated; polygons crossing tile boundaries are flagged but not clipped until the mask-target builder is validated.",
+    "Cell-level ground truth is NOT FOUND, so Cell Mask R-CNN training remains incomplete."
+  ],
+  "tile_manifest_sha256": "8df4e3540419a5e18388275942acead0cc95b903517840383fa6ff77ef2e1689",
+  "annotation_manifest_sha256": "aada8c527ea5e768b7ca28fd10ebdb7151ddeec5c74917c37be297feb5348ec3",
+  "outputs": [
+    "/data2/lyt/TLS_Detection_Starter/DeepTLS/data/manifests/deeptls/deeptls_rgb_tile_s8192_manifest.csv",
+    "/data2/lyt/TLS_Detection_Starter/DeepTLS/data/manifests/deeptls/deeptls_rgb_tile_s8192_annotation_map.csv",
+    "/data2/lyt/TLS_Detection_Starter/DeepTLS/reports/deeptls/phase4_s8192_rgb_tile_samples.csv",
+    "/data2/lyt/TLS_Detection_Starter/DeepTLS/reports/deeptls/phase4_s8192_rgb_tile_samples"
+  ]
+}

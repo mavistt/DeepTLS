@@ -1,0 +1,87 @@
+{
+  "status": "PASS",
+  "coordinate_frame": "level0_upper_left",
+  "annotation_count": 2878,
+  "candidate_sizes": [
+    {
+      "tile_size_level0": 1024,
+      "annotation_count": 2878,
+      "whole_bbox_count": 139,
+      "whole_bbox_fraction": 0.04829742876997915,
+      "whole_bbox_by_split": {
+        "train": 99,
+        "val": 18,
+        "test": 22
+      },
+      "whole_bbox_by_class": {
+        "Primary TLS": 136,
+        "Secondary TLS": 3
+      }
+    },
+    {
+      "tile_size_level0": 2048,
+      "annotation_count": 2878,
+      "whole_bbox_count": 1138,
+      "whole_bbox_fraction": 0.3954134815844336,
+      "whole_bbox_by_split": {
+        "train": 753,
+        "val": 224,
+        "test": 161
+      },
+      "whole_bbox_by_class": {
+        "Primary TLS": 1064,
+        "Secondary TLS": 74
+      }
+    },
+    {
+      "tile_size_level0": 4096,
+      "annotation_count": 2878,
+      "whole_bbox_count": 2128,
+      "whole_bbox_fraction": 0.7394023627519111,
+      "whole_bbox_by_split": {
+        "train": 1479,
+        "val": 405,
+        "test": 244
+      },
+      "whole_bbox_by_class": {
+        "Primary TLS": 1833,
+        "Secondary TLS": 295
+      }
+    },
+    {
+      "tile_size_level0": 8192,
+      "annotation_count": 2878,
+      "whole_bbox_count": 2752,
+      "whole_bbox_fraction": 0.9562195969423211,
+      "whole_bbox_by_split": {
+        "train": 1947,
+        "val": 528,
+        "test": 277
+      },
+      "whole_bbox_by_class": {
+        "Primary TLS": 2140,
+        "Secondary TLS": 612
+      }
+    },
+    {
+      "tile_size_level0": 16384,
+      "annotation_count": 2878,
+      "whole_bbox_count": 2871,
+      "whole_bbox_fraction": 0.9975677553856845,
+      "whole_bbox_by_split": {
+        "train": 2042,
+        "val": 549,
+        "test": 280
+      },
+      "whole_bbox_by_class": {
+        "Primary TLS": 2176,
+        "Secondary TLS": 695
+      }
+    }
+  ],
+  "notes": [
+    "Whole-bbox coverage is a planning diagnostic, not a new label or final tile policy.",
+    "The current 1024 plan intentionally preserves and clips crossing polygons; this report quantifies the consequence.",
+    "Patient-level metadata remains unavailable in the audited source and is not inferred here."
+  ]
+}

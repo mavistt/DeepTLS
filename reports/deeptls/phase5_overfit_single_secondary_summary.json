@@ -1,0 +1,60 @@
+{
+  "status": "PASS_WITH_LIMITATION",
+  "gate": "phase5_overfit_sanity",
+  "split": "train_only",
+  "wsi_id": "1",
+  "tile_count": 1,
+  "tile_ids": [
+    "1__x8663__y24850__s1024"
+  ],
+  "steps": 128,
+  "seed": 20261126,
+  "device": "cuda:0",
+  "torch_version": "2.3.0+cu121",
+  "torchvision_version": "0.18.0+cu121",
+  "constructor": "maskrcnn_resnet50_fpn_v2",
+  "resolved_variant": "resnet50_fpn_v2",
+  "weights_downloaded": false,
+  "optimizer_step": true,
+  "learning_rate": 0.005,
+  "resize_min_size": 128,
+  "resize_max_size": 128,
+  "initial_loss": 4.961215972900391,
+  "final_window_mean_loss": 0.1065892344340682,
+  "loss_drop_ratio": 0.9785155020429891,
+  "loss_pass": true,
+  "recovery": {
+    "instances": [
+      {
+        "tile_id": "1__x8663__y24850__s1024",
+        "instance_id": "1::Secondary TLS.xml::3",
+        "class_id": 2,
+        "best_score": 0.9958139061927795,
+        "best_box_iou": 0.9644441838452664,
+        "best_mask_iou": 0.960503399725912,
+        "recovered_at_mask_iou_0.5": true
+      }
+    ],
+    "instance_count": 1,
+    "recovered_count": 1,
+    "recovery_rate_mask_iou_0.5": 1.0,
+    "recovery_by_class": {
+      "2": {
+        "instance_count": 1,
+        "recovered_count": 1
+      }
+    },
+    "score_threshold": 0.5
+  },
+  "recovery_pass": true,
+  "elapsed_seconds": 39.04405150935054,
+  "cuda_peak_memory_mb": 739.40869140625,
+  "cell_mask_rcnn": "BLOCKED_NOT_FOUND_CELL_GT",
+  "paper_matched_architecture": "NOT_ESTABLISHED",
+  "notes": [
+    "This is a train-only positive-tile overfit sanity test, not a pilot or generalization result.",
+    "The current manifest does not contain a validated negative/unlabeled sampling universe.",
+    "No pretrained weights were downloaded; model initialization is random.",
+    "The reported model is official torchvision Mask R-CNN, not a paper-matched DeepTLS implementation."
+  ]
+}

@@ -16,6 +16,8 @@ def build_maskrcnn(
     variant: str = "resnet50_fpn_v2",
     min_size: int = 256,
     max_size: int = 256,
+    weights: Any = None,
+    weights_backbone: Any = None,
     **kwargs: Any,
 ):
     """Build an official torchvision Mask R-CNN without pretrained weights.
@@ -54,13 +56,27 @@ def build_maskrcnn(
     if constructor is None:
         raise RuntimeError("torchvision exposes no supported Mask R-CNN constructor")
 
-    model = constructor(
-        weights=None,
-        weights_backbone=None,
-        num_classes=int(num_classes),
-        min_size=int(min_size),
-        max_size=int(max_size),
+    constructor_kwargs = {
+        "weights": weights,
+        "weights_backbone": weights_backbone,
+        "min_size": int(min_size),
+        "max_size": int(max_size),
         **kwargs,
-    )
+    }
+    if weights is None:
+        constructor_kwargs["num_classes"] = int(num_classes)
+        model = constructor(**constructor_kwargs)
+    else:
+        # torchvision's COCO enum fixes the constructor to 91 categories. Load
+        # that official checkpoint first, then replace only the task-specific
+        # box/mask predictors with randomly initialized 3-class heads.
+        model = constructor(**constructor_kwargs)
+        from torchvision.models.detection.faster_rcnn import FastRCNNPredictor
+        from torchvision.models.detection.mask_rcnn import MaskRCNNPredictor
+
+        box_in_features = model.roi_heads.box_predictor.cls_score.in_features
+        model.roi_heads.box_predictor = FastRCNNPredictor(box_in_features, int(num_classes))
+        mask_in_channels = model.roi_heads.mask_predictor.conv5_mask.in_channels
+        model.roi_heads.mask_predictor = MaskRCNNPredictor(mask_in_channels, 256, int(num_classes))
     return model, resolved_variant, constructor_name
 

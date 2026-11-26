@@ -15,6 +15,7 @@
   "torch_version": "2.3.0+cu121",
   "torchvision_version": "0.18.0+cu121",
   "tile_id": "PA2018767-11-12__x109724__y70770__s1024",
+  "input_prefix": "deeptls_rgb_tile",
   "wsi_id": "PA2018767-11-12",
   "split_v2": "test",
   "raw_wsi": "/data2/lyt/TLS_Detection_Starter/outputs/prepath/full/labeled_wsi_links/PA2018767-11-12.svs",
@@ -41,15 +42,15 @@
     "visible_height": 1024
   },
   "losses": {
-    "loss_classifier": 0.9835575819015503,
-    "loss_box_reg": 0.002832463476806879,
-    "loss_mask": 3.05648136138916,
-    "loss_objectness": 0.6924052834510803,
-    "loss_rpn_box_reg": 0.0010551477316766977
+    "loss_classifier": 1.164941668510437,
+    "loss_box_reg": 0.008825846016407013,
+    "loss_mask": 2.1996021270751953,
+    "loss_objectness": 0.6874209046363831,
+    "loss_rpn_box_reg": 0.0012300898088142276
   },
-  "loss_total": 4.736331939697266,
+  "loss_total": 4.062020778656006,
   "backward_once": true,
-  "backward_seconds": 18.224529593251646,
+  "backward_seconds": 13.350900454446673,
   "prediction_keys": [
     "boxes",
     "labels",

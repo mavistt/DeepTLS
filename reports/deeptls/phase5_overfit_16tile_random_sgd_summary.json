@@ -1,0 +1,225 @@
+{
+  "status": "FAIL_OVERFIT_SANITY",
+  "gate": "phase5_overfit_sanity",
+  "split": "train_only",
+  "wsi_id": "PA2235921-13-14",
+  "tile_count": 16,
+  "tile_ids": [
+    "PA2235921-13-14__x102435__y203510__s1024",
+    "PA2235921-13-14__x103974__y54062__s1024",
+    "PA2235921-13-14__x104276__y68787__s1024",
+    "PA2235921-13-14__x10495__y150766__s1024",
+    "PA2235921-13-14__x107229__y176648__s1024",
+    "PA2235921-13-14__x110187__y200645__s1024",
+    "PA2235921-13-14__x110904__y207132__s1024",
+    "PA2235921-13-14__x111555__y185907__s1024",
+    "PA2235921-13-14__x112394__y54971__s1024",
+    "PA2235921-13-14__x113652__y193113__s1024",
+    "PA2235921-13-14__x114105__y69503__s1024",
+    "PA2235921-13-14__x121127__y184563__s1024",
+    "PA2235921-13-14__x121883__y77536__s1024",
+    "PA2235921-13-14__x123144__y212947__s1024",
+    "PA2235921-13-14__x133947__y162235__s1024",
+    "PA2235921-13-14__x146367__y167434__s1024"
+  ],
+  "input_prefix": "deeptls_rgb_tile",
+  "tile_size_level0": 1024,
+  "preloaded_in_memory": true,
+  "steps": 64,
+  "seed": 20261126,
+  "device": "cuda:0",
+  "torch_version": "2.3.0+cu121",
+  "torchvision_version": "0.18.0+cu121",
+  "constructor": "maskrcnn_resnet50_fpn_v2",
+  "resolved_variant": "resnet50_fpn_v2",
+  "weights_downloaded": false,
+  "weights_requested": false,
+  "weights_url": null,
+  "weights_path": null,
+  "weights_sha256": null,
+  "newly_initialized_layers": [
+    "all_model_parameters"
+  ],
+  "optimizer_step": true,
+  "optimizer": "sgd",
+  "learning_rate": 0.005,
+  "resize_min_size": 128,
+  "resize_max_size": 128,
+  "initial_loss": 3.343472957611084,
+  "final_window_mean_loss": 1.2525250762701035,
+  "loss_drop_ratio": 0.6253820227799796,
+  "loss_pass": true,
+  "recovery": {
+    "instances": [
+      {
+        "tile_id": "PA2235921-13-14__x102435__y203510__s1024",
+        "instance_id": "PA2235921-13-14::Primary TLS.xml::3",
+        "class_id": 1,
+        "best_score": 0.0,
+        "best_box_iou": 0.0,
+        "best_mask_iou": 0.0,
+        "recovered_at_mask_iou_0.5": false
+      },
+      {
+        "tile_id": "PA2235921-13-14__x103974__y54062__s1024",
+        "instance_id": "PA2235921-13-14::Primary TLS.xml::37",
+        "class_id": 1,
+        "best_score": 0.0,
+        "best_box_iou": 0.0,
+        "best_mask_iou": 0.0,
+        "recovered_at_mask_iou_0.5": false
+      },
+      {
+        "tile_id": "PA2235921-13-14__x104276__y68787__s1024",
+        "instance_id": "PA2235921-13-14::Primary TLS.xml::16",
+        "class_id": 1,
+        "best_score": 0.0,
+        "best_box_iou": 0.0,
+        "best_mask_iou": 0.0,
+        "recovered_at_mask_iou_0.5": false
+      },
+      {
+        "tile_id": "PA2235921-13-14__x10495__y150766__s1024",
+        "instance_id": "PA2235921-13-14::Primary TLS.xml::30",
+        "class_id": 1,
+        "best_score": 0.0,
+        "best_box_iou": 0.0,
+        "best_mask_iou": 0.0,
+        "recovered_at_mask_iou_0.5": false
+      },
+      {
+        "tile_id": "PA2235921-13-14__x107229__y176648__s1024",
+        "instance_id": "PA2235921-13-14::Secondary TLS.xml::4",
+        "class_id": 2,
+        "best_score": 0.7723853588104248,
+        "best_box_iou": 0.20283149091242797,
+        "best_mask_iou": 0.1814215389760159,
+        "recovered_at_mask_iou_0.5": false
+      },
+      {
+        "tile_id": "PA2235921-13-14__x110187__y200645__s1024",
+        "instance_id": "PA2235921-13-14::Secondary TLS.xml::2",
+        "class_id": 2,
+        "best_score": 0.0,
+        "best_box_iou": 0.0,
+        "best_mask_iou": 0.0,
+        "recovered_at_mask_iou_0.5": false
+      },
+      {
+        "tile_id": "PA2235921-13-14__x110904__y207132__s1024",
+        "instance_id": "PA2235921-13-14::Secondary TLS.xml::18",
+        "class_id": 2,
+        "best_score": 0.0,
+        "best_box_iou": 0.0,
+        "best_mask_iou": 0.0,
+        "recovered_at_mask_iou_0.5": false
+      },
+      {
+        "tile_id": "PA2235921-13-14__x111555__y185907__s1024",
+        "instance_id": "PA2235921-13-14::Secondary TLS.xml::3",
+        "class_id": 2,
+        "best_score": 0.0,
+        "best_box_iou": 0.0,
+        "best_mask_iou": 0.0,
+        "recovered_at_mask_iou_0.5": false
+      },
+      {
+        "tile_id": "PA2235921-13-14__x112394__y54971__s1024",
+        "instance_id": "PA2235921-13-14::Primary TLS.xml::36",
+        "class_id": 1,
+        "best_score": 0.0,
+        "best_box_iou": 0.0,
+        "best_mask_iou": 0.0,
+        "recovered_at_mask_iou_0.5": false
+      },
+      {
+        "tile_id": "PA2235921-13-14__x113652__y193113__s1024",
+        "instance_id": "PA2235921-13-14::Primary TLS.xml::4",
+        "class_id": 1,
+        "best_score": 0.0,
+        "best_box_iou": 0.0,
+        "best_mask_iou": 0.0,
+        "recovered_at_mask_iou_0.5": false
+      },
+      {
+        "tile_id": "PA2235921-13-14__x114105__y69503__s1024",
+        "instance_id": "PA2235921-13-14::Primary TLS.xml::17",
+        "class_id": 1,
+        "best_score": 0.0,
+        "best_box_iou": 0.0,
+        "best_mask_iou": 0.0,
+        "recovered_at_mask_iou_0.5": false
+      },
+      {
+        "tile_id": "PA2235921-13-14__x121127__y184563__s1024",
+        "instance_id": "PA2235921-13-14::Primary TLS.xml::5",
+        "class_id": 1,
+        "best_score": 0.8525345325469971,
+        "best_box_iou": 0.7268783748149872,
+        "best_mask_iou": 0.7505969597762344,
+        "recovered_at_mask_iou_0.5": true
+      },
+      {
+        "tile_id": "PA2235921-13-14__x121883__y77536__s1024",
+        "instance_id": "PA2235921-13-14::Secondary TLS.xml::7",
+        "class_id": 2,
+        "best_score": 0.0,
+        "best_box_iou": 0.0,
+        "best_mask_iou": 0.0,
+        "recovered_at_mask_iou_0.5": false
+      },
+      {
+        "tile_id": "PA2235921-13-14__x123144__y212947__s1024",
+        "instance_id": "PA2235921-13-14::Secondary TLS.xml::19",
+        "class_id": 2,
+        "best_score": 0.0,
+        "best_box_iou": 0.0,
+        "best_mask_iou": 0.0,
+        "recovered_at_mask_iou_0.5": false
+      },
+      {
+        "tile_id": "PA2235921-13-14__x133947__y162235__s1024",
+        "instance_id": "PA2235921-13-14::Secondary TLS.xml::5",
+        "class_id": 2,
+        "best_score": 0.0,
+        "best_box_iou": 0.0,
+        "best_mask_iou": 0.0,
+        "recovered_at_mask_iou_0.5": false
+      },
+      {
+        "tile_id": "PA2235921-13-14__x146367__y167434__s1024",
+        "instance_id": "PA2235921-13-14::Primary TLS.xml::6",
+        "class_id": 1,
+        "best_score": 0.0,
+        "best_box_iou": 0.0,
+        "best_mask_iou": 0.0,
+        "recovered_at_mask_iou_0.5": false
+      }
+    ],
+    "instance_count": 16,
+    "recovered_count": 1,
+    "recovery_rate_mask_iou_0.5": 0.0625,
+    "recovery_by_class": {
+      "1": {
+        "instance_count": 9,
+        "recovered_count": 1
+      },
+      "2": {
+        "instance_count": 7,
+        "recovered_count": 0
+      }
+    },
+    "score_threshold": 0.5
+  },
+  "recovery_pass": false,
+  "elapsed_seconds": 31.74200039729476,
+  "cuda_peak_memory_mb": 746.0810546875,
+  "cell_mask_rcnn": "BLOCKED_NOT_FOUND_CELL_GT",
+  "paper_matched_architecture": "NOT_ESTABLISHED",
+  "notes": [
+    "This is a train-only positive-tile overfit sanity test, not a pilot or generalization result.",
+    "The current manifest does not contain a validated negative/unlabeled sampling universe.",
+    "No pretrained weights were downloaded; model initialization is random.",
+    "The reported model is official torchvision Mask R-CNN, not a paper-matched DeepTLS implementation."
+  ]
+}

@@ -19,10 +19,14 @@ Completed gates:
   centers, so it is not reused as the RGB sampling universe.
 - Phase 4: annotation-centered raw-WSI RGB tile manifest and explicit crop/pad
   reader. Tile size and padding are experimental settings, not paper claims.
-- Phase 5: official torchvision Mask R-CNN compatibility smoke. The
-  `maskrcnn_resnet50_fpn_v2` model accepted one raw RGB tile and the preserved
-  TLS Polygon targets for loss forward, one backward pass, and eval forward;
-  no weights were downloaded and no parameters were updated.
+- Phase 4 follow-up: candidate tile-size coverage shows 1024-level0 tiles keep
+  only 4.83% of TLS bboxes whole, while 8192-level0 keeps 95.62%. An isolated
+  8192 manifest/target map is generated without overwriting the 1024 baseline.
+- Phase 5: official torchvision `maskrcnn_resnet50_fpn_v2` smoke passes on both
+  1024 and 8192 raw RGB inputs. The optimizer/data-loader overfit gate is not
+  fully passed yet: a single Secondary TLS tile recovers, but the 16-tile
+  multi-instance run still misses all Secondary instances. This is recorded as
+  a diagnostic failure, not silently promoted to a pilot result.
 
 Phase 4 entry point:
 
@@ -42,6 +46,12 @@ scripts/deeptls/smoke_maskrcnn.py
 
 The smoke report is `reports/deeptls/phase5_maskrcnn_smoke.md` and its machine-
 readable companion is `reports/deeptls/phase5_maskrcnn_smoke.json`. This does
-not establish the paper's undisclosed training recipe, pretrained weights,
-Swin/SENet fusion, or reported accuracy.
+not establish the paper's undisclosed training recipe, Swin/SENet fusion, or
+reported accuracy. The official COCO checkpoint used in the overfit diagnostic
+is recorded with URL and SHA256 in the corresponding `phase5_overfit_*` report;
+only the TLS box/mask heads were newly initialized.
+
+Phase 6 has not started: the full pilot remains gated on a stable multi-tile
+overfit and a finalized positive/negative sampling policy. Cell-level GT is
+still `NOT FOUND`, so Cell Mask R-CNN remains blocked.
 

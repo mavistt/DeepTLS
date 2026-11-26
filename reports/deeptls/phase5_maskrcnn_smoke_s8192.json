@@ -1,0 +1,68 @@
+{
+  "status": "PASS_WITH_LIMITATION",
+  "task": "TLS instance segmentation smoke",
+  "paper_matched_architecture": "NOT_ESTABLISHED",
+  "cell_mask_rcnn": "BLOCKED_NOT_FOUND_CELL_GT",
+  "torchvision_constructor": "maskrcnn_resnet50_fpn_v2",
+  "requested_variant": "resnet50_fpn_v2",
+  "resolved_variant": "resnet50_fpn_v2",
+  "model_class": "torchvision.models.detection.mask_rcnn.MaskRCNN",
+  "weights": null,
+  "weights_backbone": null,
+  "weights_downloaded": false,
+  "num_classes": 3,
+  "device": "cuda:0",
+  "torch_version": "2.3.0+cu121",
+  "torchvision_version": "0.18.0+cu121",
+  "tile_id": "PA2018767-11-12__x106140__y67186__s8192",
+  "input_prefix": "deeptls_rgb_tile_s8192",
+  "wsi_id": "PA2018767-11-12",
+  "split_v2": "test",
+  "raw_wsi": "/data2/lyt/TLS_Detection_Starter/outputs/prepath/full/labeled_wsi_links/PA2018767-11-12.svs",
+  "image_shape_chw": [
+    3,
+    8192,
+    8192
+  ],
+  "resize_min_size": 128,
+  "resize_max_size": 128,
+  "target_instance_count": 1,
+  "target_class_ids": [
+    1
+  ],
+  "target_instance_ids": [
+    "PA2018767-11-12::Primary TLS.xml::5"
+  ],
+  "padding": {
+    "pad_left": 0,
+    "pad_top": 0,
+    "pad_right": 0,
+    "pad_bottom": 0,
+    "visible_width": 8192,
+    "visible_height": 8192
+  },
+  "losses": {
+    "loss_classifier": 1.270766258239746,
+    "loss_box_reg": 0.004342537838965654,
+    "loss_mask": 1.5881826877593994,
+    "loss_objectness": 0.6951485276222229,
+    "loss_rpn_box_reg": 0.051021259278059006
+  },
+  "loss_total": 3.6094613075256348,
+  "backward_once": true,
+  "backward_seconds": 18.09467215463519,
+  "prediction_keys": [
+    "boxes",
+    "labels",
+    "masks",
+    "scores"
+  ],
+  "prediction_count": 10,
+  "cuda_peak_memory_mb": 6326.50244140625,
+  "notes": [
+    "This is a compatibility smoke test, not a training run or paper reproduction result.",
+    "No model weights were downloaded; the model is randomly initialized.",
+    "TLS polygons come from the audited XML-derived clipped target map.",
+    "Cell-level GT was not found, so Cell Mask R-CNN is not executed."
+  ]
+}

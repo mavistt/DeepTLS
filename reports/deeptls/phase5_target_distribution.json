@@ -1,0 +1,206 @@
+{
+  "status": "PASS",
+  "all": {
+    "row_count": 2878,
+    "class_counts": {
+      "Primary TLS": 2179,
+      "Secondary TLS": 699
+    },
+    "by_class": {
+      "Primary TLS": {
+        "count": 2179,
+        "width_min": 335.0,
+        "width_median": 1024.0,
+        "width_max": 1024.0,
+        "height_min": 293.0,
+        "height_median": 1024.0,
+        "height_max": 1024.0,
+        "bbox_area_median": 1008640.0,
+        "polygon_area_median": 697762.8769230769,
+        "boundary_crossing_count": 2043
+      },
+      "Secondary TLS": {
+        "count": 699,
+        "width_min": 219.4516129032258,
+        "width_median": 1024.0,
+        "width_max": 1024.0,
+        "height_min": 124.0408163265306,
+        "height_median": 834.4237288135594,
+        "height_max": 1024.0,
+        "bbox_area_median": 726321.0212765958,
+        "polygon_area_median": 504866.0,
+        "boundary_crossing_count": 696
+      }
+    }
+  },
+  "all_original": {
+    "row_count": 2878,
+    "class_counts": {
+      "Primary TLS": 2179,
+      "Secondary TLS": 699
+    },
+    "by_class": {
+      "Primary TLS": {
+        "count": 2179,
+        "width_min": 412.0,
+        "width_median": 1761.0,
+        "width_max": 18195.0,
+        "height_min": 330.0,
+        "height_median": 1756.0,
+        "height_max": 13325.0,
+        "bbox_area_median": 2997876.0,
+        "polygon_area_median": 1815210.0,
+        "boundary_crossing_count": 2043
+      },
+      "Secondary TLS": {
+        "count": 699,
+        "width_min": 668.0,
+        "width_median": 3883.0,
+        "width_max": 17562.0,
+        "height_min": 644.0,
+        "height_median": 3734.0,
+        "height_max": 16585.0,
+        "bbox_area_median": 14873963.0,
+        "polygon_area_median": 9457000.0,
+        "boundary_crossing_count": 696
+      }
+    }
+  },
+  "train": {
+    "row_count": 2048,
+    "class_counts": {
+      "Primary TLS": 1555,
+      "Secondary TLS": 493
+    },
+    "by_class": {
+      "Primary TLS": {
+        "count": 1555,
+        "width_min": 335.0,
+        "width_median": 1024.0,
+        "width_max": 1024.0,
+        "height_min": 330.0,
+        "height_median": 1024.0,
+        "height_max": 1024.0,
+        "bbox_area_median": 1011712.0,
+        "polygon_area_median": 698018.1791666666,
+        "boundary_crossing_count": 1458
+      },
+      "Secondary TLS": {
+        "count": 493,
+        "width_min": 219.4516129032258,
+        "width_median": 1024.0,
+        "width_max": 1024.0,
+        "height_min": 417.5,
+        "height_median": 828.3157894736842,
+        "height_max": 1024.0,
+        "bbox_area_median": 723580.0,
+        "polygon_area_median": 504179.3333333334,
+        "boundary_crossing_count": 491
+      }
+    }
+  },
+  "train_original": {
+    "row_count": 2048,
+    "class_counts": {
+      "Primary TLS": 1555,
+      "Secondary TLS": 493
+    },
+    "by_class": {
+      "Primary TLS": {
+        "count": 1555,
+        "width_min": 412.0,
+        "width_median": 1812.0,
+        "width_max": 18195.0,
+        "height_min": 330.0,
+        "height_median": 1800.0,
+        "height_max": 12930.0,
+        "bbox_area_median": 3198820.0,
+        "polygon_area_median": 1956899.0,
+        "boundary_crossing_count": 1458
+      },
+      "Secondary TLS": {
+        "count": 493,
+        "width_min": 754.0,
+        "width_median": 4185.0,
+        "width_max": 17562.0,
+        "height_min": 684.0,
+        "height_median": 4083.0,
+        "height_max": 16585.0,
+        "bbox_area_median": 17248745.0,
+        "polygon_area_median": 11027555.5,
+        "boundary_crossing_count": 491
+      }
+    }
+  },
+  "selected_wsi": "PA2235921-13-14",
+  "selected_wsi_rows": {
+    "row_count": 84,
+    "class_counts": {
+      "Primary TLS": 50,
+      "Secondary TLS": 34
+    },
+    "by_class": {
+      "Primary TLS": {
+        "count": 50,
+        "width_min": 512.0,
+        "width_median": 1024.0,
+        "width_max": 1024.0,
+        "height_min": 512.0,
+        "height_median": 1024.0,
+        "height_max": 1024.0,
+        "bbox_area_median": 1048576.0,
+        "polygon_area_median": 838112.03125,
+        "boundary_crossing_count": 50
+      },
+      "Secondary TLS": {
+        "count": 34,
+        "width_min": 512.0,
+        "width_median": 1024.0,
+        "width_max": 1024.0,
+        "height_min": 512.0,
+        "height_median": 889.5,
+        "height_max": 1024.0,
+        "bbox_area_median": 756084.12,
+        "polygon_area_median": 528996.4666826923,
+        "boundary_crossing_count": 34
+      }
+    }
+  },
+  "selected_wsi_original": {
+    "row_count": 84,
+    "class_counts": {
+      "Primary TLS": 50,
+      "Secondary TLS": 34
+    },
+    "by_class": {
+      "Primary TLS": {
+        "count": 50,
+        "width_min": 1009.0,
+        "width_median": 2827.5,
+        "width_max": 6937.0,
+        "height_min": 798.0,
+        "height_median": 2229.5,
+        "height_max": 6954.0,
+        "bbox_area_median": 5506014.0,
+        "polygon_area_median": 3248996.75,
+        "boundary_crossing_count": 50
+      },
+      "Secondary TLS": {
+        "count": 34,
+        "width_min": 1620.0,
+        "width_median": 4167.0,
+        "width_max": 13940.0,
+        "height_min": 1742.0,
+        "height_median": 4523.5,
+        "height_max": 10716.0,
+        "bbox_area_median": 18042778.5,
+        "polygon_area_median": 11233425.75,
+        "boundary_crossing_count": 34
+      }
+    }
+  },
+  "notes": [
+    "This is a distribution diagnostic; it does not change manifests or labels.",
+    "Target status CLIPPED means the preserved XML polygon crossed the experimental tile boundary."
+  ]
+}

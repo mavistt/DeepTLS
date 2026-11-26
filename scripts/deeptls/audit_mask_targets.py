@@ -39,13 +39,15 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--deeptls-root", type=Path, default=Path("/data2/lyt/TLS_Detection_Starter/DeepTLS"))
     parser.add_argument("--sample-tiles", type=int, default=24)
+    parser.add_argument("--input-prefix", default="deeptls_rgb_tile")
+    parser.add_argument("--report-prefix", default="phase4")
     args = parser.parse_args()
 
     root = args.deeptls_root
     data_root = root / "data/manifests/deeptls"
     report_root = root / "reports/deeptls"
-    tile_rows = read_csv(data_root / "deeptls_rgb_tile_manifest.csv")
-    map_rows = read_csv(data_root / "deeptls_rgb_tile_annotation_map.csv")
+    tile_rows = read_csv(data_root / f"{args.input_prefix}_manifest.csv")
+    map_rows = read_csv(data_root / f"{args.input_prefix}_annotation_map.csv")
     map_by_tile: dict[str, list[dict[str, str]]] = defaultdict(list)
     for row in map_rows:
         map_by_tile[row["tile_id"]].append(row)
@@ -92,7 +94,7 @@ def main() -> int:
         })
 
     sample_ids = [row["tile_id"] for row in sorted(tile_rows, key=lambda item: (item["split_v2"], item["tile_id"]))[: max(0, args.sample_tiles)]]
-    mask_dir = report_root / "phase4_mask_samples"
+    mask_dir = report_root / f"{args.report_prefix}_mask_samples"
     mask_dir.mkdir(parents=True, exist_ok=True)
     for old in mask_dir.glob("*.png"):
         old.unlink()
@@ -122,9 +124,10 @@ def main() -> int:
         "visible_bbox_xmin", "visible_bbox_ymin", "visible_bbox_xmax", "visible_bbox_ymax",
         "visible_polygon_area_px2", "mask_pixels_sample",
     ]
-    target_path = data_root / "deeptls_rgb_tile_target_map.csv"
+    target_path = data_root / f"{args.input_prefix}_target_map.csv"
     write_csv(target_path, targets, fields)
-    write_csv(report_root / "phase4_mask_target_exceptions.csv", exceptions, ["tile_id", "instance_id", "reason"])
+    exception_path = report_root / f"{args.report_prefix}_mask_target_exceptions.csv"
+    write_csv(exception_path, exceptions, ["tile_id", "instance_id", "reason"])
     hard_fail = []
     if len(targets) != len(map_rows):
         hard_fail.append(f"target_row_count:{len(targets)}:{len(map_rows)}")
@@ -149,9 +152,10 @@ def main() -> int:
             "Masks are rasterized on demand for the future detector dataset; this phase does not start training.",
             "Cell-level ground truth remains NOT FOUND.",
         ],
-        "outputs": [str(target_path), str(report_root / "phase4_mask_target_exceptions.csv"), str(mask_dir)],
+        "outputs": [str(target_path), str(exception_path), str(mask_dir)],
     }
-    (report_root / "phase4_mask_target_summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    summary_path = report_root / f"{args.report_prefix}_mask_target_summary.json"
+    (summary_path).write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     report = [
         "# DeepTLS Phase 4 - Polygon Clip / Mask Target Audit",
         "",
@@ -174,15 +178,15 @@ def main() -> int:
         "## Outputs",
         "",
         f"- {target_path}",
-        f"- {report_root / 'phase4_mask_target_summary.json'}",
-        f"- {report_root / 'phase4_mask_target_exceptions.csv'}",
+        f"- {summary_path}",
+        f"- {exception_path}",
         f"- {mask_dir}",
         "",
         "## Conclusion",
         "",
         f"**{status}** - polygon clipping and mask rasterization are validated for the raw-WSI positive tile plan.",
     ]
-    (report_root / "phase4_mask_target_audit.md").write_text("\n".join(report) + "\n", encoding="utf-8")
+    (report_root / f"{args.report_prefix}_mask_target_audit.md").write_text("\n".join(report) + "\n", encoding="utf-8")
     print(json.dumps({"status": status, "targets": len(targets), "statuses": dict(status_counts), "sample_masks": sample_mask_nonempty, "hard_fail": hard_fail}, ensure_ascii=False))
     return 0 if status != "FAIL" else 2
 

@@ -55,6 +55,8 @@ def resolve_path(old_root: Path, row: dict[str, str]) -> Path | None:
 
 
 def sample_tile_ids(tile_rows: list[dict[str, Any]], count: int) -> list[str]:
+    if count <= 0:
+        return []
     selected: list[str] = []
     ordered = sorted(tile_rows, key=lambda row: (row["split_v2"], row["wsi_id"], row["tile_id"]))
     for row in ordered:
@@ -96,6 +98,8 @@ def main() -> int:
     parser.add_argument("--tile-size-level0", type=int, default=1024)
     parser.add_argument("--pad-value", type=int, default=255)
     parser.add_argument("--sample-count", type=int, default=24)
+    parser.add_argument("--output-prefix", default="deeptls_rgb_tile")
+    parser.add_argument("--report-prefix", default="phase4")
     args = parser.parse_args()
     if args.tile_size_level0 <= 0 or not 0 <= args.pad_value <= 255:
         raise SystemExit("tile-size-level0 must be positive and pad-value must be 0..255")
@@ -208,12 +212,12 @@ def main() -> int:
         "center_y_tile", "tile_anchor_policy", "polygon_points_level0_json", "polygon_points_tile_json",
         "polygon_touches_tile_edge", "bbox_intersects_tile",
     ]
-    tile_manifest = data_root / "deeptls_rgb_tile_manifest.csv"
-    annotation_manifest = data_root / "deeptls_rgb_tile_annotation_map.csv"
+    tile_manifest = data_root / f"{args.output_prefix}_manifest.csv"
+    annotation_manifest = data_root / f"{args.output_prefix}_annotation_map.csv"
     write_csv(tile_manifest, tile_rows, tile_fields)
     write_csv(annotation_manifest, annotation_map, map_fields)
 
-    sample_dir = report_root / "phase4_rgb_tile_samples"
+    sample_dir = report_root / f"{args.report_prefix}_rgb_tile_samples"
     sample_dir.mkdir(parents=True, exist_ok=True)
     for old_sample in sample_dir.glob("*.png"):
         old_sample.unlink()
@@ -248,7 +252,8 @@ def main() -> int:
                 sample_results.append({"tile_id": selected, "status": "PASS", "output": str(output), "width": image.width, "height": image.height, **padding})
         except Exception as exc:
             sample_results.append({"tile_id": selected, "status": "FAIL", "error": f"{type(exc).__name__}:{exc}"})
-    write_csv(report_root / "phase4_rgb_tile_samples.csv", sample_results, ["tile_id", "status", "output", "width", "height", "pad_left", "pad_top", "pad_right", "pad_bottom", "visible_width", "visible_height", "error"])
+    sample_csv = report_root / f"{args.report_prefix}_rgb_tile_samples.csv"
+    write_csv(sample_csv, sample_results, ["tile_id", "status", "output", "width", "height", "pad_left", "pad_top", "pad_right", "pad_bottom", "visible_width", "visible_height", "error"])
 
     map_ids = {row["instance_id"] for row in annotation_map}
     expected_ids = {instance_id(row) for row in annotations}
@@ -297,9 +302,10 @@ def main() -> int:
         ],
         "tile_manifest_sha256": hashlib.sha256(tile_manifest.read_bytes()).hexdigest(),
         "annotation_manifest_sha256": hashlib.sha256(annotation_manifest.read_bytes()).hexdigest(),
-        "outputs": [str(tile_manifest), str(annotation_manifest), str(report_root / "phase4_rgb_tile_samples.csv"), str(sample_dir)],
+        "outputs": [str(tile_manifest), str(annotation_manifest), str(sample_csv), str(sample_dir)],
     }
-    (report_root / "phase4_summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    summary_path = report_root / f"{args.report_prefix}_summary.json"
+    (summary_path).write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     report = [
         "# DeepTLS Phase 4 - Raw WSI RGB Tile Plan Audit",
         "",
@@ -336,16 +342,17 @@ def main() -> int:
         "",
         f"- {tile_manifest}",
         f"- {annotation_manifest}",
-        f"- {report_root / 'phase4_summary.json'}",
-        f"- {report_root / 'phase4_rgb_tile_samples.csv'}",
+        f"- {summary_path}",
+        f"- {sample_csv}",
         f"- {sample_dir}",
         "",
         "## Conclusion",
         "",
         f"**{status}** - raw-WSI RGB positive tile planning and instance coverage are validated; negative sampling and mask-target clipping remain later gates.",
     ]
-    (report_root / "phase4_tiling_audit.md").write_text("\n".join(report) + "\n", encoding="utf-8")
-    write_csv(report_root / "phase4_tile_exceptions.csv", exceptions, ["wsi_id", "reason"])
+    report_path = report_root / f"{args.report_prefix}_tiling_audit.md"
+    (report_path).write_text("\n".join(report) + "\n", encoding="utf-8")
+    write_csv(report_root / f"{args.report_prefix}_tile_exceptions.csv", exceptions, ["wsi_id", "reason"])
     print(json.dumps({"status": status, "wsi": len(wsi_rows), "annotations": len(annotations), "tiles": len(tile_rows), "map_rows": len(annotation_map), "samples": summary["sample_success_count"], "exceptions": len(exceptions), "hard_fail": hard_fail}, ensure_ascii=False))
     return 0 if status != "FAIL" else 2
 

@@ -114,6 +114,9 @@ def main() -> int:
     parser.add_argument("--requested-variant", default="resnet50_fpn_v2")
     parser.add_argument("--min-size", type=int, default=256)
     parser.add_argument("--max-size", type=int, default=256)
+    parser.add_argument("--input-prefix", default="deeptls_rgb_tile")
+    parser.add_argument("--sample-report-prefix", default="phase4")
+    parser.add_argument("--report-prefix", default="phase5_maskrcnn_smoke")
     args = parser.parse_args()
 
     import numpy as np
@@ -123,9 +126,10 @@ def main() -> int:
     data_root = args.deeptls_root / "data/manifests/deeptls"
     report_root = args.deeptls_root / "reports/deeptls"
     wsi_rows = {row["wsi_id"]: row for row in read_csv(data_root / "deeptls_wsi_manifest.csv")}
-    tile_rows = read_csv(data_root / "deeptls_rgb_tile_manifest.csv")
-    target_rows_all = read_csv(data_root / "deeptls_rgb_tile_target_map.csv")
-    sample_rows = read_csv(report_root / "phase4_rgb_tile_samples.csv")
+    tile_rows = read_csv(data_root / f"{args.input_prefix}_manifest.csv")
+    target_rows_all = read_csv(data_root / f"{args.input_prefix}_target_map.csv")
+    sample_path = report_root / f"{args.sample_report_prefix}_rgb_tile_samples.csv"
+    sample_rows = read_csv(sample_path) if sample_path.exists() else []
     tile = choose_tile(sample_rows, tile_rows, args.tile_id)
     targets_for_tile = [row for row in target_rows_all if row["tile_id"] == tile["tile_id"]]
     if not targets_for_tile:
@@ -205,6 +209,7 @@ def main() -> int:
         "torch_version": torch.__version__,
         "torchvision_version": __import__("torchvision").__version__,
         "tile_id": tile["tile_id"],
+        "input_prefix": args.input_prefix,
         "wsi_id": tile["wsi_id"],
         "split_v2": tile["split_v2"],
         "raw_wsi": str(source),
@@ -230,8 +235,8 @@ def main() -> int:
         ],
     }
     report_root.mkdir(parents=True, exist_ok=True)
-    output_json = report_root / "phase5_maskrcnn_smoke.json"
-    output_md = report_root / "phase5_maskrcnn_smoke.md"
+    output_json = report_root / f"{args.report_prefix}.json"
+    output_md = report_root / f"{args.report_prefix}.md"
     output_json.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     output_md.write_text(
         "# DeepTLS Phase 5 — Official Mask R-CNN smoke\n\n"
