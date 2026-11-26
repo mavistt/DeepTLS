@@ -1,0 +1,20 @@
+{
+  "generated_at_utc": "2026-11-26T10:14:42.825986+00:00",
+  "status": "PASS_WITH_LIMITATION",
+  "strict_full_patch_in_bounds_slide_count": 223,
+  "edge_overflow_slide_count": 58,
+  "edge_padding_fixed_size_slide_count": 22,
+  "edge_padding_clip_required_slide_count": 36,
+  "edge_padding_supported_slide_count": 58,
+  "edge_padding_failure_slide_count": 0,
+  "legacy_h5_grid_uncovered_annotation_count": 158,
+  "legacy_h5_grid_uncovered_slide_count": 75,
+  "center_coverage_fraction": 0.9451007644197359,
+  "sampled_uncovered_rgb_tile_count": 12,
+  "outputs": [
+    "/data2/lyt/TLS_Detection_Starter/DeepTLS/reports/deeptls/phase3_uncovered_annotation_centers.csv",
+    "/data2/lyt/TLS_Detection_Starter/DeepTLS/reports/deeptls/phase3_edge_padding_audit.csv",
+    "/data2/lyt/TLS_Detection_Starter/DeepTLS/reports/deeptls/phase3_uncovered_rgb_samples.csv",
+    "/data2/lyt/TLS_Detection_Starter/DeepTLS/reports/deeptls/phase3_uncovered_rgb_samples"
+  ]
+}

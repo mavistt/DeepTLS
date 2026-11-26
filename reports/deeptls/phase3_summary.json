@@ -1,0 +1,71 @@
+{
+  "generated_at_utc": "2026-11-26T09:55:23.820184+00:00",
+  "status": "PASS_WITH_LIMITATION",
+  "old_root_read_only": "/data2/lyt/TLS_Detection_Starter",
+  "deeptls_root": "/data2/lyt/TLS_Detection_Starter/DeepTLS",
+  "wsi_count": 281,
+  "split_counts": {
+    "train": 195,
+    "val": 57,
+    "test": 29
+  },
+  "source_extension_counts": {
+    ".dyqx": 139,
+    ".mdsx": 5,
+    ".sdpc": 1,
+    ".svs": 136
+  },
+  "aslide_import": "PASS",
+  "raw_wsi_open_success_count": 281,
+  "raw_manifest_dimension_match_count": 281,
+  "h5_raw_dimension_match_count": 281,
+  "feature_coord_row_alignment_count": 281,
+  "coord_bounds_pass_count": 223,
+  "feature_rows_total": 5817707,
+  "coord_rows_total": 5817707,
+  "feature_dims": {
+    "1536": 281
+  },
+  "h5_patch_levels": {
+    "0": 281
+  },
+  "h5_patch_sizes": {
+    "1024": 140,
+    "512": 141
+  },
+  "h5_downsamples": {
+    "(1, 1)": 281
+  },
+  "annotation_count": 2878,
+  "annotation_center_count": 2878,
+  "annotation_center_inside_any_patch_count": 2720,
+  "annotation_center_inside_any_patch_fraction": 0.9451007644197359,
+  "sample_requested_count": 20,
+  "sample_selected_count": 20,
+  "sample_render_success_count": 20,
+  "sample_render_failure_count": 0,
+  "hard_fail": [],
+  "limitations": [
+    "The old project uses Aslide for proprietary-aware WSI formats; no new reader or dependency was installed.",
+    "H-Optimus PT tensors are checked only for row alignment and are not used as RGB input.",
+    "Annotation-center coverage is a diagnostic of the sampled tissue patch grid, not a silent relabeling rule.",
+    "Cell-level ground truth remains NOT FOUND from Phase 2.",
+    "Strict full-patch bounds fail on 58 slides at the WSI edge. 22 slides return a fixed-size patch directly; 36 DYQX slides require DeepTLS to clip the in-WSI intersection and apply an explicit padding policy. All tested origins remain in bounds.",
+    "The legacy H5 tissue patch grid does not cover 158 of 2878 TLS annotation centers. DeepTLS RGB tiling must not use this grid as the sole training coverage; raw-WSI tiling needs an explicit coverage policy."
+  ],
+  "confirmed_old_reader_paths": [
+    "/data2/lyt/TLS_Detection_Starter/third_party/PrePATH/wsi_core/WholeSlideImage.py",
+    "/data2/lyt/TLS_Detection_Starter/third_party/PrePATH/datasets/dataset_h5.py",
+    "/data2/lyt/TLS_Detection_Starter/src/tlsdet/feature_io.py"
+  ],
+  "strict_full_patch_in_bounds_slide_count": 223,
+  "strict_full_patch_overflow_slide_count": 58,
+  "edge_padding_supported_slide_count": 58,
+  "edge_padding_failure_slide_count": 0,
+  "effective_coord_readability_slide_count": 281,
+  "legacy_h5_grid_uncovered_annotation_count": 158,
+  "legacy_h5_grid_uncovered_slide_count": 75,
+  "legacy_h5_grid_center_coverage_fraction": 0.9451007644197359,
+  "edge_padding_fixed_size_slide_count": 22,
+  "edge_padding_clip_required_slide_count": 36
+}
