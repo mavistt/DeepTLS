@@ -1,0 +1,27 @@
+{
+  "status": "BLOCKED_REQUIRES_PATHOLOGIST_REVIEW",
+  "wsi_count": 281,
+  "tls_annotation_count": 2878,
+  "empty_xml_file_count": 167,
+  "wsi_state_counts": {
+    "POSITIVE": 281
+  },
+  "verified_negative_wsi_count": 0,
+  "ignore_wsi_count": 0,
+  "sample_count": 30,
+  "sample_state_counts": {
+    "UNLABELED": 30
+  },
+  "outputs": [
+    "/data2/lyt/TLS_Detection_Starter/DeepTLS/reports/deeptls/annotation_completeness_samples.csv",
+    "/data2/lyt/TLS_Detection_Starter/DeepTLS/reports/deeptls/annotation_completeness_contact_sheet.jpg",
+    "/data2/lyt/TLS_Detection_Starter/DeepTLS/reports/deeptls/annotation_completeness_samples"
+  ],
+  "limitations": [
+    "An empty XML file or an area outside known XML polygons is not evidence of no TLS.",
+    "No pathologist-verified negative region was found in the audited source.",
+    "The generated samples are for manual review only and are not used as formal negatives.",
+    "Patient IDs are unavailable; filename-prefix grouping remains the split limitation."
+  ],
+  "xml_file_count": 562
+}

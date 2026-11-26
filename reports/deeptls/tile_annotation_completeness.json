@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "tile_count": 2877,
+  "pass_annotation_count": 2878,
+  "target_row_count": 2928,
+  "expected_target_row_count": 2928,
+  "tiles_with_targets": 2877,
+  "missing_tile_instance_count": 0,
+  "extra_tile_instance_count": 0,
+  "split_error_count": 0,
+  "invalid_target_geometry_count": 0,
+  "missing_examples": [],
+  "extra_examples": [],
+  "limitations": [
+    "Completeness is relative to current XML records with record_status=PASS.",
+    "This audit does not establish that XML is pathologist-complete for unlabeled tissue.",
+    "It uses polygon clipping area, not bbox-only intersection."
+  ]
+}

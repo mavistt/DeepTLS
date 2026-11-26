@@ -1,0 +1,235 @@
+{
+  "status": "FAIL",
+  "task": "multi-WSI multi-class overfit gate",
+  "input_prefix": "deeptls_rgb_tile_complete_s1024_v2",
+  "split": "train",
+  "num_tiles": 16,
+  "balanced_class_tiles": 8,
+  "unique_wsi_count": 11,
+  "wsi_ids": [
+    "1",
+    "1700383-15-16",
+    "1712432-17-18.dyqx",
+    "2018943-13-14",
+    "2018943-17-18",
+    "2019399-43-44",
+    "2019399-47-48",
+    "2019399-51-52",
+    "2020208-25-26",
+    "2022514-15-16",
+    "20230922_082354_0"
+  ],
+  "class_ids": [
+    1,
+    2
+  ],
+  "steps": 128,
+  "input_size": 512,
+  "device": "cuda:0",
+  "constructor": "maskrcnn_resnet50_fpn_v2",
+  "resolved_variant": "resnet50_fpn_v2",
+  "official_weights": "https://download.pytorch.org/models/maskrcnn_resnet50_fpn_v2_coco-73cbd019.pth",
+  "new_tls_heads": [
+    "roi_heads.box_predictor",
+    "roi_heads.mask_predictor"
+  ],
+  "elapsed_seconds": 22.80422615725547,
+  "loss_initial": 2.3723902702331543,
+  "loss_final": 1.0159162282943726,
+  "recovery": {
+    "instance_count": 17,
+    "recovered_count": 12,
+    "recovery_rate": 0.7058823529411765,
+    "recovery_by_class": {
+      "1": {
+        "instance_count": 9,
+        "recovered_count": 7,
+        "recovery_rate": 0.7777777777777778
+      },
+      "2": {
+        "instance_count": 8,
+        "recovered_count": 5,
+        "recovery_rate": 0.625
+      }
+    },
+    "instances": [
+      {
+        "tile_id": "1700383-15-16__x29596__y124589__s1024",
+        "wsi_id": "1700383-15-16",
+        "instance_id": "1700383-15-16::Secondary TLS.xml::0",
+        "class_id": 2,
+        "best_score": 0.0,
+        "best_box_iou": 0.0,
+        "best_mask_iou": 0.0,
+        "recovered": false
+      },
+      {
+        "tile_id": "1712432-17-18.dyqx__x251298__y94994__s1024",
+        "wsi_id": "1712432-17-18.dyqx",
+        "instance_id": "1712432-17-18.dyqx::Primary TLS.xml::5",
+        "class_id": 1,
+        "best_score": 0.0,
+        "best_box_iou": 0.0,
+        "best_mask_iou": 0.0,
+        "recovered": false
+      },
+      {
+        "tile_id": "1__x10876__y21262__s1024",
+        "wsi_id": "1",
+        "instance_id": "1::Secondary TLS.xml::0",
+        "class_id": 2,
+        "best_score": 0.9461532831192017,
+        "best_box_iou": 0.9786915440546168,
+        "best_mask_iou": 0.9411456829560463,
+        "recovered": true
+      },
+      {
+        "tile_id": "1__x5266__y21225__s1024",
+        "wsi_id": "1",
+        "instance_id": "1::Primary TLS.xml::0",
+        "class_id": 1,
+        "best_score": 0.0,
+        "best_box_iou": 0.0,
+        "best_mask_iou": 0.0,
+        "recovered": false
+      },
+      {
+        "tile_id": "2018943-13-14__x117833__y39571__s1024",
+        "wsi_id": "2018943-13-14",
+        "instance_id": "2018943-13-14::Primary TLS.xml::12",
+        "class_id": 1,
+        "best_score": 0.7948598265647888,
+        "best_box_iou": 0.942509890278032,
+        "best_mask_iou": 0.9128200254190246,
+        "recovered": true
+      },
+      {
+        "tile_id": "2018943-13-14__x118452__y36382__s1024",
+        "wsi_id": "2018943-13-14",
+        "instance_id": "2018943-13-14::Secondary TLS.xml::0",
+        "class_id": 2,
+        "best_score": 0.8991302251815796,
+        "best_box_iou": 0.8237887537059367,
+        "best_mask_iou": 0.9294201376109894,
+        "recovered": true
+      },
+      {
+        "tile_id": "2018943-17-18__x32267__y69738__s1024",
+        "wsi_id": "2018943-17-18",
+        "instance_id": "2018943-17-18::Primary TLS.xml::5",
+        "class_id": 1,
+        "best_score": 0.737064003944397,
+        "best_box_iou": 0.9381946212068497,
+        "best_mask_iou": 0.6560452127348162,
+        "recovered": true
+      },
+      {
+        "tile_id": "2018943-17-18__x46818__y41340__s1024",
+        "wsi_id": "2018943-17-18",
+        "instance_id": "2018943-17-18::Secondary TLS.xml::0",
+        "class_id": 2,
+        "best_score": 0.8333791494369507,
+        "best_box_iou": 0.863699440494313,
+        "best_mask_iou": 0.8979847847199741,
+        "recovered": true
+      },
+      {
+        "tile_id": "2019399-43-44__x3741__y11359__s1024",
+        "wsi_id": "2019399-43-44",
+        "instance_id": "2019399-43-44::Primary TLS.xml::0",
+        "class_id": 1,
+        "best_score": 0.7349098324775696,
+        "best_box_iou": 0.629362701119625,
+        "best_mask_iou": 0.6217555543414395,
+        "recovered": true
+      },
+      {
+        "tile_id": "2019399-47-48__x46047__y111998__s1024",
+        "wsi_id": "2019399-47-48",
+        "instance_id": "2019399-47-48::Primary TLS.xml::2",
+        "class_id": 1,
+        "best_score": 0.8103393912315369,
+        "best_box_iou": 0.8786386705732259,
+        "best_mask_iou": 0.807307214963724,
+        "recovered": true
+      },
+      {
+        "tile_id": "2019399-51-52__x21465__y17347__s1024",
+        "wsi_id": "2019399-51-52",
+        "instance_id": "2019399-51-52::Primary TLS.xml::5",
+        "class_id": 1,
+        "best_score": 0.6845758557319641,
+        "best_box_iou": 0.8823666047567746,
+        "best_mask_iou": 0.8342788978183632,
+        "recovered": true
+      },
+      {
+        "tile_id": "2019399-51-52__x31891__y20899__s1024",
+        "wsi_id": "2019399-51-52",
+        "instance_id": "2019399-51-52::Primary TLS.xml::2",
+        "class_id": 1,
+        "best_score": 0.727631151676178,
+        "best_box_iou": 0.9005572958166113,
+        "best_mask_iou": 0.88598742703449,
+        "recovered": true
+      },
+      {
+        "tile_id": "2019399-51-52__x31891__y20899__s1024",
+        "wsi_id": "2019399-51-52",
+        "instance_id": "2019399-51-52::Secondary TLS.xml::0",
+        "class_id": 2,
+        "best_score": 0.5745078325271606,
+        "best_box_iou": 0.6765735257043717,
+        "best_mask_iou": 0.6642066420664207,
+        "recovered": true
+      },
+      {
+        "tile_id": "2020208-25-26__x12518__y68752__s1024",
+        "wsi_id": "2020208-25-26",
+        "instance_id": "2020208-25-26::Primary TLS.xml::5",
+        "class_id": 1,
+        "best_score": 0.8044853806495667,
+        "best_box_iou": 0.6769908137296939,
+        "best_mask_iou": 0.7322337559405134,
+        "recovered": true
+      },
+      {
+        "tile_id": "2020208-25-26__x145111__y28576__s1024",
+        "wsi_id": "2020208-25-26",
+        "instance_id": "2020208-25-26::Secondary TLS.xml::1",
+        "class_id": 2,
+        "best_score": 0.9741110801696777,
+        "best_box_iou": 0.9289214760335743,
+        "best_mask_iou": 0.884818105143289,
+        "recovered": true
+      },
+      {
+        "tile_id": "2022514-15-16__x149010__y61415__s1024",
+        "wsi_id": "2022514-15-16",
+        "instance_id": "2022514-15-16::Secondary TLS.xml::0",
+        "class_id": 2,
+        "best_score": 0.0,
+        "best_box_iou": 0.0,
+        "best_mask_iou": 0.0,
+        "recovered": false
+      },
+      {
+        "tile_id": "20230922_082354_0__x107852__y94217__s1024",
+        "wsi_id": "20230922_082354_0",
+        "instance_id": "20230922_082354_0::Secondary TLS.xml::0",
+        "class_id": 2,
+        "best_score": 0.0,
+        "best_box_iou": 0.0,
+        "best_mask_iou": 0.0,
+        "recovered": false
+      }
+    ]
+  },
+  "gate_rule": "PASS requires >=0.95 mask-IoU>=0.5 recovery for every present TLS class and overall",
+  "pilot_allowed": false,
+  "notes": [
+    "Train-only tiles from the complete v2 polygon-intersection target map.",
+    "No augmentation and no checkpoint are used for this gate.",
+    "A FAIL blocks Pilot/full training until the data/model issue is investigated."
+  ]
+}

@@ -62,6 +62,8 @@ def main() -> int:
             continue
         size = int(tile["tile_size_level0"])
         original = json.loads(row["polygon_points_tile_json"])
+        original_bbox = polygon_bbox(original)
+        original_area = polygon_area((point[0], point[1]) for point in original)
         outside = any(float(point[0]) < 0 or float(point[1]) < 0 or float(point[0]) > size or float(point[1]) > size for point in original)
         clipped = clip_polygon(original, size, size)
         area = polygon_area((point[0], point[1]) for point in clipped)
@@ -85,11 +87,21 @@ def main() -> int:
             "polygon_points_tile_original_json": row["polygon_points_tile_json"],
             "polygon_points_tile_clipped_json": json.dumps(clipped, separators=(",", ":")),
             "target_status": target_status,
+            "source_xml": row.get("source_xml", ""),
+            "object_index_0": row.get("object_index_0", ""),
+            "original_bbox_xmin": "" if original_bbox is None else original_bbox[0],
+            "original_bbox_ymin": "" if original_bbox is None else original_bbox[1],
+            "original_bbox_xmax": "" if original_bbox is None else original_bbox[2],
+            "original_bbox_ymax": "" if original_bbox is None else original_bbox[3],
             "visible_bbox_xmin": "" if bbox is None else bbox[0],
             "visible_bbox_ymin": "" if bbox is None else bbox[1],
             "visible_bbox_xmax": "" if bbox is None else bbox[2],
             "visible_bbox_ymax": "" if bbox is None else bbox[3],
             "visible_polygon_area_px2": area,
+            "original_polygon_area_px2": original_area,
+            "visible_fraction": area / original_area if original_area > 0 else 0.0,
+            "is_truncated": outside,
+            "mask_area_px2": area,
             "mask_pixels_sample": "",
         })
 
@@ -121,8 +133,9 @@ def main() -> int:
     fields = [
         "tile_id", "wsi_id", "split_v2", "instance_id", "tls_class", "class_id", "tile_size_level0",
         "polygon_points_tile_original_json", "polygon_points_tile_clipped_json", "target_status",
+        "source_xml", "object_index_0", "original_bbox_xmin", "original_bbox_ymin", "original_bbox_xmax", "original_bbox_ymax",
         "visible_bbox_xmin", "visible_bbox_ymin", "visible_bbox_xmax", "visible_bbox_ymax",
-        "visible_polygon_area_px2", "mask_pixels_sample",
+        "visible_polygon_area_px2", "original_polygon_area_px2", "visible_fraction", "is_truncated", "mask_area_px2", "mask_pixels_sample",
     ]
     target_path = data_root / f"{args.input_prefix}_target_map.csv"
     write_csv(target_path, targets, fields)

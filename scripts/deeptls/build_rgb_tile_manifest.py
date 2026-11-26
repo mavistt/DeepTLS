@@ -23,6 +23,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 
 from deeptls.annotation_io import bbox_intersects_tile, center, points, polygon_touches_tile_edge, read_records, translated_points
+from deeptls.masks import clip_polygon, polygon_area
 from deeptls.tiling import centered_tile_origin, instance_id, sha256_rows, tile_id
 from deeptls.wsi import AslideWSI
 
@@ -91,6 +92,16 @@ def choose_origin(ann: dict[str, str], width: int, height: int, tile_size: int) 
     raise ValueError("could not place a tile intersecting the preserved polygon")
 
 
+def polygon_intersects_tile(ann: dict[str, str], origin_x: int, origin_y: int, tile_size: int) -> bool:
+    """Return true only when the actual Polygon has a visible positive-area part."""
+
+    if not bbox_intersects_tile(ann, origin_x, origin_y, tile_size):
+        return False
+    translated = translated_points(ann, origin_x, origin_y)
+    clipped = clip_polygon(translated, tile_size, tile_size)
+    return bool(clipped) and polygon_area(clipped) > 0.0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--old-root", type=Path, default=Path("/data2/lyt/TLS_Detection_Starter"))
@@ -114,7 +125,10 @@ def main() -> int:
     for row in annotations:
         annotations_by_wsi[row["wsi_id"]].append(row)
 
-    tile_groups: dict[tuple[str, int, int], list[dict[str, str]]] = defaultdict(list)
+    # First generate candidate origins from every annotated instance.  A
+    # candidate is only a sampling origin; its target set must be reconstructed
+    # from *all* annotations intersecting that tile, not just the anchor object.
+    candidate_policies: dict[tuple[str, int, int], set[str]] = defaultdict(set)
     tile_metadata: dict[tuple[str, int, int], dict[str, Any]] = {}
     exceptions: list[dict[str, Any]] = []
     annotation_map: list[dict[str, Any]] = []
@@ -133,7 +147,7 @@ def main() -> int:
         for ann in annotations_by_wsi.get(wsi_id, []):
             origin_x, origin_y, anchor_policy = choose_origin(ann, width, height, args.tile_size_level0)
             key = (wsi_id, origin_x, origin_y)
-            tile_groups[key].append(ann)
+            candidate_policies[key].add(anchor_policy)
             tile_metadata[key] = {
                 "wsi_id": wsi_id,
                 "split_v2": wsi.get("split_v2", ""),
@@ -150,6 +164,18 @@ def main() -> int:
                 "tile_plan": "annotation_centered_raw_wsi",
                 "legacy_h5_grid_used": False,
             }
+
+    tile_groups: dict[tuple[str, int, int], list[dict[str, str]]] = {}
+    for key, meta in tile_metadata.items():
+        wsi_id, origin_x, origin_y = key
+        visible = [
+            ann
+            for ann in annotations_by_wsi.get(wsi_id, [])
+            if polygon_intersects_tile(ann, origin_x, origin_y, int(meta["tile_size_level0"]))
+        ]
+        if visible:
+            tile_groups[key] = visible
+            meta["tile_anchor_policy"] = ",".join(sorted(candidate_policies[key]))
 
     tile_rows: list[dict[str, Any]] = []
     for key in sorted(tile_groups):
@@ -259,6 +285,9 @@ def main() -> int:
     expected_ids = {instance_id(row) for row in annotations}
     split_tile_counts = Counter(row["split_v2"] for row in tile_rows)
     split_instance_counts = Counter(row["split_v2"] for row in annotation_map)
+    split_unique_instance_counts = Counter()
+    for split in sorted({row["split_v2"] for row in annotation_map}):
+        split_unique_instance_counts[split] = len({row["instance_id"] for row in annotation_map if row["split_v2"] == split})
     anchor_policy_counts = Counter(row["tile_anchor_policy"] for row in tile_rows)
     boundary_count = sum(int(row["polygon_boundary_crossing_count"]) for row in tile_rows)
     hard_fail: list[str] = []
@@ -286,6 +315,7 @@ def main() -> int:
         "annotation_instance_set_match": map_ids == expected_ids,
         "split_tile_counts": dict(split_tile_counts),
         "split_annotation_instance_counts": dict(split_instance_counts),
+        "split_unique_annotation_instance_counts": dict(split_unique_instance_counts),
         "tile_anchor_policy_counts": dict(anchor_policy_counts),
         "polygon_boundary_crossing_annotation_count": boundary_count,
         "center_coverage_fraction": len(map_ids) / max(1, len(expected_ids)),
@@ -296,6 +326,7 @@ def main() -> int:
         "hard_fail": hard_fail,
         "limitations": [
             "This manifest is positive/annotation-centered only; it is not a full negative/tissue grid and is not yet a complete detector training sampler.",
+            "Each candidate tile target set is reconstructed from every audited XML Polygon whose bbox intersects the tile.",
             "Tile size, pad value, and annotation-centered sampling are experimental choices because the paper does not disclose the complete tiling protocol.",
             "Polygon points are preserved and translated; polygons crossing tile boundaries are flagged but not clipped until the mask-target builder is validated.",
             "Cell-level ground truth is NOT FOUND, so Cell Mask R-CNN training remains incomplete.",

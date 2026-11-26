@@ -1,0 +1,244 @@
+{
+  "status": "PASS_WITH_LIMITATION",
+  "task": "official torchvision Mask R-CNN GPU benchmark",
+  "device": "cuda:0",
+  "torch_version": "2.3.0+cu121",
+  "torchvision_version": "0.18.0+cu121",
+  "input_prefix": "deeptls_rgb_tile_complete_s1024_v2",
+  "split": "train",
+  "tile_id": "2019399-51-52__x31891__y20899__s1024",
+  "wsi_id": "2019399-51-52",
+  "target_instance_count": 2,
+  "image_shape_chw": [
+    3,
+    1024,
+    1024
+  ],
+  "new_tls_heads": [
+    "roi_heads.box_predictor",
+    "roi_heads.mask_predictor"
+  ],
+  "results": [
+    {
+      "status": "PASS",
+      "input_size": 512,
+      "amp": false,
+      "torchvision_version": "0.18.0+cu121",
+      "constructor": "maskrcnn_resnet50_fpn_v2",
+      "resolved_variant": "resnet50_fpn_v2",
+      "official_weights": "https://download.pytorch.org/models/maskrcnn_resnet50_fpn_v2_coco-73cbd019.pth",
+      "new_tls_heads": [
+        "roi_heads.box_predictor",
+        "roi_heads.mask_predictor"
+      ],
+      "target_instance_count": 2,
+      "loss_total": 2.1681809425354004,
+      "losses": {
+        "loss_classifier": 0.9314876794815063,
+        "loss_box_reg": 0.09754535555839539,
+        "loss_mask": 1.0260121822357178,
+        "loss_objectness": 0.08920594304800034,
+        "loss_rpn_box_reg": 0.02392987161874771
+      },
+      "forward_backward_seconds": 6.351604144088924,
+      "inference_seconds": 0.39570555929094553,
+      "prediction_count": 10,
+      "cuda_peak_memory_mb": 817.8251953125,
+      "wall_seconds_including_setup": 9.305024576373398
+    },
+    {
+      "status": "PASS",
+      "input_size": 512,
+      "amp": true,
+      "torchvision_version": "0.18.0+cu121",
+      "constructor": "maskrcnn_resnet50_fpn_v2",
+      "resolved_variant": "resnet50_fpn_v2",
+      "official_weights": "https://download.pytorch.org/models/maskrcnn_resnet50_fpn_v2_coco-73cbd019.pth",
+      "new_tls_heads": [
+        "roi_heads.box_predictor",
+        "roi_heads.mask_predictor"
+      ],
+      "target_instance_count": 2,
+      "loss_total": 2.3037805557250977,
+      "losses": {
+        "loss_classifier": 0.9691272974014282,
+        "loss_box_reg": 0.09466872364282608,
+        "loss_mask": 1.132524847984314,
+        "loss_objectness": 0.08347138017416,
+        "loss_rpn_box_reg": 0.02398824691772461
+      },
+      "forward_backward_seconds": 3.024837166070938,
+      "inference_seconds": 0.23426793050020933,
+      "prediction_count": 10,
+      "cuda_peak_memory_mb": 664.12158203125,
+      "wall_seconds_including_setup": 5.205606541596353
+    },
+    {
+      "status": "PASS",
+      "input_size": 768,
+      "amp": false,
+      "torchvision_version": "0.18.0+cu121",
+      "constructor": "maskrcnn_resnet50_fpn_v2",
+      "resolved_variant": "resnet50_fpn_v2",
+      "official_weights": "https://download.pytorch.org/models/maskrcnn_resnet50_fpn_v2_coco-73cbd019.pth",
+      "new_tls_heads": [
+        "roi_heads.box_predictor",
+        "roi_heads.mask_predictor"
+      ],
+      "target_instance_count": 2,
+      "loss_total": 2.27561354637146,
+      "losses": {
+        "loss_classifier": 1.0998010635375977,
+        "loss_box_reg": 0.08617870509624481,
+        "loss_mask": 1.031720757484436,
+        "loss_objectness": 0.024615716189146042,
+        "loss_rpn_box_reg": 0.03329732269048691
+      },
+      "forward_backward_seconds": 0.7916941810399294,
+      "inference_seconds": 0.11756434477865696,
+      "prediction_count": 10,
+      "cuda_peak_memory_mb": 1329.0400390625,
+      "wall_seconds_including_setup": 2.357653963379562
+    },
+    {
+      "status": "PASS",
+      "input_size": 768,
+      "amp": true,
+      "torchvision_version": "0.18.0+cu121",
+      "constructor": "maskrcnn_resnet50_fpn_v2",
+      "resolved_variant": "resnet50_fpn_v2",
+      "official_weights": "https://download.pytorch.org/models/maskrcnn_resnet50_fpn_v2_coco-73cbd019.pth",
+      "new_tls_heads": [
+        "roi_heads.box_predictor",
+        "roi_heads.mask_predictor"
+      ],
+      "target_instance_count": 2,
+      "loss_total": 2.5279173851013184,
+      "losses": {
+        "loss_classifier": 1.2356845140457153,
+        "loss_box_reg": 0.09846317023038864,
+        "loss_mask": 1.1326875686645508,
+        "loss_objectness": 0.027902713045477867,
+        "loss_rpn_box_reg": 0.033179499208927155
+      },
+      "forward_backward_seconds": 0.8465207275003195,
+      "inference_seconds": 0.13099282328039408,
+      "prediction_count": 10,
+      "cuda_peak_memory_mb": 917.12255859375,
+      "wall_seconds_including_setup": 2.5288130352273583
+    },
+    {
+      "status": "PASS",
+      "input_size": 1024,
+      "amp": false,
+      "torchvision_version": "0.18.0+cu121",
+      "constructor": "maskrcnn_resnet50_fpn_v2",
+      "resolved_variant": "resnet50_fpn_v2",
+      "official_weights": "https://download.pytorch.org/models/maskrcnn_resnet50_fpn_v2_coco-73cbd019.pth",
+      "new_tls_heads": [
+        "roi_heads.box_predictor",
+        "roi_heads.mask_predictor"
+      ],
+      "target_instance_count": 2,
+      "loss_total": 3.5451624393463135,
+      "losses": {
+        "loss_classifier": 1.0556551218032837,
+        "loss_box_reg": 0.6222392320632935,
+        "loss_mask": 1.610874891281128,
+        "loss_objectness": 0.1145373061299324,
+        "loss_rpn_box_reg": 0.14185594022274017
+      },
+      "forward_backward_seconds": 0.5754274763166904,
+      "inference_seconds": 0.5029656924307346,
+      "prediction_count": 10,
+      "cuda_peak_memory_mb": 2127.0556640625,
+      "wall_seconds_including_setup": 2.5477295964956284
+    },
+    {
+      "status": "PASS",
+      "input_size": 1024,
+      "amp": true,
+      "torchvision_version": "0.18.0+cu121",
+      "constructor": "maskrcnn_resnet50_fpn_v2",
+      "resolved_variant": "resnet50_fpn_v2",
+      "official_weights": "https://download.pytorch.org/models/maskrcnn_resnet50_fpn_v2_coco-73cbd019.pth",
+      "new_tls_heads": [
+        "roi_heads.box_predictor",
+        "roi_heads.mask_predictor"
+      ],
+      "target_instance_count": 2,
+      "loss_total": 2.696300745010376,
+      "losses": {
+        "loss_classifier": 1.068892002105713,
+        "loss_box_reg": 0.6674997806549072,
+        "loss_mask": 0.7047083377838135,
+        "loss_objectness": 0.11329101026058197,
+        "loss_rpn_box_reg": 0.14190950989723206
+      },
+      "forward_backward_seconds": 0.5452389772981405,
+      "inference_seconds": 0.20830694492906332,
+      "prediction_count": 10,
+      "cuda_peak_memory_mb": 1268.11669921875,
+      "wall_seconds_including_setup": 2.2711254227906466
+    },
+    {
+      "status": "PASS",
+      "input_size": 1280,
+      "amp": false,
+      "torchvision_version": "0.18.0+cu121",
+      "constructor": "maskrcnn_resnet50_fpn_v2",
+      "resolved_variant": "resnet50_fpn_v2",
+      "official_weights": "https://download.pytorch.org/models/maskrcnn_resnet50_fpn_v2_coco-73cbd019.pth",
+      "new_tls_heads": [
+        "roi_heads.box_predictor",
+        "roi_heads.mask_predictor"
+      ],
+      "target_instance_count": 2,
+      "loss_total": 3.0886731147766113,
+      "losses": {
+        "loss_classifier": 1.058618187904358,
+        "loss_box_reg": 0.25857630372047424,
+        "loss_mask": 1.0383281707763672,
+        "loss_objectness": 0.1766233593225479,
+        "loss_rpn_box_reg": 0.5565270185470581
+      },
+      "forward_backward_seconds": 0.4281256524845958,
+      "inference_seconds": 0.06111627072095871,
+      "prediction_count": 10,
+      "cuda_peak_memory_mb": 3174.6083984375,
+      "wall_seconds_including_setup": 1.4328855546191335
+    },
+    {
+      "status": "PASS",
+      "input_size": 1280,
+      "amp": true,
+      "torchvision_version": "0.18.0+cu121",
+      "constructor": "maskrcnn_resnet50_fpn_v2",
+      "resolved_variant": "resnet50_fpn_v2",
+      "official_weights": "https://download.pytorch.org/models/maskrcnn_resnet50_fpn_v2_coco-73cbd019.pth",
+      "new_tls_heads": [
+        "roi_heads.box_predictor",
+        "roi_heads.mask_predictor"
+      ],
+      "target_instance_count": 2,
+      "loss_total": 5.362407207489014,
+      "losses": {
+        "loss_classifier": 1.2590998411178589,
+        "loss_box_reg": 0.21750862896442413,
+        "loss_mask": 3.140174388885498,
+        "loss_objectness": 0.1874939650297165,
+        "loss_rpn_box_reg": 0.5581303834915161
+      },
+      "forward_backward_seconds": 0.7223929241299629,
+      "inference_seconds": 0.13102608732879162,
+      "prediction_count": 10,
+      "cuda_peak_memory_mb": 1695.89013671875,
+      "wall_seconds_including_setup": 2.871165608987212
+    }
+  ],
+  "limitations": [
+    "One representative positive tile; not a throughput or training estimate.",
+    "No optimizer step and no checkpoint was written.",
+    "AMP result is a compatibility check, not evidence of numerical equivalence."
+  ]
+}

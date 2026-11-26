@@ -1,0 +1,430 @@
+{
+  "status": "PASS_WITH_LIMITATION",
+  "geometry": {
+    "count": 2878,
+    "width": {
+      "p10": 979.0,
+      "p25": 1324.0,
+      "p50": 2097.5,
+      "p75": 3645.75,
+      "p90": 5635.3
+    },
+    "height": {
+      "p10": 948.7,
+      "p25": 1324.75,
+      "p50": 2049.5,
+      "p75": 3514.75,
+      "p90": 5408.000000000002
+    },
+    "shortest_side": {
+      "p10": 832.0,
+      "p25": 1123.25,
+      "p50": 1735.5,
+      "p75": 2947.5,
+      "p90": 4524.300000000002
+    },
+    "polygon_area": {
+      "p10": 635557.95,
+      "p25": 1119193.375,
+      "p50": 2560091.0,
+      "p75": 7339178.25,
+      "p90": 17302586.450000018
+    },
+    "bbox_area": {
+      "p10": 1034864.8,
+      "p25": 1805997.0,
+      "p50": 4258149.5,
+      "p75": 12277098.0,
+      "p90": 28452234.80000001
+    },
+    "by_class": {
+      "Primary TLS": {
+        "count": 2179,
+        "shortest_side": {
+          "p10": 776.6,
+          "p25": 1015.5,
+          "p50": 1445.0,
+          "p75": 2246.0,
+          "p90": 3511.4
+        },
+        "polygon_area": {
+          "p10": 570295.3,
+          "p25": 939107.75,
+          "p50": 1815210.0,
+          "p75": 4192248.5,
+          "p90": 9504377.5
+        }
+      },
+      "Secondary TLS": {
+        "count": 699,
+        "shortest_side": {
+          "p10": 1444.0,
+          "p25": 2057.5,
+          "p50": 3270.0,
+          "p75": 4675.5,
+          "p90": 6278.600000000002
+        },
+        "polygon_area": {
+          "p10": 1911071.5,
+          "p25": 4134994.25,
+          "p50": 9457000.0,
+          "p75": 18513817.5,
+          "p90": 32310009.600000005
+        }
+      }
+    }
+  },
+  "candidate_combinations": [
+    {
+      "tile_size_level0": 1024,
+      "model_input_size": 512,
+      "scale": 0.5,
+      "whole_bbox_count": 139,
+      "whole_bbox_fraction": 0.04829742876997915,
+      "whole_bbox_by_class": {
+        "Primary TLS": 136,
+        "Secondary TLS": 3
+      },
+      "effective_shortest_side": {
+        "p10": 416.0,
+        "p25": 561.625,
+        "p50": 867.75,
+        "p75": 1473.75,
+        "p90": 2262.150000000001
+      },
+      "effective_shortest_side_p10_ge_16": true,
+      "effective_shortest_side_p10_ge_24": true
+    },
+    {
+      "tile_size_level0": 1024,
+      "model_input_size": 768,
+      "scale": 0.75,
+      "whole_bbox_count": 139,
+      "whole_bbox_fraction": 0.04829742876997915,
+      "whole_bbox_by_class": {
+        "Primary TLS": 136,
+        "Secondary TLS": 3
+      },
+      "effective_shortest_side": {
+        "p10": 624.0,
+        "p25": 842.4375,
+        "p50": 1301.625,
+        "p75": 2210.625,
+        "p90": 3393.2250000000013
+      },
+      "effective_shortest_side_p10_ge_16": true,
+      "effective_shortest_side_p10_ge_24": true
+    },
+    {
+      "tile_size_level0": 1024,
+      "model_input_size": 1024,
+      "scale": 1.0,
+      "whole_bbox_count": 139,
+      "whole_bbox_fraction": 0.04829742876997915,
+      "whole_bbox_by_class": {
+        "Primary TLS": 136,
+        "Secondary TLS": 3
+      },
+      "effective_shortest_side": {
+        "p10": 832.0,
+        "p25": 1123.25,
+        "p50": 1735.5,
+        "p75": 2947.5,
+        "p90": 4524.300000000002
+      },
+      "effective_shortest_side_p10_ge_16": true,
+      "effective_shortest_side_p10_ge_24": true
+    },
+    {
+      "tile_size_level0": 1024,
+      "model_input_size": 1280,
+      "scale": 1.25,
+      "whole_bbox_count": 139,
+      "whole_bbox_fraction": 0.04829742876997915,
+      "whole_bbox_by_class": {
+        "Primary TLS": 136,
+        "Secondary TLS": 3
+      },
+      "effective_shortest_side": {
+        "p10": 1040.0,
+        "p25": 1404.0625,
+        "p50": 2169.375,
+        "p75": 3684.375,
+        "p90": 5655.375000000003
+      },
+      "effective_shortest_side_p10_ge_16": true,
+      "effective_shortest_side_p10_ge_24": true
+    },
+    {
+      "tile_size_level0": 2048,
+      "model_input_size": 512,
+      "scale": 0.25,
+      "whole_bbox_count": 1138,
+      "whole_bbox_fraction": 0.3954134815844336,
+      "whole_bbox_by_class": {
+        "Primary TLS": 1064,
+        "Secondary TLS": 74
+      },
+      "effective_shortest_side": {
+        "p10": 208.0,
+        "p25": 280.8125,
+        "p50": 433.875,
+        "p75": 736.875,
+        "p90": 1131.0750000000005
+      },
+      "effective_shortest_side_p10_ge_16": true,
+      "effective_shortest_side_p10_ge_24": true
+    },
+    {
+      "tile_size_level0": 2048,
+      "model_input_size": 768,
+      "scale": 0.375,
+      "whole_bbox_count": 1138,
+      "whole_bbox_fraction": 0.3954134815844336,
+      "whole_bbox_by_class": {
+        "Primary TLS": 1064,
+        "Secondary TLS": 74
+      },
+      "effective_shortest_side": {
+        "p10": 312.0,
+        "p25": 421.21875,
+        "p50": 650.8125,
+        "p75": 1105.3125,
+        "p90": 1696.6125000000006
+      },
+      "effective_shortest_side_p10_ge_16": true,
+      "effective_shortest_side_p10_ge_24": true
+    },
+    {
+      "tile_size_level0": 2048,
+      "model_input_size": 1024,
+      "scale": 0.5,
+      "whole_bbox_count": 1138,
+      "whole_bbox_fraction": 0.3954134815844336,
+      "whole_bbox_by_class": {
+        "Primary TLS": 1064,
+        "Secondary TLS": 74
+      },
+      "effective_shortest_side": {
+        "p10": 416.0,
+        "p25": 561.625,
+        "p50": 867.75,
+        "p75": 1473.75,
+        "p90": 2262.150000000001
+      },
+      "effective_shortest_side_p10_ge_16": true,
+      "effective_shortest_side_p10_ge_24": true
+    },
+    {
+      "tile_size_level0": 2048,
+      "model_input_size": 1280,
+      "scale": 0.625,
+      "whole_bbox_count": 1138,
+      "whole_bbox_fraction": 0.3954134815844336,
+      "whole_bbox_by_class": {
+        "Primary TLS": 1064,
+        "Secondary TLS": 74
+      },
+      "effective_shortest_side": {
+        "p10": 520.0,
+        "p25": 702.03125,
+        "p50": 1084.6875,
+        "p75": 1842.1875,
+        "p90": 2827.6875000000014
+      },
+      "effective_shortest_side_p10_ge_16": true,
+      "effective_shortest_side_p10_ge_24": true
+    },
+    {
+      "tile_size_level0": 4096,
+      "model_input_size": 512,
+      "scale": 0.125,
+      "whole_bbox_count": 2128,
+      "whole_bbox_fraction": 0.7394023627519111,
+      "whole_bbox_by_class": {
+        "Primary TLS": 1833,
+        "Secondary TLS": 295
+      },
+      "effective_shortest_side": {
+        "p10": 104.0,
+        "p25": 140.40625,
+        "p50": 216.9375,
+        "p75": 368.4375,
+        "p90": 565.5375000000003
+      },
+      "effective_shortest_side_p10_ge_16": true,
+      "effective_shortest_side_p10_ge_24": true
+    },
+    {
+      "tile_size_level0": 4096,
+      "model_input_size": 768,
+      "scale": 0.1875,
+      "whole_bbox_count": 2128,
+      "whole_bbox_fraction": 0.7394023627519111,
+      "whole_bbox_by_class": {
+        "Primary TLS": 1833,
+        "Secondary TLS": 295
+      },
+      "effective_shortest_side": {
+        "p10": 156.0,
+        "p25": 210.609375,
+        "p50": 325.40625,
+        "p75": 552.65625,
+        "p90": 848.3062500000003
+      },
+      "effective_shortest_side_p10_ge_16": true,
+      "effective_shortest_side_p10_ge_24": true
+    },
+    {
+      "tile_size_level0": 4096,
+      "model_input_size": 1024,
+      "scale": 0.25,
+      "whole_bbox_count": 2128,
+      "whole_bbox_fraction": 0.7394023627519111,
+      "whole_bbox_by_class": {
+        "Primary TLS": 1833,
+        "Secondary TLS": 295
+      },
+      "effective_shortest_side": {
+        "p10": 208.0,
+        "p25": 280.8125,
+        "p50": 433.875,
+        "p75": 736.875,
+        "p90": 1131.0750000000005
+      },
+      "effective_shortest_side_p10_ge_16": true,
+      "effective_shortest_side_p10_ge_24": true
+    },
+    {
+      "tile_size_level0": 4096,
+      "model_input_size": 1280,
+      "scale": 0.3125,
+      "whole_bbox_count": 2128,
+      "whole_bbox_fraction": 0.7394023627519111,
+      "whole_bbox_by_class": {
+        "Primary TLS": 1833,
+        "Secondary TLS": 295
+      },
+      "effective_shortest_side": {
+        "p10": 260.0,
+        "p25": 351.015625,
+        "p50": 542.34375,
+        "p75": 921.09375,
+        "p90": 1413.8437500000007
+      },
+      "effective_shortest_side_p10_ge_16": true,
+      "effective_shortest_side_p10_ge_24": true
+    },
+    {
+      "tile_size_level0": 8192,
+      "model_input_size": 512,
+      "scale": 0.0625,
+      "whole_bbox_count": 2752,
+      "whole_bbox_fraction": 0.9562195969423211,
+      "whole_bbox_by_class": {
+        "Primary TLS": 2140,
+        "Secondary TLS": 612
+      },
+      "effective_shortest_side": {
+        "p10": 52.0,
+        "p25": 70.203125,
+        "p50": 108.46875,
+        "p75": 184.21875,
+        "p90": 282.7687500000001
+      },
+      "effective_shortest_side_p10_ge_16": true,
+      "effective_shortest_side_p10_ge_24": true
+    },
+    {
+      "tile_size_level0": 8192,
+      "model_input_size": 768,
+      "scale": 0.09375,
+      "whole_bbox_count": 2752,
+      "whole_bbox_fraction": 0.9562195969423211,
+      "whole_bbox_by_class": {
+        "Primary TLS": 2140,
+        "Secondary TLS": 612
+      },
+      "effective_shortest_side": {
+        "p10": 78.0,
+        "p25": 105.3046875,
+        "p50": 162.703125,
+        "p75": 276.328125,
+        "p90": 424.15312500000016
+      },
+      "effective_shortest_side_p10_ge_16": true,
+      "effective_shortest_side_p10_ge_24": true
+    },
+    {
+      "tile_size_level0": 8192,
+      "model_input_size": 1024,
+      "scale": 0.125,
+      "whole_bbox_count": 2752,
+      "whole_bbox_fraction": 0.9562195969423211,
+      "whole_bbox_by_class": {
+        "Primary TLS": 2140,
+        "Secondary TLS": 612
+      },
+      "effective_shortest_side": {
+        "p10": 104.0,
+        "p25": 140.40625,
+        "p50": 216.9375,
+        "p75": 368.4375,
+        "p90": 565.5375000000003
+      },
+      "effective_shortest_side_p10_ge_16": true,
+      "effective_shortest_side_p10_ge_24": true
+    },
+    {
+      "tile_size_level0": 8192,
+      "model_input_size": 1280,
+      "scale": 0.15625,
+      "whole_bbox_count": 2752,
+      "whole_bbox_fraction": 0.9562195969423211,
+      "whole_bbox_by_class": {
+        "Primary TLS": 2140,
+        "Secondary TLS": 612
+      },
+      "effective_shortest_side": {
+        "p10": 130.0,
+        "p25": 175.5078125,
+        "p50": 271.171875,
+        "p75": 460.546875,
+        "p90": 706.9218750000003
+      },
+      "effective_shortest_side_p10_ge_16": true,
+      "effective_shortest_side_p10_ge_24": true
+    }
+  ],
+  "physical_scale": {
+    "wsi_checked": 281,
+    "property_value_counts": {
+      "openslide.mpp-x=UNKNOWN": 5,
+      "openslide.mpp-y=UNKNOWN": 5,
+      "openslide.objective-power=UNKNOWN": 5,
+      "aperio.MPP=UNKNOWN": 145,
+      "aperio.AppMag=UNKNOWN": 145,
+      "hamamatsu.SourceLens=UNKNOWN": 281,
+      "openslide.mpp-x=0.1037946417927742": 140,
+      "openslide.mpp-y=0.1037946417927742": 140,
+      "openslide.objective-power=40.0": 140,
+      "openslide.mpp-x=0.25259999999999999": 136,
+      "openslide.mpp-y=0.25259999999999999": 136,
+      "openslide.objective-power=40": 136,
+      "aperio.MPP=0.2526": 136,
+      "aperio.AppMag=40": 136
+    },
+    "unknown_counts": {
+      "openslide.mpp-x": 5,
+      "openslide.mpp-y": 5,
+      "openslide.objective-power": 5,
+      "aperio.MPP": 145,
+      "aperio.AppMag": 145
+    }
+  },
+  "limitations": [
+    "Whole-bbox coverage is simulated with centered candidate origins; it does not establish a final inference grid.",
+    "Model input sizes are geometric candidates only until GPU benchmark results are added.",
+    "Unknown MPP/objective properties remain UNKNOWN; no physical-scale equivalence is assumed."
+  ]
+}
