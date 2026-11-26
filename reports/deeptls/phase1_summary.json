@@ -1,0 +1,114 @@
+{
+  "audit_time_utc": "2026-11-26T08:46:34.573567+00:00",
+  "python": "3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]",
+  "platform": "Linux-6.8.0-138-generic-x86_64-with-glibc2.35",
+  "old_root": "/data2/lyt/TLS_Detection_Starter",
+  "deeptls_root": "/data2/lyt/TLS_Detection_Starter/DeepTLS",
+  "authoritative_source": "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/split_v2_20261120/split_v2_training_manifest.csv",
+  "authoritative_source_sha256": "b5f8009f00c95ed791dc933ace5dc7174873ae2fff9551ee35780ccaec6b20a7",
+  "authoritative_split_files": {
+    "train": {
+      "path": "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/split_v2_20261120/manifests/train.csv",
+      "sha256": "358440f4f233f05236ab80bac2a73b3c95a51260f136895a3727b1658a83be05",
+      "rows": 195
+    },
+    "val": {
+      "path": "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/split_v2_20261120/manifests/val.csv",
+      "sha256": "823236e4afe86fc412b964ee2602414b4b2b02a7af91cf79fe2d718bc27d53e2",
+      "rows": 57
+    },
+    "test": {
+      "path": "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/split_v2_20261120/manifests/test.csv",
+      "sha256": "82853708846f89ff26f8bf0195fdb35a5013142ece8add1b4cf2f00c271d96bb",
+      "rows": 29
+    }
+  },
+  "counts": {
+    "authoritative_wsi": 281,
+    "authoritative_v2_split": {
+      "test": 29,
+      "train": 195,
+      "val": 57
+    },
+    "source_manifest_split_field": {
+      "test": 29,
+      "train": 195,
+      "val": 57
+    },
+    "v2_manifest_files": {
+      "train": 195,
+      "val": 57,
+      "test": 29
+    },
+    "annotation_rows": 2878,
+    "primary_tls": 2179,
+    "secondary_tls": 699,
+    "source_rows": 281,
+    "legacy_data_splits_v2_rows": 284
+  },
+  "excluded_slides": [
+    {
+      "WSI_ID": "2018943-15-16",
+      "Patient_ID": "2018943",
+      "Reason": "64x64_grid_annotation_excluded",
+      "Raw_Unit_Count": "466",
+      "Primary_Raw_Unit_Count": "464",
+      "Secondary_Raw_Unit_Count": "2"
+    },
+    {
+      "WSI_ID": "2027205-17",
+      "Patient_ID": "2027205",
+      "Reason": "64x64_grid_annotation_excluded",
+      "Raw_Unit_Count": "1008",
+      "Primary_Raw_Unit_Count": "21",
+      "Secondary_Raw_Unit_Count": "987"
+    },
+    {
+      "WSI_ID": "2027278-13-14",
+      "Patient_ID": "2027278",
+      "Reason": "64x64_grid_annotation_excluded",
+      "Raw_Unit_Count": "1421",
+      "Primary_Raw_Unit_Count": "243",
+      "Secondary_Raw_Unit_Count": "1178"
+    }
+  ],
+  "set_reconciliation": {
+    "source_minus_authoritative": [],
+    "authoritative_minus_source": [],
+    "legacy_minus_authoritative": [
+      "2018943-15-16",
+      "2027205-17",
+      "2027278-13-14"
+    ],
+    "authoritative_minus_legacy": [],
+    "v2_union_minus_authoritative": [],
+    "authoritative_minus_v2_union": []
+  },
+  "patient_group_leakage": {
+    "group_count": 152,
+    "leaky_group_count": 0,
+    "examples": {}
+  },
+  "checks": {
+    "all_authoritative_rows_have_source_row": true,
+    "v2_split_counts_are_195_57_29": true,
+    "v2_files_partition_without_overlap": true,
+    "patient_group_no_cross_split_leakage": true,
+    "annotation_counts_match_manifest": true,
+    "all_feature_files_exist": true,
+    "all_coords_files_exist": true,
+    "all_feature_coord_rows_match": true,
+    "all_raw_wsi_links_resolve": true,
+    "legacy_284_difference_is_excluded_set": true
+  },
+  "exceptions": {
+    "count": 0,
+    "by_type": {}
+  },
+  "notes": [
+    "V2 split assignment is taken from split_v2_training_manifest.csv V2_Split and the three split_v2_20261120/manifests/*.csv files.",
+    "TLS_Instance_Clean_v1/all_labeled.csv Split is retained as legacy_split_field; it differs from V2_Split for some rows and is not used as the authoritative V2 assignment.",
+    "Patient metadata status is provisional filename-prefix grouping; clinical patient metadata was not available.",
+    "This audit does not claim cell-level annotation availability and does not create masks from TLS polygons."
+  ]
+}
