@@ -1,0 +1,92 @@
+{
+  "generated_at_utc": "2026-11-26T09:26:37.584145+00:00",
+  "status": "PASS_WITH_LIMITATION",
+  "old_root_read_only": "/data2/lyt/TLS_Detection_Starter",
+  "deeptls_root": "/data2/lyt/TLS_Detection_Starter/DeepTLS",
+  "annotation_root": "/data2/lyt/TLS_Detection_Starter/data/TLS_Instance_Clean_v1/annotations",
+  "xml_file_count": 562,
+  "empty_xml_file_count": 167,
+  "empty_xml_examples": [
+    "1700383-15-16/Primary TLS.xml",
+    "1712432-17-18.dyqx/Secondary TLS.xml",
+    "2019399-43-44/Secondary TLS.xml",
+    "2019399-47-48/Secondary TLS.xml",
+    "2020208-27-28/Secondary TLS.xml",
+    "2020361-19-20/Secondary TLS.xml",
+    "2020361-23-24/Secondary TLS.xml",
+    "20230922_082354_0/Primary TLS.xml",
+    "2028196-11-12/Secondary TLS.xml",
+    "2028196-13-14/Secondary TLS.xml",
+    "2340859-06-1053476/Primary TLS.xml",
+    "PA2015013-13-14/Secondary TLS.xml",
+    "PA2018692-31-32/Secondary TLS.xml",
+    "PA2018692-33/Secondary TLS.xml",
+    "PA2019433-31-32/Secondary TLS.xml",
+    "PA2020172-15-16/Secondary TLS.xml",
+    "PA2020381-11-12/Secondary TLS.xml",
+    "PA2021114-19-20/Secondary TLS.xml",
+    "PA2021754-27-28/Secondary TLS.xml",
+    "PA2021755-11-12/Secondary TLS.xml"
+  ],
+  "xml_parse_error_count": 0,
+  "raw_object_count": 2878,
+  "valid_polygon_record_count": 2878,
+  "invalid_record_count": 0,
+  "class_counts": {
+    "Primary TLS": 2179,
+    "Secondary TLS": 699
+  },
+  "schema_root_tags": {
+    "annotation": 562
+  },
+  "object_tag_counts": {
+    "annotation": 562,
+    "bndbox": 2878,
+    "name": 2878,
+    "object": 2878,
+    "point": 1164293,
+    "x": 1164293,
+    "y": 1164293
+  },
+  "raw_labels": {
+    "Primary TLS": 2179,
+    "Secondary TLS": 699
+  },
+  "object_attribute_names": [],
+  "all_child_tags": [
+    "annotation",
+    "bndbox",
+    "name",
+    "object",
+    "point",
+    "x",
+    "y"
+  ],
+  "explicit_instance_identifier_fields": [],
+  "cell_level_ground_truth": "NOT FOUND (raw XML labels are TLS-level only; no cell/tumor/lymphocyte labels detected)",
+  "polygon_semantics": "Point contours are preserved. BBox extrema are derived audit fields only; bndbox is not treated as rectangular ground truth.",
+  "duplicate_exact_fingerprint_group_count": 0,
+  "duplicate_exact_record_count": 0,
+  "parser_vs_old_manifest_record_count": 2878,
+  "parser_vs_old_manifest_geometry_multiset_match": true,
+  "parser_vs_old_manifest_fingerprint_multiset_match": false,
+  "phase1_wsi_class_count_mismatch_count": 0,
+  "positive_bbox_overlap_pair_count": 150,
+  "bbox_iou_ge_0_5_pair_count": 6,
+  "small_bbox_any_le_64_count": 0,
+  "small_bbox_both_le_64_count": 0,
+  "edge_flag_record_count": 0,
+  "overlay_requested_count": 20,
+  "overlay_selected_count": 20,
+  "overlay_success_count": 20,
+  "overlay_failure_count": 0,
+  "hard_fail": [],
+  "limitations": [
+    "No cell-level ground-truth labels were found in the raw XML; Cell Mask R-CNN supervision is therefore not established.",
+    "No explicit TLS instance identifier field was found in the XML schema; source XML/object index and polygon fingerprint are retained as provenance keys.",
+    "Patient metadata remains unavailable in Phase 1, so the split grouping is still the historical filename-prefix grouping."
+  ],
+  "output_records": "/data2/lyt/TLS_Detection_Starter/DeepTLS/data/manifests/deeptls/deeptls_annotation_records.csv",
+  "output_overlap_pairs": "/data2/lyt/TLS_Detection_Starter/DeepTLS/reports/deeptls/phase2_overlap_pairs.csv",
+  "output_overlays": "/data2/lyt/TLS_Detection_Starter/DeepTLS/reports/deeptls/phase2_overlays"
+}
