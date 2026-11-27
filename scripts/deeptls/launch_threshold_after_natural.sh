@@ -49,4 +49,5 @@ nohup env CUDA_VISIBLE_DEVICES="$gpu" "$PYTHON" "$ROOT/scripts/deeptls/score_thr
   "${args[@]}" \
   --output "$REPORT_ROOT/score_threshold_analysis.csv" \
   > "$REPORT_ROOT/score_threshold_sweep.log" 2>&1 &
+echo "$!" > "$REPORT_ROOT/threshold_sweep.pid"
 echo "threshold_sweep_pid=$!"
