@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import csv
 import json
+import statistics
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -82,6 +83,41 @@ def main() -> int:
         )
     write_csv(report_root / "sampling_ablation_results.csv", sampling_rows, fields)
     write_csv(report_root / "augmentation_ablation_results.csv", augmentation_rows, fields)
+
+    seed_rows = []
+    for path in sorted(report_root.glob("stage7_seed*_summary.json")):
+        payload = load(path) or {}
+        final = payload.get("final_epoch_metrics", {})
+        seed_rows.append({
+            "experiment_id": path.stem.replace("_summary", ""),
+            "seed": payload.get("seed", ""),
+            "status": payload.get("status", "NOT_FOUND"),
+            "sampling": payload.get("sampling", ""),
+            "augmentation": payload.get("augmentation", ""),
+            "manifest_prefix": payload.get("manifest_prefix", ""),
+            "input_size": payload.get("input_size", ""),
+            "best_box_recall_iou_0_5": payload.get("best_box_recall_iou_0_5", ""),
+            "final_box_recall_iou_0_5": final.get("box_recall_iou_0_5", ""),
+            "final_mask_recall_iou_0_5": final.get("mask_recall_iou_0_5", ""),
+            "final_precision_iou_0_5": final.get("precision_iou_0_5", ""),
+            "final_f1_iou_0_5": final.get("f1_iou_0_5", ""),
+            "summary_path": str(path),
+        })
+    write_csv(report_root / "multi_seed_results.csv", seed_rows, list(seed_rows[0]) if seed_rows else ["status"])
+    seed_values = []
+    for row in seed_rows:
+        try:
+            seed_values.append(float(row["best_box_recall_iou_0_5"]))
+        except (KeyError, TypeError, ValueError):
+            pass
+    seed_summary = {
+        "status": "PASS_3_SEEDS" if len(seed_rows) >= 3 else ("IN_PROGRESS" if seed_rows else "NOT_RUN"),
+        "seed_count": len(seed_rows),
+        "best_box_recall_mean": statistics.mean(seed_values) if seed_values else None,
+        "best_box_recall_std": statistics.stdev(seed_values) if len(seed_values) >= 2 else 0.0,
+        "rows": seed_rows,
+    }
+    (report_root / "multi_seed_summary.json").write_text(json.dumps(seed_summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     coverage = {"1024": 0.0483, "2048": 0.3954, "4096": 0.7394, "8192": 0.9562}
     scale_rows = []
@@ -161,6 +197,7 @@ def main() -> int:
         f"- Candidate checkpoint: `{final_checkpoint or 'NOT_RUN'}`\n"
         f"- Natural baseline summary: `{natural_path}` ({'FOUND' if natural_path.exists() else 'NOT_FOUND'})\n"
         f"- Sampling ablation rows: `{len(sampling_rows)}`; augmentation rows: `{len(augmentation_rows)}`.\n"
+        f"- Multi-seed rows: `{len(seed_rows)}`; seed gate: `{seed_summary['status']}`.\n"
         f"- Tile-scale rows: `{len(scale_rows)}`.\n"
         f"- Threshold analysis: `{threshold_note}`.\n"
         "- Test evaluation: **NOT INCLUDED IN THIS INTERMEDIATE COMPILATION**; it remains frozen until final selection.\n\n"
