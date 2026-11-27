@@ -100,6 +100,7 @@ def main() -> int:
     parser.add_argument("--deeptls-root", type=Path, default=ROOT)
     parser.add_argument("--cache-dir", type=Path, default=None)
     parser.add_argument("--device", default="cuda:0")
+    parser.add_argument("--manifest-prefix", default="deeptls_rgb_tile_complete_s1024_v2")
     parser.add_argument("--thresholds", nargs="+", type=float, default=[0.01, 0.03, 0.05, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9])
     parser.add_argument("--checkpoint", action="append", nargs=2, metavar=("LABEL", "PATH"), required=True)
     parser.add_argument("--max-tiles", type=int, default=None)
@@ -113,8 +114,8 @@ def main() -> int:
     args.device = torch.device(args.device)
     data_root = args.deeptls_root / "data/manifests/deeptls"
     dataset = DeepTLSTileDataset(
-        manifest_path=data_root / "deeptls_rgb_tile_complete_s1024_v2_manifest.csv",
-        target_map_path=data_root / "deeptls_rgb_tile_complete_s1024_v2_target_map.csv",
+        manifest_path=data_root / f"{args.manifest_prefix}_manifest.csv",
+        target_map_path=data_root / f"{args.manifest_prefix}_target_map.csv",
         old_root=args.old_root,
         split="val",
         task_mode="single_tls",

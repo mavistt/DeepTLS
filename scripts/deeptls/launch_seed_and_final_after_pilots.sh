@@ -88,6 +88,20 @@ final_checkpoint="$REPORT_ROOT/stage1_checkpoints/${final_prefix}_latest.pt"
 if [[ ! -f "$final_checkpoint" ]]; then final_checkpoint="$REPORT_ROOT/stage1_checkpoints/${final_prefix}_best.pt"; fi
 if [[ ! -f "$final_checkpoint" ]]; then echo "FINAL_CHECKPOINT_NOT_FOUND" >&2; exit 4; fi
 
+# Calibrate the selected configuration on its own frozen Val pool before the
+# final Train+Val fit is evaluated on Test.  This avoids reusing a Natural
+# baseline threshold when a scale/sampling/augmentation pilot wins.
+selected_seed_checkpoint="$REPORT_ROOT/stage1_checkpoints/stage7_seed20261127_${experiment_id}_best.pt"
+selected_threshold_csv="$REPORT_ROOT/selected_config_score_threshold_analysis.csv"
+if [[ -f "$selected_seed_checkpoint" ]]; then
+  gpu="$(nvidia-smi --query-gpu=index,memory.free --format=csv,noheader,nounits | awk -F, '{gsub(/[[:space:]]/, "", $1); gsub(/[[:space:]]/, "", $2); print $2, $1}' | sort -nr | awk 'NR == 1 {print $2}')"
+  env CUDA_VISIBLE_DEVICES="$gpu" "$PYTHON" "$ROOT/scripts/deeptls/score_threshold_sweep.py" \
+    --old-root /data2/lyt/TLS_Detection_Starter --deeptls-root "$ROOT" \
+    --manifest-prefix "$manifest" --cache-dir "$cache" --device cuda:0 \
+    --checkpoint selected_seed "$selected_seed_checkpoint" --output "$selected_threshold_csv" \
+    > "$REPORT_ROOT/selected_config_score_threshold_sweep.log" 2>&1 || true
+fi
+
 test_cache="$ROOT/data/cache/rgb_s${cache_size}_test_final"
 if [[ ! -d "$test_cache" || -z "$(find "$test_cache" -maxdepth 1 -type f -name '*.png' -print -quit 2>/dev/null)" ]]; then
   "$PYTHON" "$ROOT/scripts/deeptls/build_rgb_cache.py" \
@@ -97,8 +111,10 @@ if [[ ! -d "$test_cache" || -z "$(find "$test_cache" -maxdepth 1 -type f -name '
 fi
 
 threshold="0.05"
-if [[ -s "$REPORT_ROOT/score_threshold_analysis.csv" ]]; then
-  threshold="$($PYTHON -c 'import csv,sys; rows=list(csv.DictReader(open(sys.argv[1],encoding="utf-8"))); rows=[r for r in rows if r.get("checkpoint_label")=="natural_epoch_best"] or rows; print(max(rows,key=lambda r:float(r.get("f1_iou_0_5",0))).get("score_threshold", "0.05"))' "$REPORT_ROOT/score_threshold_analysis.csv")"
+threshold_source="$selected_threshold_csv"
+if [[ ! -s "$threshold_source" ]]; then threshold_source="$REPORT_ROOT/score_threshold_analysis.csv"; fi
+if [[ -s "$threshold_source" ]]; then
+  threshold="$($PYTHON -c 'import csv,sys; rows=list(csv.DictReader(open(sys.argv[1],encoding="utf-8"))); print(max(rows,key=lambda r:float(r.get("f1_iou_0_5",0))).get("score_threshold", "0.05"))' "$threshold_source")"
 fi
 "$PYTHON" "$ROOT/scripts/deeptls/evaluate_checkpoint_split.py" \
   --old-root /data2/lyt/TLS_Detection_Starter --deeptls-root "$ROOT" \
