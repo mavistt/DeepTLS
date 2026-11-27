@@ -98,7 +98,13 @@ def average_precision(predictions: list[dict[str, Any]], iou_threshold: float = 
     return float(ap)
 
 
-def evaluate(model, samples, device, score_threshold: float = 0.05) -> dict[str, Any]:
+def evaluate(
+    model,
+    samples,
+    device,
+    score_threshold: float = 0.05,
+    input_size: int | None = None,
+) -> dict[str, Any]:
     import torch
 
     model.eval()
@@ -106,16 +112,40 @@ def evaluate(model, samples, device, score_threshold: float = 0.05) -> dict[str,
     per_instance: list[dict[str, Any]] = []
     with torch.no_grad():
         for sample_index, (image, target, meta) in enumerate(samples):
-            prediction = model([image.to(device)])[0]
+            eval_image = image
+            eval_target = target
+            if input_size is not None and tuple(image.shape[-2:]) != (input_size, input_size):
+                import torch.nn.functional as F
+
+                height, width = image.shape[-2:]
+                scale_x = float(input_size) / float(width)
+                scale_y = float(input_size) / float(height)
+                eval_image = F.interpolate(
+                    image.unsqueeze(0),
+                    size=(input_size, input_size),
+                    mode='bilinear',
+                    align_corners=False,
+                ).squeeze(0)
+                eval_target = dict(target)
+                box_scale = image.new_tensor([scale_x, scale_y, scale_x, scale_y])
+                eval_target['boxes'] = target['boxes'] * box_scale
+                eval_target['masks'] = F.interpolate(
+                    target['masks'].unsqueeze(1).float(),
+                    size=(input_size, input_size),
+                    mode='nearest',
+                ).squeeze(1).to(dtype=target['masks'].dtype)
+                if 'area' in target:
+                    eval_target['area'] = target['area'] * (scale_x * scale_y)
+            prediction = model([eval_image.to(device)])[0]
             pred_boxes = prediction["boxes"].detach().cpu().numpy()
             pred_scores = prediction["scores"].detach().cpu().numpy()
             pred_labels = prediction["labels"].detach().cpu().numpy()
             pred_masks = (prediction["masks"].detach().cpu().numpy()[:, 0] >= 0.5) if "masks" in prediction else np.zeros((0, 1024, 1024), dtype=bool)
             keep = pred_scores >= score_threshold
             pred_boxes, pred_scores, pred_labels, pred_masks = pred_boxes[keep], pred_scores[keep], pred_labels[keep], pred_masks[keep]
-            gt_boxes = target["boxes"].detach().cpu().numpy()
-            gt_labels = target["labels"].detach().cpu().numpy()
-            gt_masks = target["masks"].detach().cpu().numpy().astype(bool)
+            gt_boxes = eval_target["boxes"].detach().cpu().numpy()
+            gt_labels = eval_target["labels"].detach().cpu().numpy()
+            gt_masks = eval_target["masks"].detach().cpu().numpy().astype(bool)
             matches = one_to_one_matches(gt_boxes, pred_boxes, gt_labels, pred_labels, False)
             predictions.append({"gt_boxes": gt_boxes, "pred_boxes": pred_boxes, "pred_scores": pred_scores})
             for gt_index, gt_box in enumerate(gt_boxes):

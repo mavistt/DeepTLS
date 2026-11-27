@@ -237,7 +237,13 @@ def main() -> int:
                 print(json.dumps({"epoch": epoch, "step": step, "steps": len(sample_plan), "loss_total": loss_rows[-1]["loss_total"]}), flush=True)
         scheduler.step()
         loss_means = {key: float(np.mean([row[key] for row in loss_rows])) for key in loss_rows[0]}
-        evaluation = {} if val_dataset is None else evaluate(model, (val_dataset[index] for index in range(len(val_dataset))), args.device, args.eval_score_threshold)
+        evaluation = evaluate(
+            model,
+            (val_dataset[index] for index in range(len(val_dataset))),
+            args.device,
+            args.eval_score_threshold,
+            input_size=args.input_size,
+        ) if val_dataset is not None else {}
         metrics = {
             "epoch": epoch,
             "learning_rate": float(optimizer.param_groups[0]["lr"]),
