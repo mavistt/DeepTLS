@@ -157,7 +157,10 @@ def main() -> int:
         if not path.exists():
             write_csv(path, [{"status": status, "note": note}], ["status", "note"])
 
-    threshold_rows = load_rows(report_root / "score_threshold_analysis.csv")
+    threshold_path = report_root / "selected_config_score_threshold_analysis.csv"
+    if not threshold_path.exists():
+        threshold_path = report_root / "score_threshold_analysis.csv"
+    threshold_rows = load_rows(threshold_path)
     threshold_note = "NOT_RUN"
     if threshold_rows:
         usable = []
@@ -167,7 +170,7 @@ def main() -> int:
             except ValueError:
                 continue
         if usable:
-            threshold_note = f"Val max F1 threshold={max(usable)[1]:g}; Test untouched"
+            threshold_note = f"Val max F1 threshold={max(usable)[1]:g} from `{threshold_path.name}`; Test untouched"
 
     final_candidates = sorted(report_root.glob("stage8*summary.json"))
     final_payload = load(final_candidates[-1]) if final_candidates else None
