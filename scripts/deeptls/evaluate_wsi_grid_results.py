@@ -80,9 +80,14 @@ def main() -> int:
         raise FileNotFoundError("No WSI-grid prediction JSON files were found")
 
     gt_by_wsi: dict[str, list[list[float]]] = defaultdict(list)
+    seen_instances: set[tuple[str, str]] = set()
     split_by_wsi: dict[str, str] = {}
     for row in read_csv(target_map):
         wsi_id = row["wsi_id"]
+        instance_key = (wsi_id, row.get("instance_id", ""))
+        if instance_key in seen_instances:
+            continue
+        seen_instances.add(instance_key)
         gt_by_wsi[wsi_id].append([float(row[name]) for name in ("original_bbox_xmin", "original_bbox_ymin", "original_bbox_xmax", "original_bbox_ymax")])
         split_by_wsi[wsi_id] = row.get("split_v2", "UNKNOWN")
 

@@ -53,7 +53,12 @@ def main() -> int:
         raise FileNotFoundError("No WSI-grid prediction JSON files were found")
     target_map = args.target_map or (root / "data/manifests/deeptls/deeptls_rgb_tile_complete_s1024_v2_target_map.csv")
     gt_by_wsi: dict[str, list[list[float]]] = defaultdict(list)
+    seen_instances: set[tuple[str, str]] = set()
     for row in read_csv(target_map):
+        instance_key = (row["wsi_id"], row.get("instance_id", ""))
+        if instance_key in seen_instances:
+            continue
+        seen_instances.add(instance_key)
         gt_by_wsi[row["wsi_id"]].append([float(row[name]) for name in ("original_bbox_xmin", "original_bbox_ymin", "original_bbox_xmax", "original_bbox_ymax")])
     payloads = [(json.loads(path.read_text(encoding="utf-8")), path) for path in prediction_paths]
     thresholds = [float(value) for value in args.thresholds.split(",") if value.strip()]
