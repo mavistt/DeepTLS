@@ -42,6 +42,9 @@ def main() -> int:
     parser.add_argument("--old-root", type=Path, default=Path("/data2/lyt/TLS_Detection_Starter"))
     parser.add_argument("--deeptls-root", type=Path, default=ROOT)
     parser.add_argument("--cache-dir", type=Path, default=None)
+    parser.add_argument("--manifest-prefix", default="deeptls_rgb_tile_complete_s1024_v2")
+    parser.add_argument("--split", choices=("train", "val"), default="val")
+    parser.add_argument("--output-prefix", default="")
     parser.add_argument("--checkpoint", type=Path, required=True)
     parser.add_argument("--device", default="cuda:0")
     parser.add_argument("--max-tiles", type=int, default=None)
@@ -60,10 +63,10 @@ def main() -> int:
     input_size = int(checkpoint.get("input_size", 512))
     data_root = args.deeptls_root / "data/manifests/deeptls"
     dataset = DeepTLSTileDataset(
-        manifest_path=data_root / "deeptls_rgb_tile_complete_s1024_v2_manifest.csv",
-        target_map_path=data_root / "deeptls_rgb_tile_complete_s1024_v2_target_map.csv",
+        manifest_path=data_root / f"{args.manifest_prefix}_manifest.csv",
+        target_map_path=data_root / f"{args.manifest_prefix}_target_map.csv",
         old_root=args.old_root,
-        split="val",
+        split=args.split,
         task_mode="single_tls",
         rgb_cache_dir=args.cache_dir,
     )
@@ -191,7 +194,8 @@ def main() -> int:
                 print(json.dumps({"evaluation_tile": tile_index + 1, "tiles": len(dataset)}), flush=True)
 
     report_root = args.deeptls_root / "reports/deeptls"
-    output_csv = report_root / "per_instance_error_diagnosis.csv"
+    output_prefix = f"{args.output_prefix}_" if args.output_prefix else ""
+    output_csv = report_root / f"{output_prefix}per_instance_error_diagnosis.csv"
     write_csv(output_csv, rows)
     rpn_out: dict[str, Any] = {}
     for stage, values_by_capacity in rpn_summary.items():
@@ -205,11 +209,15 @@ def main() -> int:
                 "recall_iou_0_75": float((values_array >= 0.75).mean()),
                 "mean_max_iou": float(values_array.mean()) if len(values_array) else 0.0,
             }
-    (report_root / "single_tls_rpn_proposal_recall.json").write_text(json.dumps(rpn_out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    rpn_path = report_root / f"{output_prefix}single_tls_rpn_proposal_recall.json"
+    rpn_path.write_text(json.dumps(rpn_out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     stage_keys = ["rpn_actual_top20_failure", "rpn_capacity_failure_at1000", "roi_input_failure", "roi_regression_failure", "classification_or_score_failure", "mask_only_failure"]
     summary = {
         "status": "PASS_WITH_LIMITATION",
         "checkpoint": str(args.checkpoint),
+        "manifest_prefix": args.manifest_prefix,
+        "split": args.split,
+        "output_prefix": args.output_prefix,
         "tile_count": len(dataset),
         "instance_count": len(rows),
         "score_threshold": args.score_threshold,
@@ -240,7 +248,8 @@ def main() -> int:
             "Formal WSI-level recall/counting remains restricted by annotation completeness.",
         ],
     }
-    (report_root / "single_tls_error_diagnosis.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    summary_path = report_root / f"{output_prefix}single_tls_error_diagnosis.json"
+    summary_path.write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     lines = [
         "# Single-class TLS per-instance error diagnosis",
         "",
@@ -265,7 +274,7 @@ def main() -> int:
         "",
         "Formal WSI-level interpretation remains limited by annotation completeness.",
     ]
-    (report_root / "error_analysis.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    (report_root / f"{output_prefix}error_analysis.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(json.dumps({"status": summary["status"], "tile_count": len(dataset), "instance_count": len(rows), "box_recall_iou_0_5": summary["box_recall_iou_0_5"], "mask_recall_iou_0_5": summary["mask_recall_iou_0_5"], "stage_failure_counts": summary["stage_failure_counts"]}, ensure_ascii=False, indent=2))
     return 0
 
