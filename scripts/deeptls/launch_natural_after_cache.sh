@@ -20,7 +20,7 @@ for pid in "$@"; do
 done
 
 manifest="$ROOT/data/manifests/deeptls/deeptls_rgb_tile_complete_s1024_v2_manifest.csv"
-expected="$(awk -F, 'NR > 1 && ($3 == "train" || $3 == "val") {n++} END {print n + 0}' "$manifest")"
+expected="$("$PYTHON" -c 'import csv, sys; print(sum(1 for row in csv.DictReader(open(sys.argv[1], encoding="utf-8-sig", newline="")) if row.get("split_v2") in {"train", "val"}))' "$manifest")"
 actual="$(find "$CACHE_DIR" -maxdepth 1 -type f -name '*.png' | wc -l)"
 echo "cache_expected=$expected cache_actual=$actual"
 if [[ "$actual" -ne "$expected" ]]; then
