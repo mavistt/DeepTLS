@@ -22,7 +22,12 @@ run_scale() {
   local prefix="deeptls_rgb_tile_s${size}"
   local cache="$ROOT/data/cache/rgb_s${size}_v2"
   local log="$REPORT_ROOT/scale_${size}_i${input}_pilot.log"
+  local summary="$REPORT_ROOT/stage2_scale_s${size}_i${input}_natural_pilot_summary.json"
   local expected actual gpu
+  if [[ -f "$summary" ]]; then
+    echo "summary_exists size=$size input=$input summary=$summary" | tee -a "$REPORT_ROOT/scale_pilots_launcher.log"
+    return 0
+  fi
   if [[ ! -f "$ROOT/data/manifests/deeptls/${prefix}_target_map.csv" ]]; then
     echo "missing target map for size=$size" | tee "$log"
     return 1
@@ -50,9 +55,17 @@ run_scale() {
     >> "$log" 2>&1
 }
 
-run_scale 2048 1024 || true
-run_scale 4096 1024 || true
+scale_ok=1
+run_scale 2048 1024 || scale_ok=0
+run_scale 4096 1024 || scale_ok=0
 
 # The 4096 -> 2048 configuration is intentionally deferred to a bounded
 # memory smoke; a full run is scheduled only after a GPU-memory gate passes.
-echo "scale_pilots_complete" >> "$REPORT_ROOT/scale_pilots_launcher.log"
+if [[ "$scale_ok" -eq 1 \
+  && -f "$REPORT_ROOT/stage2_scale_s2048_i1024_natural_pilot_summary.json" \
+  && -f "$REPORT_ROOT/stage2_scale_s4096_i1024_natural_pilot_summary.json" ]]; then
+  echo "scale_pilots_complete" >> "$REPORT_ROOT/scale_pilots_launcher.log"
+else
+  echo "scale_pilots_incomplete" >> "$REPORT_ROOT/scale_pilots_launcher.log"
+  exit 1
+fi

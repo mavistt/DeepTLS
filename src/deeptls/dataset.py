@@ -39,6 +39,7 @@ def build_mask_target(target_rows: list[dict[str, str]], width: int, height: int
     boxes: list[list[float]] = []
     labels: list[int] = []
     masks: list[np.ndarray] = []
+    empty_mask_instances: list[str] = []
     for row in target_rows:
         polygon = json.loads(row["polygon_points_tile_clipped_json"])
         bbox = polygon_bbox(polygon)
@@ -49,11 +50,20 @@ def build_mask_target(target_rows: list[dict[str, str]], width: int, height: int
             raise ValueError(f"target has degenerate box: {row.get('instance_id')} {bbox}")
         mask = rasterize_polygon(polygon, width, height)
         if int(mask.sum()) <= 0:
-            raise ValueError(f"target rasterized to empty mask: {row.get('instance_id')}")
+            # A polygon can survive geometric clipping as a sub-pixel fragment
+            # at a tile corner.  It is not a trainable instance after rasterize
+            # and must not abort an otherwise valid tile containing other TLS.
+            empty_mask_instances.append(str(row.get("instance_id")))
+            continue
         boxes.append([xmin, ymin, xmax, ymax])
         labels.append(int(row["class_id"]) + 1)  # 0 is reserved for background.
         masks.append(mask)
     if not masks:
+        if empty_mask_instances:
+            raise ValueError(
+                "all target polygons rasterized to empty masks: "
+                + ", ".join(empty_mask_instances)
+            )
         raise RuntimeError("selected tile contains no TLS instances")
     return {
         "boxes": torch.tensor(boxes, dtype=torch.float32),
