@@ -1,0 +1,59 @@
+{
+  "status": "PASS_WITH_LIMITATION",
+  "task": "single-foreground TLS Mask R-CNN",
+  "mode": "pilot",
+  "sampling": "Balanced-40",
+  "train_split": "train",
+  "eval_split": "val",
+  "num_classes": 2,
+  "class_map": {
+    "0": "background",
+    "1": "TLS"
+  },
+  "source_class_metadata_preserved": true,
+  "input_size": 512,
+  "train_tile_count": 2047,
+  "eval_tile_count": 549,
+  "steps": 512,
+  "checkpoint": "/data2/lyt/TLS_Detection_Starter/DeepTLS/reports/deeptls/stage1_checkpoints/stage1_e2_single_tls_balanced40_pilot_s1024_i512.pt",
+  "official_weights": "https://download.pytorch.org/models/maskrcnn_resnet50_fpn_v2_coco-73cbd019.pth",
+  "new_tls_heads": [
+    "roi_heads.box_predictor",
+    "roi_heads.mask_predictor"
+  ],
+  "loss_initial": 3.331592559814453,
+  "loss_final": 0.9500997066497803,
+  "elapsed_seconds": 887.6476036887616,
+  "evaluation": {
+    "tile_count": 549,
+    "gt_count": 556,
+    "prediction_count": 422,
+    "box_recall_iou_0_5": 0.6420863309352518,
+    "box_recall_iou_0_3": 0.6654676258992805,
+    "box_recall_iou_0_75": 0.5359712230215827,
+    "mask_recall_iou_0_5": 0.6079136690647482,
+    "precision_iou_0_5": 0.8459715639810427,
+    "f1_iou_0_5": 0.7300613496932515,
+    "ap50": 0.631748056549816,
+    "ap75": 0.48834270893820464,
+    "count_mae": 0.4225865209471767,
+    "count_bias": -0.24408014571949,
+    "by_source_class": {
+      "0": {
+        "count": 416,
+        "box_recall_iou_0_5": 0.6923076923076923,
+        "mask_recall_iou_0_5": 0.6538461538461539
+      },
+      "1": {
+        "count": 140,
+        "box_recall_iou_0_5": 0.4928571428571429,
+        "mask_recall_iou_0_5": 0.4714285714285714
+      }
+    }
+  },
+  "limitations": [
+    "Current RGB dataset is annotation-bearing positive tiles; unlabeled regions are not verified negatives.",
+    "Formal WSI-level recall/counting remains restricted by annotation completeness.",
+    "This experiment does not start Swin/SENet or Cell Mask R-CNN."
+  ]
+}

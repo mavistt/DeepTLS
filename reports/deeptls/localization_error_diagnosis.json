@@ -1,0 +1,53 @@
+{
+  "status": "PASS_WITH_LIMITATION",
+  "checkpoint": "/data2/lyt/TLS_Detection_Starter/DeepTLS/reports/deeptls/stage1_checkpoints/e0_dual_baseline_s1024_i512.pt",
+  "checkpoint_rebuilt_this_run": false,
+  "checkpoint_source": "existing local diagnostic checkpoint",
+  "model": "torchvision Mask R-CNN ResNet50 FPN v2",
+  "torchvision_version": "0.18.0+cu121",
+  "input_size": 512,
+  "tile_count": 16,
+  "instance_count": 16,
+  "stage_failure_counts": {
+    "rpn_actual_top20_failure_at_0_5": 0,
+    "rpn_capacity_failure_at_1000": 0,
+    "roi_input_failure_at_0_5": 1,
+    "roi_regression_failure_at_0_5": 0,
+    "classification_or_score_failure": 2,
+    "mask_only_failure": 0
+  },
+  "class_agnostic_box_recall_iou_0_5": 0.8125,
+  "class_aware_box_recall_iou_0_5": 0.8125,
+  "mask_recall_iou_0_5": 0.8125,
+  "class_agnostic_box_recall_iou_0_3": 0.8125,
+  "class_agnostic_box_recall_iou_0_75": 0.6875,
+  "confusion_matrix": {
+    "gt_1_pred_0": 1,
+    "gt_1_pred_1": 7,
+    "gt_1_pred_2": 4,
+    "gt_2_pred_0": 2,
+    "gt_2_pred_1": 0,
+    "gt_2_pred_2": 2
+  },
+  "size_bins": {
+    "small": {
+      "count": 0,
+      "box_recall_iou_0_5": 0.0
+    },
+    "medium": {
+      "count": 0,
+      "box_recall_iou_0_5": 0.0
+    },
+    "large": {
+      "count": 16,
+      "box_recall_iou_0_5": 0.8125
+    }
+  },
+  "visual_directory": "/data2/lyt/TLS_Detection_Starter/DeepTLS/reports/deeptls/stage1_e0_diagnostics",
+  "limitations": [
+    "No pre-existing checkpoint was found; this checkpoint is a reproducible diagnostic reconstruction.",
+    "The 16-tile set is a training overfit diagnostic, not validation/test performance.",
+    "RPN/ROI stage associations are diagnostic IoU traces; final metrics use deterministic one-to-one matching.",
+    "Formal WSI recall/counting remains limited by unverified annotation completeness."
+  ]
+}

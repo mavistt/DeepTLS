@@ -59,9 +59,23 @@ reported accuracy. The official COCO checkpoint used in the overfit diagnostic
 is recorded with URL and SHA256 in the corresponding `phase5_overfit_*` report;
 only the TLS box/mask heads were newly initialized.
 
-Phase 6 has not started: Pilot/full training and formal WSI-level counting are
-blocked by the failed multi-WSI overfit gate and the absence of pathologist-
-verified negative/completeness labels. Cell-level GT is still `NOT FOUND`, so
-Cell Mask R-CNN remains blocked. No optimizer checkpoint or GitHub push was
-created by the current completion pass.
+Stage 1 localization work is now recorded under `reports/deeptls/`:
 
+- E0 stage-trace diagnosis and GT Box Oracle isolate RoI classification/score
+  behavior as the dominant failure on the 16-tile diagnostic set; RPN
+  post-NMS proposal recall at IoU 0.5 is already 1.0 at top-20.
+- E1 single-class TLS (`num_classes=2`) Natural overfit and full-train
+  exploratory Pilot are complete. E2 Natural/Balanced-40/Balanced-50
+  comparisons and E3 light synchronized augmentation are complete at the
+  recorded exploratory budgets.
+- The machine-readable comparison is
+  `reports/deeptls/localization_ablation_results.csv`; the consolidated
+  interpretation is `reports/deeptls/localization_training_report.md`.
+- An independent fixed-grid WSI inference path has passed a 2-tile smoke test;
+  it does not use annotation-centered coordinates. Global WSI evaluation and
+  counting remain `BLOCKED` because annotation completeness and verified
+  negatives are not established.
+
+Swin/SENet and Cell Mask R-CNN remain intentionally unstarted. Stage 1
+checkpoints are indexed in `reports/deeptls/stage1_checkpoint_index.md`.
+Changes are committed on this isolated branch only; no GitHub push was made.

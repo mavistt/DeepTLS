@@ -1,0 +1,52 @@
+{
+  "status": "PASS_WITH_LIMITATION",
+  "wsi_id": "1",
+  "source": "/data2/lyt/TLS_Detection_Starter/outputs/prepath/full/labeled_wsi_links/1.mdsx",
+  "checkpoint": "reports/deeptls/stage1_checkpoints/stage1_e1_single_tls_natural_overfit_s1024_i512.pt",
+  "tile_size": 1024,
+  "stride": 768,
+  "independent_grid": true,
+  "uses_annotation_coordinates": false,
+  "wsi_dimensions_level0": [
+    65817,
+    162250
+  ],
+  "candidate_tile_count": 2,
+  "processed_tile_count": 2,
+  "detection_count_before_global_nms": 0,
+  "score_threshold": 0.05,
+  "tiles": [
+    {
+      "tile_index": 0,
+      "origin_x": 0,
+      "origin_y": 0,
+      "padding": {
+        "pad_left": 0,
+        "pad_top": 0,
+        "pad_right": 0,
+        "pad_bottom": 0,
+        "visible_width": 1024,
+        "visible_height": 1024
+      },
+      "detections": []
+    },
+    {
+      "tile_index": 1,
+      "origin_x": 768,
+      "origin_y": 0,
+      "padding": {
+        "pad_left": 0,
+        "pad_top": 0,
+        "pad_right": 0,
+        "pad_bottom": 0,
+        "visible_width": 1024,
+        "visible_height": 1024
+      },
+      "detections": []
+    }
+  ],
+  "limitations": [
+    "This is an inference-path smoke/pilot output; global cross-tile NMS and tissue/negative filtering are not yet formalized.",
+    "Annotation completeness is not verified, so no WSI recall/precision claim is made."
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "status": "PASS_WITH_LIMITATION",
+  "checkpoint": "/data2/lyt/TLS_Detection_Starter/DeepTLS/reports/deeptls/stage1_checkpoints/e0_dual_baseline_s1024_i512.pt",
+  "instance_count": 16,
+  "class_accuracy": 0.625,
+  "box_recall_iou_0_5": 1.0,
+  "mask_recall_iou_0_5": 0.875,
+  "by_source_class": {
+    "1": {
+      "count": 12,
+      "class_accuracy": 0.8333333333333334,
+      "box_recall_iou_0_5": 1.0,
+      "mask_recall_iou_0_5": 0.9166666666666666
+    },
+    "2": {
+      "count": 4,
+      "class_accuracy": 0.0,
+      "box_recall_iou_0_5": 1.0,
+      "mask_recall_iou_0_5": 0.75
+    }
+  },
+  "confusion_matrix": {
+    "gt_1_pred_0": 2,
+    "gt_1_pred_1": 10,
+    "gt_1_pred_2": 0,
+    "gt_2_pred_0": 2,
+    "gt_2_pred_1": 2,
+    "gt_2_pred_2": 0
+  },
+  "limitations": [
+    "Ground-truth boxes are used only for this oracle diagnostic, never for WSI inference.",
+    "The checkpoint is a 16-tile overfit reconstruction, not a validation/test model."
+  ]
+}

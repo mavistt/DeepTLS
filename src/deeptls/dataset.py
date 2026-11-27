@@ -86,7 +86,11 @@ class DeepTLSTileDataset(Dataset):
         wsi_id: str | None = None,
         tile_id: str | None = None,
         max_tiles: int | None = None,
+        task_mode: str = "dual",
     ) -> None:
+        if task_mode not in {"dual", "single_tls"}:
+            raise ValueError(f"unsupported task_mode={task_mode!r}")
+        self.task_mode = task_mode
         self.old_root = Path(old_root)
         tile_rows = read_csv(Path(manifest_path))
         target_rows = read_csv(Path(target_map_path))
@@ -128,6 +132,9 @@ class DeepTLSTileDataset(Dataset):
         image_array = np.asarray(image.convert("RGB"), dtype=np.uint8).copy()
         image_tensor = torch.from_numpy(image_array).permute(2, 0, 1).to(dtype=torch.float32) / 255.0
         target = build_mask_target(self.targets_by_tile[row["tile_id"]], tile_size, tile_size)
+        source_class_ids = target["labels"].clone()
+        if self.task_mode == "single_tls":
+            target["labels"] = torch.ones_like(target["labels"])
         meta = {
             "tile_id": row["tile_id"],
             "wsi_id": row["wsi_id"],
@@ -138,6 +145,8 @@ class DeepTLSTileDataset(Dataset):
             "tile_size_level0": tile_size,
             "padding": padding,
             "instance_ids": [item["instance_id"] for item in self.targets_by_tile[row["tile_id"]]],
+            "source_class_ids": source_class_ids.tolist(),
+            "task_mode": self.task_mode,
         }
         return image_tensor, target, meta
 

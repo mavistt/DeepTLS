@@ -1,0 +1,52 @@
+[transformers] Disabling PyTorch because PyTorch >= 2.6 is required but found 2.3.0+cu121
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+{"step": 1, "loss_total": 2.9138247966766357}
+{"step": 32, "loss_total": 1.4308520555496216}
+{"step": 64, "loss_total": 0.6866194009780884}
+{"step": 96, "loss_total": 1.4472706317901611}
+{"step": 128, "loss_total": 2.0517263412475586}
+{"step": 160, "loss_total": 1.871614933013916}
+{"step": 192, "loss_total": 1.7990516424179077}
+{"step": 224, "loss_total": 1.885327935218811}
+{"step": 256, "loss_total": 1.313012957572937}
+{"step": 288, "loss_total": 1.5770512819290161}
+{"step": 320, "loss_total": 2.31306529045105}
+{"step": 352, "loss_total": 3.7272355556488037}
+{"step": 384, "loss_total": 0.7567842602729797}
+{"step": 416, "loss_total": 1.0167667865753174}
+{"step": 448, "loss_total": 1.9535828828811646}
+{"step": 480, "loss_total": 4.498534202575684}
+{"step": 512, "loss_total": 4.017420768737793}
+{
+  "status": "PASS_WITH_LIMITATION",
+  "mode": "pilot",
+  "sampling": "Natural",
+  "evaluation": {
+    "tile_count": 549,
+    "gt_count": 556,
+    "prediction_count": 1189,
+    "box_recall_iou_0_5": 0.7787769784172662,
+    "box_recall_iou_0_3": 0.8057553956834532,
+    "box_recall_iou_0_75": 0.5935251798561151,
+    "mask_recall_iou_0_5": 0.658273381294964,
+    "precision_iou_0_5": 0.3641715727502103,
+    "f1_iou_0_5": 0.49627507163323775,
+    "ap50": 0.6959889332840095,
+    "ap75": 0.4960316752679452,
+    "count_mae": 1.5282331511839709,
+    "count_bias": 1.1530054644808743,
+    "by_source_class": {
+      "0": {
+        "count": 416,
+        "box_recall_iou_0_5": 0.8100961538461539,
+        "mask_recall_iou_0_5": 0.6899038461538461
+      },
+      "1": {
+        "count": 140,
+        "box_recall_iou_0_5": 0.6857142857142857,
+        "mask_recall_iou_0_5": 0.5642857142857143
+      }
+    }
+  },
+  "checkpoint": "/data2/lyt/TLS_Detection_Starter/DeepTLS/reports/deeptls/stage1_checkpoints/stage1_e2_single_tls_natural_pilot_s1024_i512.pt"
+}

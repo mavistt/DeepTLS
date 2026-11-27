@@ -1,0 +1,41 @@
+[transformers] Disabling PyTorch because PyTorch >= 2.6 is required but found 2.3.0+cu121
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+{"step": 1, "loss_total": 1.793077826499939}
+{"step": 32, "loss_total": 0.668280303478241}
+{"step": 64, "loss_total": 0.8135837912559509}
+{"step": 96, "loss_total": 0.9644345641136169}
+{"step": 128, "loss_total": 0.4829978942871094}
+{"evaluation_tile": 1}
+{
+  "status": "PASS_WITH_LIMITATION",
+  "mode": "overfit",
+  "sampling": "Natural",
+  "evaluation": {
+    "tile_count": 16,
+    "gt_count": 16,
+    "prediction_count": 15,
+    "box_recall_iou_0_5": 0.8125,
+    "box_recall_iou_0_3": 0.8125,
+    "box_recall_iou_0_75": 0.625,
+    "mask_recall_iou_0_5": 0.8125,
+    "precision_iou_0_5": 0.8666666666666667,
+    "f1_iou_0_5": 0.8387096774193549,
+    "ap50": 0.8125,
+    "ap75": 0.5675574425574426,
+    "count_mae": 0.3125,
+    "count_bias": -0.0625,
+    "by_source_class": {
+      "0": {
+        "count": 12,
+        "box_recall_iou_0_5": 0.9166666666666666,
+        "mask_recall_iou_0_5": 0.9166666666666666
+      },
+      "1": {
+        "count": 4,
+        "box_recall_iou_0_5": 0.5,
+        "mask_recall_iou_0_5": 0.5
+      }
+    }
+  },
+  "checkpoint": "/data2/lyt/TLS_Detection_Starter/DeepTLS/reports/deeptls/stage1_checkpoints/stage1_e3_single_tls_light_aug_overfit_s1024_i512.pt"
+}
