@@ -62,8 +62,8 @@ def make_model(weights: Any, input_size: int):
 def load_dataset(args, split: str) -> DeepTLSTileDataset:
     data_root = args.deeptls_root / "data/manifests/deeptls"
     dataset = DeepTLSTileDataset(
-        manifest_path=data_root / "deeptls_rgb_tile_complete_s1024_v2_manifest.csv",
-        target_map_path=data_root / "deeptls_rgb_tile_complete_s1024_v2_target_map.csv",
+        manifest_path=data_root / f"{args.manifest_prefix}_manifest.csv",
+        target_map_path=data_root / f"{args.manifest_prefix}_target_map.csv",
         old_root=args.old_root,
         split=split,
         task_mode="single_tls",
@@ -103,6 +103,7 @@ def save_checkpoint(path: Path, *, model, optimizer, scheduler, epoch: int, args
             "num_classes": 2,
             "class_map": {"0": "background", "1": "TLS"},
             "input_size": args.input_size,
+            "manifest_prefix": args.manifest_prefix,
             "sampling": args.sampling,
             "augmentation": args.augmentation,
             "seed": args.seed,
@@ -121,6 +122,7 @@ def main() -> int:
     parser.add_argument("--old-root", type=Path, default=Path("/data2/lyt/TLS_Detection_Starter"))
     parser.add_argument("--deeptls-root", type=Path, default=ROOT)
     parser.add_argument("--cache-dir", type=Path, default=None)
+    parser.add_argument("--manifest-prefix", default="deeptls_rgb_tile_complete_s1024_v2")
     parser.add_argument("--device", default="cuda:0")
     parser.add_argument("--input-size", type=int, default=512)
     parser.add_argument("--epochs", type=int, default=10)
@@ -154,7 +156,8 @@ def main() -> int:
         torch.cuda.set_device(args.device)
         torch.cuda.empty_cache()
 
-    target_rows = read_csv(args.deeptls_root / "data/manifests/deeptls/deeptls_rgb_tile_complete_s1024_v2_target_map.csv")
+    data_root = args.deeptls_root / "data/manifests/deeptls"
+    target_rows = read_csv(data_root / f"{args.manifest_prefix}_target_map.csv")
     train_dataset = load_dataset(args, "train")
     val_dataset = load_dataset(args, "val")
     exposure_rows = build_exposure_rows(train_dataset.rows, target_rows, split="train")
@@ -264,6 +267,7 @@ def main() -> int:
         "class_map": {"0": "background", "1": "TLS"},
         "source_class_metadata_preserved": True,
         "input_size": args.input_size,
+        "manifest_prefix": args.manifest_prefix,
         "sampling": args.sampling,
         "augmentation": args.augmentation,
         "epochs": args.epochs,
