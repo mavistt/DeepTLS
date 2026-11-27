@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""Independent fixed-grid WSI inference smoke/pilot for DeepTLS.
+"""Independent tissue-aware WSI grid inference with global deduplication.
 
-Grid origins depend only on WSI dimensions, tile size and stride.  They never
-read annotation coordinates, so this path is suitable for actual inference;
-annotation comparison remains a separate, completeness-gated evaluation.
+This path never reads annotation coordinates. It generates an overlapping grid,
+filters near-white tiles by a recorded tissue fraction, restores boxes and
+binary masks to Level-0 coordinates, and performs conservative global
+cross-tile deduplication. Annotation comparison remains separate and
+provisional while completeness is unresolved.
 """
 
 from __future__ import annotations
@@ -34,6 +36,46 @@ def grid_origins(width: int, height: int, tile_size: int, stride: int):
     return [(x, y) for y in axis(height) for x in axis(width)]
 
 
+def box_iou(a, b) -> float:
+    x1 = max(float(a[0]), float(b[0]))
+    y1 = max(float(a[1]), float(b[1]))
+    x2 = min(float(a[2]), float(b[2]))
+    y2 = min(float(a[3]), float(b[3]))
+    inter = max(0.0, x2 - x1) * max(0.0, y2 - y1)
+    area_a = max(0.0, float(a[2]) - float(a[0])) * max(0.0, float(a[3]) - float(a[1]))
+    area_b = max(0.0, float(b[2]) - float(b[0])) * max(0.0, float(b[3]) - float(b[1]))
+    union = area_a + area_b - inter
+    return inter / union if union > 0 else 0.0
+
+
+def rle_encode(mask: np.ndarray) -> list[int]:
+    flat = np.asarray(mask, dtype=np.uint8).reshape(-1)
+    padded = np.concatenate(([0], flat, [0]))
+    changes = np.flatnonzero(padded[1:] != padded[:-1])
+    return np.diff(changes).astype(int).tolist()
+
+
+def serialize_mask(mask: np.ndarray, origin_x: int, origin_y: int) -> dict:
+    return {
+        "format": "binary_mask_rle_row_major_starting_with_zero_run",
+        "size_hw": [int(mask.shape[0]), int(mask.shape[1])],
+        "origin_level0_xy": [int(origin_x), int(origin_y)],
+        "rle_row_major": rle_encode(mask),
+    }
+
+
+def deduplicate(detections: list[dict], iou_threshold: float) -> tuple[list[dict], int]:
+    kept: list[dict] = []
+    suppressed = 0
+    for candidate in sorted(detections, key=lambda item: (-float(item["score"]), item["tile_index"])):
+        if any(box_iou(candidate["box_global_level0"], existing["box_global_level0"]) >= iou_threshold for existing in kept):
+            suppressed += 1
+        else:
+            candidate["global_instance_index"] = len(kept)
+            kept.append(candidate)
+    return kept, suppressed
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--old-root", type=Path, default=Path("/data2/lyt/TLS_Detection_Starter"))
@@ -43,24 +85,26 @@ def main() -> int:
     parser.add_argument("--device", default="cuda:0")
     parser.add_argument("--tile-size", type=int, default=1024)
     parser.add_argument("--stride", type=int, default=768)
-    parser.add_argument("--max-tiles", type=int, default=16, help="0 means all independent-grid tiles")
+    parser.add_argument("--max-tiles", type=int, default=0, help="0 means all independent-grid tiles")
     parser.add_argument("--score-threshold", type=float, default=0.05)
+    parser.add_argument("--min-tissue-fraction", type=float, default=0.05)
+    parser.add_argument("--global-dedupe-iou", type=float, default=0.5)
     parser.add_argument("--output", type=Path, default=None)
     args = parser.parse_args()
-
     args.device = torch.device(args.device)
-    manifest = read_csv(args.deeptls_root / "data/manifests/deeptls/deeptls_rgb_tile_complete_s1024_v2_manifest.csv")
-    matches = [row for row in manifest if row.get("wsi_id") == args.wsi_id]
-    if not matches:
-        raise ValueError(f"WSI not present in manifest: {args.wsi_id}")
-    wsi_row = matches[0]
-    source = resolve_raw_wsi(args.old_root, wsi_row)
 
+    wsi_manifest = read_csv(args.deeptls_root / "data/manifests/deeptls/deeptls_wsi_manifest.csv")
+    matches = [row for row in wsi_manifest if row.get("wsi_id") == args.wsi_id]
+    if not matches:
+        raise ValueError(f"WSI not present in WSI manifest: {args.wsi_id}")
+    source = resolve_raw_wsi(args.old_root, matches[0])
+    checkpoint = torch.load(args.checkpoint, map_location="cpu")
+    input_size = int(checkpoint.get("input_size", 512))
     model = build_maskrcnn(
         num_classes=2,
         variant="resnet50_fpn_v2",
-        min_size=args.tile_size,
-        max_size=args.tile_size,
+        min_size=input_size,
+        max_size=input_size,
         weights=None,
         rpn_pre_nms_top_n_train=50,
         rpn_post_nms_top_n_train=20,
@@ -68,56 +112,87 @@ def main() -> int:
         rpn_post_nms_top_n_test=20,
         box_detections_per_img=100,
     )[0]
-    state = torch.load(args.checkpoint, map_location="cpu")
-    model.load_state_dict(state["model_state"])
+    model.load_state_dict(checkpoint["model_state"])
     model.to(args.device).eval()
+    model.roi_heads.score_thresh = args.score_threshold
+    model.roi_heads.detections_per_img = 100
 
-    tiles = []
-    detections = []
+    tiles: list[dict] = []
+    detections: list[dict] = []
+    skipped_low_tissue = 0
     with AslideWSI(source, args.old_root) as reader:
         width, height = reader.dimensions
         origins = grid_origins(width, height, args.tile_size, args.stride)
+        candidate_tile_count = len(origins)
         if args.max_tiles > 0:
             origins = origins[: args.max_tiles]
         with torch.no_grad():
             for tile_index, (origin_x, origin_y) in enumerate(origins):
                 image, padding = reader.read_rgb_tile(origin_x, origin_y, args.tile_size, pad_value=255)
-                tensor = torch.from_numpy(np.asarray(image, dtype=np.uint8).copy()).permute(2, 0, 1).float() / 255.0
+                image_array = np.asarray(image, dtype=np.uint8)
+                tissue_fraction = float(np.mean(np.any(image_array < 245, axis=2)))
+                if tissue_fraction < args.min_tissue_fraction:
+                    skipped_low_tissue += 1
+                    tiles.append({"tile_index": tile_index, "origin_x": origin_x, "origin_y": origin_y, "tissue_fraction": tissue_fraction, "status": "SKIP_LOW_TISSUE", "padding": padding})
+                    continue
+                tensor = torch.from_numpy(image_array.copy()).permute(2, 0, 1).float() / 255.0
                 prediction = model([tensor.to(args.device)])[0]
                 boxes = prediction["boxes"].detach().cpu().numpy()
                 scores = prediction["scores"].detach().cpu().numpy()
-                keep = scores >= args.score_threshold
-                tile_detections = []
-                for box, score in zip(boxes[keep], scores[keep]):
-                    global_box = [float(box[0] + origin_x), float(box[1] + origin_y), float(box[2] + origin_x), float(box[3] + origin_y)]
-                    tile_detections.append({"box_global_level0": global_box, "score": float(score)})
-                    detections.append({"tile_index": tile_index, "origin_x": origin_x, "origin_y": origin_y, **tile_detections[-1]})
-                tiles.append({"tile_index": tile_index, "origin_x": origin_x, "origin_y": origin_y, "padding": padding, "detections": tile_detections})
+                masks = (prediction["masks"].detach().cpu().numpy()[:, 0] >= 0.5) if "masks" in prediction else np.zeros((0, args.tile_size, args.tile_size), dtype=bool)
+                labels = prediction["labels"].detach().cpu().numpy() if "labels" in prediction else np.ones((len(boxes),), dtype=np.int64)
+                tile_count = 0
+                for det_index, (box, score) in enumerate(zip(boxes, scores)):
+                    if float(score) < args.score_threshold:
+                        continue
+                    mask = masks[det_index] if det_index < len(masks) else np.zeros((args.tile_size, args.tile_size), dtype=bool)
+                    detection = {
+                        "tile_index": tile_index,
+                        "origin_x": int(origin_x),
+                        "origin_y": int(origin_y),
+                        "tile_detection_index": int(det_index),
+                        "label": int(labels[det_index]) if det_index < len(labels) else 1,
+                        "score": float(score),
+                        "box_tile": [float(value) for value in box],
+                        "box_global_level0": [float(box[0] + origin_x), float(box[1] + origin_y), float(box[2] + origin_x), float(box[3] + origin_y)],
+                        "mask_global_level0": serialize_mask(mask, origin_x, origin_y),
+                    }
+                    detections.append(detection)
+                    tile_count += 1
+                tiles.append({"tile_index": tile_index, "origin_x": origin_x, "origin_y": origin_y, "tissue_fraction": tissue_fraction, "status": "PROCESSED", "padding": padding, "detection_count": tile_count})
 
-    output = args.output or (args.deeptls_root / "reports/deeptls" / f"stage1_grid_inference_{args.wsi_id}.json")
+    global_detections, suppressed_count = deduplicate(detections, args.global_dedupe_iou)
+    output = args.output or (args.deeptls_root / "reports/deeptls" / f"wsi_grid_inference_{args.wsi_id}.json")
     output.parent.mkdir(parents=True, exist_ok=True)
     result = {
-        "status": "PASS_WITH_LIMITATION",
+        "status": "PROVISIONAL_WSI_INFERENCE",
         "wsi_id": args.wsi_id,
         "source": str(source),
         "checkpoint": str(args.checkpoint),
+        "checkpoint_input_size": input_size,
         "tile_size": args.tile_size,
         "stride": args.stride,
         "independent_grid": True,
         "uses_annotation_coordinates": False,
+        "tissue_aware_filter": {"min_tissue_fraction": args.min_tissue_fraction, "skipped_low_tissue": skipped_low_tissue},
+        "global_dedupe": {"method": "descending-score global box IoU suppression", "iou_threshold": args.global_dedupe_iou, "suppressed_count": suppressed_count},
         "wsi_dimensions_level0": [width, height],
-        "candidate_tile_count": len(origins),
-        "processed_tile_count": len(tiles),
-        "detection_count_before_global_nms": len(detections),
+        "candidate_tile_count": candidate_tile_count,
+        "processed_tile_count": sum(tile["status"] == "PROCESSED" for tile in tiles),
+        "tile_record_count": len(tiles),
+        "detection_count_before_global_dedupe": len(detections),
+        "detection_count_after_global_dedupe": len(global_detections),
         "score_threshold": args.score_threshold,
+        "global_instances": global_detections,
         "tiles": tiles,
         "limitations": [
-            "This is an inference-path smoke/pilot output; global cross-tile NMS and tissue/negative filtering are not yet formalized.",
-            "Annotation completeness is not verified, so no WSI recall/precision claim is made.",
+            "Annotation completeness is not verified; WSI-level precision/recall/counting is provisional.",
+            "Tissue filtering is a transparent near-white heuristic, not a pathologist-verified tissue mask.",
+            "Global dedupe is conservative box-IoU suppression; dense adjacent TLS may require further validation.",
         ],
     }
     output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(json.dumps({"status": result["status"], "output": str(output), "processed_tile_count": len(tiles), "detection_count": len(detections)}, ensure_ascii=False))
+    print(json.dumps({"status": result["status"], "output": str(output), "candidate_tile_count": candidate_tile_count, "processed_tile_count": result["processed_tile_count"], "detections_before": len(detections), "detections_after": len(global_detections), "suppressed": suppressed_count}, ensure_ascii=False))
     return 0
 
 
