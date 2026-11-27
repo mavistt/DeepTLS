@@ -175,6 +175,12 @@ def main() -> int:
     final_checkpoint = ""
     if final_payload:
         final_checkpoint = str(final_payload.get("best_checkpoint", final_payload.get("checkpoint", "")))
+        if not final_checkpoint:
+            final_id = final_candidates[-1].stem.replace("_summary", "")
+            for candidate in (checkpoint_root / f"{final_id}_latest.pt", checkpoint_root / f"{final_id}_best.pt"):
+                if candidate.exists():
+                    final_checkpoint = str(candidate)
+                    break
     elif (checkpoint_root / "stage1_natural_epoch_baseline_s1024_i512_best.pt").exists():
         final_checkpoint = str(checkpoint_root / "stage1_natural_epoch_baseline_s1024_i512_best.pt")
     (report_root / "final_model_card.md").write_text(
@@ -191,6 +197,8 @@ def main() -> int:
         "- A model card is not a claim of clinical readiness.\n",
         encoding="utf-8",
     )
+    final_test_payload = load(report_root / "final_test_evaluation.json") or {}
+    wsi_rows = load_rows(report_root / "wsi_level_evaluation.csv")
     (report_root / "final_training_report.md").write_text(
         "# DeepTLS Final Training Report\n\n"
         f"- Final selection status: **{final_status}**\n"
@@ -200,7 +208,8 @@ def main() -> int:
         f"- Multi-seed rows: `{len(seed_rows)}`; seed gate: `{seed_summary['status']}`.\n"
         f"- Tile-scale rows: `{len(scale_rows)}`.\n"
         f"- Threshold analysis: `{threshold_note}`.\n"
-        "- Test evaluation: **NOT INCLUDED IN THIS INTERMEDIATE COMPILATION**; it remains frozen until final selection.\n\n"
+        f"- Frozen Test evaluation: `{final_test_payload.get('status', 'NOT_RUN')}`.\n"
+        f"- WSI evaluation rows: `{len(wsi_rows)}`; status: `{wsi_rows[0].get('status', 'NOT_RUN') if wsi_rows else 'NOT_RUN'}`.\n\n"
         "## Decision gate\n\n"
         "This report becomes final only when the selected configuration has completed multi-seed confirmation, final Train+Val fitting, frozen Test evaluation, full independent WSI inference, and the annotation-completeness gate.\n",
         encoding="utf-8",
