@@ -51,7 +51,12 @@ def main() -> int:
     parser.add_argument("--output-dir", type=Path, default=None)
     parser.add_argument("--splits", nargs="+", default=["train", "val"])
     parser.add_argument("--overwrite", action="store_true")
+    parser.add_argument("--shard-index", type=int, default=0)
+    parser.add_argument("--shard-count", type=int, default=1)
     args = parser.parse_args()
+
+    if args.shard_count <= 0 or not 0 <= args.shard_index < args.shard_count:
+        raise SystemExit("shard-index must be in [0, shard-count) and shard-count must be positive")
 
     data_root = args.deeptls_root / "data/manifests/deeptls"
     manifest_path = args.manifest or (data_root / "deeptls_rgb_tile_complete_s1024_v2_manifest.csv")
@@ -62,6 +67,9 @@ def main() -> int:
     by_wsi: dict[str, list[dict[str, str]]] = defaultdict(list)
     for row in rows:
         by_wsi[row["wsi_id"]].append(row)
+    all_wsi_ids = sorted(by_wsi)
+    selected_wsi_ids = [wsi_id for index, wsi_id in enumerate(all_wsi_ids) if index % args.shard_count == args.shard_index]
+    by_wsi = {wsi_id: by_wsi[wsi_id] for wsi_id in selected_wsi_ids}
 
     result_rows: list[dict[str, Any]] = []
     counters = defaultdict(int)
@@ -121,12 +129,15 @@ def main() -> int:
         print(json.dumps({"completed_wsi": wsi_id, "pass": counters["pass"], "existing": counters["existing"], "fail": counters["fail"], "elapsed_sec": round(time.time() - started, 1)}), flush=True)
 
     fields = sorted({key for row in result_rows for key in row})
-    audit_csv = output_dir / "cache_manifest.csv"
+    audit_name = "cache_manifest.csv" if args.shard_count == 1 else f"cache_manifest_shard{args.shard_index}of{args.shard_count}.csv"
+    audit_csv = output_dir / audit_name
     write_csv(audit_csv, sorted(result_rows, key=lambda item: item.get("tile_id", "")), fields)
     summary = {
         "manifest": str(manifest_path),
         "output_dir": str(output_dir),
         "splits": args.splits,
+        "shard_index": args.shard_index,
+        "shard_count": args.shard_count,
         "requested_tiles": len(rows),
         "counters": dict(counters),
         "wsi_count": len(by_wsi),
