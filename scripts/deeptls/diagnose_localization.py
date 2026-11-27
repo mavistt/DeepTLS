@@ -173,27 +173,27 @@ class Trace:
         self.model = model
         self.values: dict[str, Any] = {}
         self.handles = []
-        original_filter = model.rpn.filter_proposals
+        self.original_filter = model.rpn.filter_proposals
 
         def filter_wrapper(proposals, objectness, image_shapes, num_anchors_per_level):
             self.values["raw_proposals"] = proposals.detach().clone()
             self.values["rpn_objectness"] = objectness.detach().clone()
             self.values["rpn_image_shapes"] = list(image_shapes)
             self.values["rpn_num_anchors_per_level"] = list(num_anchors_per_level)
-            output = original_filter(proposals, objectness, image_shapes, num_anchors_per_level)
+            output = self.original_filter(proposals, objectness, image_shapes, num_anchors_per_level)
             self.values["rpn_filtered_boxes"] = [item.detach().clone() for item in output[0]]
             self.values["rpn_filtered_scores"] = [item.detach().clone() for item in output[1]]
             return output
 
         model.rpn.filter_proposals = filter_wrapper
-        original_post = model.roi_heads.postprocess_detections
+        self.original_post = model.roi_heads.postprocess_detections
 
         def post_wrapper(class_logits, box_regression, proposals, image_shapes):
             self.values["roi_class_logits"] = class_logits.detach().clone()
             self.values["roi_box_regression"] = box_regression.detach().clone()
             self.values["roi_proposals"] = [item.detach().clone() for item in proposals]
             self.values["roi_image_shapes"] = list(image_shapes)
-            output = original_post(class_logits, box_regression, proposals, image_shapes)
+            output = self.original_post(class_logits, box_regression, proposals, image_shapes)
             self.values["roi_post_boxes"] = [item.detach().clone() for item in output[0]]
             self.values["roi_post_scores"] = [item.detach().clone() for item in output[1]]
             self.values["roi_post_labels"] = [item.detach().clone() for item in output[2]]
@@ -212,6 +212,11 @@ class Trace:
     def close(self):
         for handle in self.handles:
             handle.remove()
+        # Restore monkeypatched callables after every tile.  Without this,
+        # the next Trace wraps the previous wrapper and recursion depth grows
+        # linearly with the number of tiles.
+        self.model.rpn.filter_proposals = self.original_filter
+        self.model.roi_heads.postprocess_detections = self.original_post
 
 
 def rpn_capacity_boxes(model, trace: Trace, capacity: int):

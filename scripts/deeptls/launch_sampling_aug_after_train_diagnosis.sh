@@ -13,6 +13,11 @@ pid="$(tr -dc '0-9' < "$TRAIN_DIAG_PID_FILE")"
 while kill -0 "$pid" 2>/dev/null; do
   sleep 60
 done
+# A crashed diagnosis process must not be treated as a completed hard-example
+# source.  Wait for the actual Train-only per-instance artifact.
+while [[ ! -s "$REPORT_ROOT/train_per_instance_error_diagnosis.csv" ]]; do
+  sleep 60
+done
 
 run_experiment() {
   local label="$1"
