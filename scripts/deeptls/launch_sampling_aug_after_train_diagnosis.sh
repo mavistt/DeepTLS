@@ -20,12 +20,16 @@ while [[ ! -s "$REPORT_ROOT/train_per_instance_error_diagnosis.csv" ]]; do
 done
 
 run_experiment() {
-  local label="$1"
+  if [[ "$#" -lt 1 ]]; then
+    echo "run_experiment requires a label" >&2
+    return 2
+  fi
+  local experiment_label="$1"
   shift
-  local log="$REPORT_ROOT/${label}.log"
+  local log="$REPORT_ROOT/${experiment_label}.log"
   local gpu
   gpu="$(nvidia-smi --query-gpu=index,memory.free --format=csv,noheader,nounits | awk -F, '{gsub(/[[:space:]]/, "", $1); gsub(/[[:space:]]/, "", $2); print $2, $1}' | sort -nr | awk 'NR == 1 {print $2}')"
-  echo "experiment=$label gpu=$gpu" | tee "$log"
+  echo "experiment=$experiment_label gpu=$gpu" | tee "$log"
   env CUDA_VISIBLE_DEVICES="$gpu" "$PYTHON" "$ROOT/scripts/deeptls/train_epochs.py" \
     --old-root /data2/lyt/TLS_Detection_Starter \
     --deeptls-root "$ROOT" \
@@ -36,9 +40,11 @@ run_experiment() {
     --epochs 2 \
     --seed 20261127 \
     --eval-score-threshold 0.05 \
-    --report-prefix "$label" \
+    --report-prefix "$experiment_label" \
     "$@" >> "$log" 2>&1
-  echo "status=$?" >> "$log"
+  local status=$?
+  echo "status=$status" >> "$log"
+  return "$status"
 }
 
 run_experiment stage3_sampling_wsi_balanced_s1024_i512_pilot --sampling WSI-balanced || true
