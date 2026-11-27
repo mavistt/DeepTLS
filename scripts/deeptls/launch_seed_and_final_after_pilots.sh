@@ -8,7 +8,11 @@ REPORT_ROOT="$ROOT/reports/deeptls"
 echo "waiting_for_natural_summary"
 while [[ ! -s "$REPORT_ROOT/stage1_natural_epoch_baseline_s1024_i512_summary.json" ]]; do sleep 60; done
 echo "waiting_for_scale_pilots"
-while ! grep -q "scale_pilots_complete" "$REPORT_ROOT/scale_pilots_launcher.log" 2>/dev/null; do sleep 60; done
+while ! grep -q "scale_pilots_complete" "$REPORT_ROOT/scale_pilots_launcher.log" 2>/dev/null \
+  || [[ ! -s "$REPORT_ROOT/stage2_scale_s2048_i1024_natural_pilot_summary.json" ]] \
+  || [[ ! -s "$REPORT_ROOT/stage2_scale_s4096_i1024_natural_pilot_summary.json" ]]; do
+  sleep 60
+done
 echo "waiting_for_sampling_augmentation_pilots"
 while ! grep -q "sampling_and_augmentation_pilots_complete" "$REPORT_ROOT/sampling_aug_launcher.log" 2>/dev/null || [[ ! -s "$REPORT_ROOT/stage3_sampling_hard_example_s1024_i512_pilot_summary.json" ]]; do sleep 60; done
 
