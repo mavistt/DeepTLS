@@ -126,6 +126,9 @@ def main() -> int:
         summary_path = report_root / f"{prefix}_summary.json"
         payload = load(summary_path) or {}
         final = payload.get("final_epoch_metrics", {})
+        if size == 4096 and input_size == 2048:
+            gate = load(report_root / "stage2_scale_s4096_i2048_memory_gate.json") or {}
+            status = gate.get("status", status)
         scale_rows.append({
             "configuration": f"{size}->{input_size}",
             "tile_size_level0": size,
