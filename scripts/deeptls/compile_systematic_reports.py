@@ -21,6 +21,13 @@ def load(path: Path):
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
 
 
+def load_rows(path: Path) -> list[dict[str, str]]:
+    if not path.exists():
+        return []
+    with path.open("r", encoding="utf-8", newline="") as handle:
+        return list(csv.DictReader(handle))
+
+
 def summary_row(path: Path, experiment_family: str) -> dict:
     payload = load(path) or {}
     final = payload.get("final_epoch_metrics", {})
@@ -113,6 +120,54 @@ def main() -> int:
         path = report_root / filename
         if not path.exists():
             write_csv(path, [{"status": status, "note": note}], ["status", "note"])
+
+    threshold_rows = load_rows(report_root / "score_threshold_analysis.csv")
+    threshold_note = "NOT_RUN"
+    if threshold_rows:
+        usable = []
+        for row in threshold_rows:
+            try:
+                usable.append((float(row.get("f1_iou_0_5", "nan")), float(row.get("score_threshold", "nan"))))
+            except ValueError:
+                continue
+        if usable:
+            threshold_note = f"Val max F1 threshold={max(usable)[1]:g}; Test untouched"
+
+    final_candidates = sorted(report_root.glob("stage8*summary.json"))
+    final_payload = load(final_candidates[-1]) if final_candidates else None
+    final_status = final_payload.get("status", "NOT_RUN") if final_payload else "NOT_RUN"
+    final_checkpoint = ""
+    if final_payload:
+        final_checkpoint = str(final_payload.get("best_checkpoint", final_payload.get("checkpoint", "")))
+    elif (checkpoint_root / "stage1_natural_epoch_baseline_s1024_i512_best.pt").exists():
+        final_checkpoint = str(checkpoint_root / "stage1_natural_epoch_baseline_s1024_i512_best.pt")
+    (report_root / "final_model_card.md").write_text(
+        "# DeepTLS Final Model Card\n\n"
+        f"- Final selection status: **{final_status}**\n"
+        f"- Candidate checkpoint: `{final_checkpoint or 'NOT_RUN'}`\n"
+        "- Architecture: `torchvision Mask R-CNN ResNet50-FPN v2`, single foreground class `TLS`.\n"
+        f"- Validation threshold note: `{threshold_note}`.\n"
+        "- Test policy: Split V2 Test remains frozen and must only be evaluated after all configuration, threshold, and checkpoint choices are locked.\n"
+        "- WSI evaluation policy: independent grid inference, global Level-0 coordinates, tissue-aware tile filtering, and cross-tile box-IoU deduplication.\n\n"
+        "## Known limitations\n\n"
+        "- XML annotation completeness is currently **UNVERIFIED** (empty XML files are not verified negatives). WSI-level Recall, Precision, FROC, and count claims therefore remain provisional until expert confirmation.\n"
+        "- The current training/validation pool is annotation-bearing positive tiles; unlabeled tissue is not a verified negative pool.\n"
+        "- A model card is not a claim of clinical readiness.\n",
+        encoding="utf-8",
+    )
+    (report_root / "final_training_report.md").write_text(
+        "# DeepTLS Final Training Report\n\n"
+        f"- Final selection status: **{final_status}**\n"
+        f"- Candidate checkpoint: `{final_checkpoint or 'NOT_RUN'}`\n"
+        f"- Natural baseline summary: `{natural_path}` ({'FOUND' if natural_path.exists() else 'NOT_FOUND'})\n"
+        f"- Sampling ablation rows: `{len(sampling_rows)}`; augmentation rows: `{len(augmentation_rows)}`.\n"
+        f"- Tile-scale rows: `{len(scale_rows)}`.\n"
+        f"- Threshold analysis: `{threshold_note}`.\n"
+        "- Test evaluation: **NOT INCLUDED IN THIS INTERMEDIATE COMPILATION**; it remains frozen until final selection.\n\n"
+        "## Decision gate\n\n"
+        "This report becomes final only when the selected configuration has completed multi-seed confirmation, final Train+Val fitting, frozen Test evaluation, full independent WSI inference, and the annotation-completeness gate.\n",
+        encoding="utf-8",
+    )
     return 0
 
 
