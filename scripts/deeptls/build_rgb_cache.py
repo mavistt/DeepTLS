@@ -70,6 +70,7 @@ def main() -> int:
     all_wsi_ids = sorted(by_wsi)
     selected_wsi_ids = [wsi_id for index, wsi_id in enumerate(all_wsi_ids) if index % args.shard_count == args.shard_index]
     by_wsi = {wsi_id: by_wsi[wsi_id] for wsi_id in selected_wsi_ids}
+    selected_tile_count = sum(len(wsi_rows) for wsi_rows in by_wsi.values())
 
     result_rows: list[dict[str, Any]] = []
     counters = defaultdict(int)
@@ -138,12 +139,12 @@ def main() -> int:
         "splits": args.splits,
         "shard_index": args.shard_index,
         "shard_count": args.shard_count,
-        "requested_tiles": len(rows),
+        "requested_tiles": selected_tile_count,
         "counters": dict(counters),
         "wsi_count": len(by_wsi),
         "elapsed_sec": round(time.time() - started, 2),
         "audit_csv": str(audit_csv),
-        "status": "PASS" if counters["fail"] == 0 and counters["pass"] + counters["existing"] == len(rows) else "FAIL",
+        "status": "PASS" if counters["fail"] == 0 and counters["pass"] + counters["existing"] == selected_tile_count else "FAIL",
     }
     (output_dir / "cache_summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps(summary, ensure_ascii=False), flush=True)
