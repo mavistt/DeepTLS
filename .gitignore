@@ -5,3 +5,6 @@ __pycache__/
 # Stage 1 model weights are large HPC artifacts; keep them on HPC and track
 # their paths/sizes in reports/deeptls/stage1_checkpoint_index.md.
 reports/deeptls/stage1_checkpoints/*.pt
+
+# Raw RGB tile cache is a local HPC acceleration artifact; never push pixels.
+data/cache/

@@ -87,11 +87,13 @@ class DeepTLSTileDataset(Dataset):
         tile_id: str | None = None,
         max_tiles: int | None = None,
         task_mode: str = "dual",
+        rgb_cache_dir: Path | None = None,
     ) -> None:
         if task_mode not in {"dual", "single_tls"}:
             raise ValueError(f"unsupported task_mode={task_mode!r}")
         self.task_mode = task_mode
         self.old_root = Path(old_root)
+        self.rgb_cache_dir = Path(rgb_cache_dir) if rgb_cache_dir is not None else None
         tile_rows = read_csv(Path(manifest_path))
         target_rows = read_csv(Path(target_map_path))
         targets_by_tile: dict[str, list[dict[str, str]]] = {}
@@ -122,13 +124,27 @@ class DeepTLSTileDataset(Dataset):
         wsi_row = self.wsi_rows[row["wsi_id"]]
         source = resolve_raw_wsi(self.old_root, wsi_row)
         tile_size = int(row["tile_size_level0"])
-        with AslideWSI(source, self.old_root) as reader:
-            image, padding = reader.read_rgb_tile(
-                int(row["origin_x"]),
-                int(row["origin_y"]),
-                tile_size,
-                pad_value=int(row["pad_value"]),
-            )
+        cache_path = self.rgb_cache_dir / f"{row['tile_id']}.png" if self.rgb_cache_dir is not None else None
+        if cache_path is not None and cache_path.exists():
+            from PIL import Image
+
+            image = Image.open(cache_path).convert("RGB")
+            padding = {
+                "pad_left": int(row.get("pad_left", 0)),
+                "pad_top": int(row.get("pad_top", 0)),
+                "pad_right": int(row.get("pad_right", 0)),
+                "pad_bottom": int(row.get("pad_bottom", 0)),
+                "visible_width": int(row.get("visible_width", tile_size)),
+                "visible_height": int(row.get("visible_height", tile_size)),
+            }
+        else:
+            with AslideWSI(source, self.old_root) as reader:
+                image, padding = reader.read_rgb_tile(
+                    int(row["origin_x"]),
+                    int(row["origin_y"]),
+                    tile_size,
+                    pad_value=int(row["pad_value"]),
+                )
         image_array = np.asarray(image.convert("RGB"), dtype=np.uint8).copy()
         image_tensor = torch.from_numpy(image_array).permute(2, 0, 1).to(dtype=torch.float32) / 255.0
         target = build_mask_target(self.targets_by_tile[row["tile_id"]], tile_size, tile_size)
@@ -147,6 +163,7 @@ class DeepTLSTileDataset(Dataset):
             "instance_ids": [item["instance_id"] for item in self.targets_by_tile[row["tile_id"]]],
             "source_class_ids": source_class_ids.tolist(),
             "task_mode": self.task_mode,
+            "image_source": "rgb_cache" if cache_path is not None and cache_path.exists() else "raw_wsi",
         }
         return image_tensor, target, meta
 
