@@ -59,11 +59,12 @@ def make_model(weights: Any, input_size: int):
     )[0]
 
 
-def load_dataset(args, split: str) -> DeepTLSTileDataset:
+def load_dataset(args, split: str, manifest_prefix: str | None = None) -> DeepTLSTileDataset:
     data_root = args.deeptls_root / "data/manifests/deeptls"
+    selected_prefix = manifest_prefix or args.manifest_prefix
     dataset = DeepTLSTileDataset(
-        manifest_path=data_root / f"{args.manifest_prefix}_manifest.csv",
-        target_map_path=data_root / f"{args.manifest_prefix}_target_map.csv",
+        manifest_path=data_root / f"{selected_prefix}_manifest.csv",
+        target_map_path=data_root / f"{selected_prefix}_target_map.csv",
         old_root=args.old_root,
         split=split,
         task_mode="single_tls",
@@ -78,7 +79,7 @@ def load_dataset(args, split: str) -> DeepTLSTileDataset:
     missing = [row["tile_id"] for row in dataset.rows if not (args.cache_dir / f"{row['tile_id']}.png").exists()]
     if missing and args.require_cache:
         raise RuntimeError(f"cache missing {len(missing)} {split} tiles; run build_rgb_cache.py first")
-    print(json.dumps({"split": split, "tile_count": len(dataset), "cache_missing": len(missing), "cache_dir": str(args.cache_dir)}), flush=True)
+    print(json.dumps({"split": split, "manifest_prefix": selected_prefix, "tile_count": len(dataset), "cache_missing": len(missing), "cache_dir": str(args.cache_dir)}), flush=True)
     return dataset
 
 
@@ -134,6 +135,8 @@ def main() -> int:
     parser.add_argument("--step-size", type=int, default=5)
     parser.add_argument("--gamma", type=float, default=0.1)
     parser.add_argument("--report-prefix", default="stage1_natural_epoch_baseline_s1024_i512")
+    parser.add_argument("--eval-split", choices=("val", "none"), default="val", help="Use Val during training, or skip in the final Train+Val fit.")
+    parser.add_argument("--eval-manifest-prefix", default=None, help="Optional manifest prefix for evaluation; defaults to --manifest-prefix.")
     parser.add_argument("--resume", type=Path, default=None)
     parser.add_argument("--hard-example-csv", type=Path, default=None)
     parser.add_argument("--max-train-tiles", type=int, default=None)
@@ -159,7 +162,7 @@ def main() -> int:
     data_root = args.deeptls_root / "data/manifests/deeptls"
     target_rows = read_csv(data_root / f"{args.manifest_prefix}_target_map.csv")
     train_dataset = load_dataset(args, "train")
-    val_dataset = load_dataset(args, "val")
+    val_dataset = None if args.eval_split == "none" else load_dataset(args, args.eval_split, args.eval_manifest_prefix)
     exposure_rows = build_exposure_rows(train_dataset.rows, target_rows, split="train")
     if not exposure_rows:
         raise RuntimeError("empty train exposure plan")
@@ -234,7 +237,7 @@ def main() -> int:
                 print(json.dumps({"epoch": epoch, "step": step, "steps": len(sample_plan), "loss_total": loss_rows[-1]["loss_total"]}), flush=True)
         scheduler.step()
         loss_means = {key: float(np.mean([row[key] for row in loss_rows])) for key in loss_rows[0]}
-        evaluation = evaluate(model, (val_dataset[index] for index in range(len(val_dataset))), args.device, args.eval_score_threshold)
+        evaluation = {} if val_dataset is None else evaluate(model, (val_dataset[index] for index in range(len(val_dataset))), args.device, args.eval_score_threshold)
         metrics = {
             "epoch": epoch,
             "learning_rate": float(optimizer.param_groups[0]["lr"]),
@@ -247,11 +250,12 @@ def main() -> int:
         epoch_path = checkpoint_root / f"{args.report_prefix}_epoch{epoch:02d}.pt"
         save_checkpoint(epoch_path, model=model, optimizer=optimizer, scheduler=scheduler, epoch=epoch, args=args, metrics=metrics, sampling_summary=sampling_summary)
         save_checkpoint(checkpoint_root / f"{args.report_prefix}_latest.pt", model=model, optimizer=optimizer, scheduler=scheduler, epoch=epoch, args=args, metrics=metrics, sampling_summary=sampling_summary)
-        if float(metrics["box_recall_iou_0_5"]) > best_recall:
-            best_recall = float(metrics["box_recall_iou_0_5"])
+        current_recall = float(metrics.get("box_recall_iou_0_5", -1.0))
+        if current_recall > best_recall:
+            best_recall = current_recall
             best_epoch = epoch
             save_checkpoint(checkpoint_root / f"{args.report_prefix}_best.pt", model=model, optimizer=optimizer, scheduler=scheduler, epoch=epoch, args=args, metrics=metrics, sampling_summary=sampling_summary)
-        print(json.dumps({"epoch_complete": epoch, "metrics": {key: metrics[key] for key in ("box_recall_iou_0_5", "mask_recall_iou_0_5", "precision_iou_0_5", "f1_iou_0_5", "ap50", "count_mae")}}, ensure_ascii=False), flush=True)
+        print(json.dumps({"epoch_complete": epoch, "metrics": {key: metrics.get(key) for key in ("box_recall_iou_0_5", "mask_recall_iou_0_5", "precision_iou_0_5", "f1_iou_0_5", "ap50", "count_mae")}}, ensure_ascii=False), flush=True)
 
     fields = list(epoch_records[0]) if epoch_records else []
     with epoch_metrics_path.open("w", encoding="utf-8", newline="") as handle:
@@ -273,7 +277,7 @@ def main() -> int:
         "epochs": args.epochs,
         "start_epoch": start_epoch,
         "train_tile_count": len(train_dataset),
-        "val_tile_count": len(val_dataset),
+        "val_tile_count": len(val_dataset) if val_dataset is not None else 0,
         "train_exposure_tile_count": len(exposure_rows),
         "cache_dir": str(args.cache_dir),
         "cache_required": args.require_cache,
@@ -298,10 +302,10 @@ def main() -> int:
         f"- Status: **{summary['status']}**",
         f"- Model: `{summary['model']}`; task mode: `single_tls` (background/TLS)",
         f"- Sampling: `{args.sampling}`; augmentation: `{args.augmentation}`; epochs: `{args.epochs}`; input: `{args.input_size}`",
-        f"- Train/Val tiles: `{len(train_dataset)}` / `{len(val_dataset)}`; train exposure rows: `{len(exposure_rows)}`",
+        f"- Train/Val tiles: `{len(train_dataset)}` / `{len(val_dataset) if val_dataset is not None else 0}`; train exposure rows: `{len(exposure_rows)}`",
         f"- Best epoch: `{best_epoch}`; best Box Recall@0.5: `{best_recall:.4f}`",
-        f"- Final Box/Mask Recall@0.5: `{final['box_recall_iou_0_5']:.4f}` / `{final['mask_recall_iou_0_5']:.4f}`",
-        f"- Final Precision/F1/AP50/AP75: `{final['precision_iou_0_5']:.4f}` / `{final['f1_iou_0_5']:.4f}` / `{final['ap50']:.4f}` / `{final['ap75']:.4f}`",
+        f"- Final Box/Mask Recall@0.5: `{float(final.get('box_recall_iou_0_5', float('nan'))):.4f}` / `{float(final.get('mask_recall_iou_0_5', float('nan'))):.4f}`",
+        f"- Final Precision/F1/AP50/AP75: `{float(final.get('precision_iou_0_5', float('nan'))):.4f}` / `{float(final.get('f1_iou_0_5', float('nan'))):.4f}` / `{float(final.get('ap50', float('nan'))):.4f}` / `{float(final.get('ap75', float('nan'))):.4f}`",
         f"- Cache: `{args.cache_dir}`; cache required: `{args.require_cache}`",
         f"- Epoch metrics: `{epoch_metrics_path}`",
         "",
