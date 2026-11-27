@@ -52,6 +52,23 @@ def build_exposure_rows(
         n_secondary = sum(int(row.get("class_id", "-1")) == 1 for row in targets)
         if n_primary + n_secondary != len(targets):
             raise ValueError(f"unknown class_id in tile {tile_id}")
+        small_count = 0
+        medium_count = 0
+        large_count = 0
+        for target in targets:
+            try:
+                width = float(target.get("visible_bbox_xmax", target.get("original_bbox_xmax", 0))) - float(target.get("visible_bbox_xmin", target.get("original_bbox_xmin", 0)))
+                height = float(target.get("visible_bbox_ymax", target.get("original_bbox_ymax", 0))) - float(target.get("visible_bbox_ymin", target.get("original_bbox_ymin", 0)))
+                shortest = min(width, height)
+            except (TypeError, ValueError):
+                shortest = float("nan")
+            if shortest < 64:
+                small_count += 1
+            elif shortest < 128:
+                medium_count += 1
+            else:
+                large_count += 1
+        size_weight = 1.0 + 2.0 * (small_count / len(targets)) if targets else 1.0
         result.append(
             {
                 "tile_id": tile_id,
@@ -59,6 +76,12 @@ def build_exposure_rows(
                 "n_primary": n_primary,
                 "n_secondary": n_secondary,
                 "instance_ids": tuple(row["instance_id"] for row in targets),
+                "small_count": small_count,
+                "medium_count": medium_count,
+                "large_count": large_count,
+                "size_weight": size_weight,
+                "hard_miss_count": 0,
+                "hard_miss_fraction": 0.0,
             }
         )
     result.sort(key=lambda row: (str(row["wsi_id"]), str(row["tile_id"])))
@@ -89,6 +112,16 @@ def sampling_weights(
         return weights, None, _secondary_fraction(rows, weights)
     targets = {"balanced-40": 0.40, "balanced-50": 0.50}
     if normalized not in targets:
+        if normalized == "wsi-balanced":
+            counts: Counter[str] = Counter(str(row["wsi_id"]) for row in rows)
+            weights = np.asarray([1.0 / counts[str(row["wsi_id"])] for row in rows], dtype=np.float64)
+            return weights, None, _secondary_fraction(rows, weights)
+        if normalized == "size-aware":
+            weights = np.asarray([float(row.get("size_weight", 1.0)) for row in rows], dtype=np.float64)
+            return weights, None, _secondary_fraction(rows, weights)
+        if normalized == "hard-example":
+            weights = np.asarray([1.0 + float(row.get("hard_miss_fraction", 0.0)) for row in rows], dtype=np.float64)
+            return weights, None, _secondary_fraction(rows, weights)
         raise ValueError(f"unknown sampling mode: {mode}")
     target = targets[normalized]
     primary = np.asarray([int(row["n_primary"]) for row in rows], dtype=np.float64)
@@ -176,5 +209,10 @@ def summarize_draw(rows: Sequence[dict[str, object]], indices: Sequence[int]) ->
         "instance_repeat_histogram": dict(
             sorted(Counter(instance_counts.values()).items())
         ),
+        "size_exposures": {
+            "small": sum(int(row.get("small_count", 0)) for row in selected),
+            "medium": sum(int(row.get("medium_count", 0)) for row in selected),
+            "large": sum(int(row.get("large_count", 0)) for row in selected),
+        },
+        "hard_miss_exposures": sum(int(row.get("hard_miss_count", 0)) for row in selected),
     }
-

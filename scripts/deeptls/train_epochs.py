@@ -26,6 +26,7 @@ sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from deeptls.dataset import DeepTLSTileDataset, read_csv
+from deeptls.augment import AugmentedDataset
 from deeptls.models import build_maskrcnn
 from deeptls.sampler import build_exposure_rows, sample_indices, summarize_draw
 from train_single_tls import evaluate
@@ -103,7 +104,7 @@ def save_checkpoint(path: Path, *, model, optimizer, scheduler, epoch: int, args
             "class_map": {"0": "background", "1": "TLS"},
             "input_size": args.input_size,
             "sampling": args.sampling,
-            "augmentation": "none",
+            "augmentation": args.augmentation,
             "seed": args.seed,
             "learning_rate": args.learning_rate,
             "official_weights": args.weights_url,
@@ -124,13 +125,15 @@ def main() -> int:
     parser.add_argument("--input-size", type=int, default=512)
     parser.add_argument("--epochs", type=int, default=10)
     parser.add_argument("--learning-rate", type=float, default=0.005)
-    parser.add_argument("--sampling", choices=("Natural", "Balanced-40", "Balanced-50"), default="Natural")
+    parser.add_argument("--augmentation", choices=("none", "light", "flip_rotate", "flip_rotate_color"), default="none")
+    parser.add_argument("--sampling", choices=("Natural", "Balanced-40", "Balanced-50", "WSI-balanced", "Size-aware", "Hard-example"), default="Natural")
     parser.add_argument("--seed", type=int, default=20261127)
     parser.add_argument("--eval-score-threshold", type=float, default=0.05)
     parser.add_argument("--step-size", type=int, default=5)
     parser.add_argument("--gamma", type=float, default=0.1)
     parser.add_argument("--report-prefix", default="stage1_natural_epoch_baseline_s1024_i512")
     parser.add_argument("--resume", type=Path, default=None)
+    parser.add_argument("--hard-example-csv", type=Path, default=None)
     parser.add_argument("--max-train-tiles", type=int, default=None)
     parser.add_argument("--max-val-tiles", type=int, default=None)
     parser.add_argument("--allow-missing-cache", action="store_true")
@@ -157,6 +160,26 @@ def main() -> int:
     exposure_rows = build_exposure_rows(train_dataset.rows, target_rows, split="train")
     if not exposure_rows:
         raise RuntimeError("empty train exposure plan")
+    if args.sampling == "Hard-example":
+        if args.hard_example_csv is None:
+            raise RuntimeError("Hard-example sampling requires --hard-example-csv from a Train-only diagnosis")
+        hard_rows = read_csv(args.hard_example_csv)
+        hard_misses: dict[str, int] = {}
+        for row in hard_rows:
+            tile_id = str(row.get("tile_id", ""))
+            if not tile_id:
+                continue
+            try:
+                missed = float(row.get("final_box_iou", row.get("box_iou", 0.0))) < 0.5
+            except (TypeError, ValueError):
+                missed = True
+            if missed:
+                hard_misses[tile_id] = hard_misses.get(tile_id, 0) + 1
+        for row in exposure_rows:
+            miss_count = hard_misses.get(str(row["tile_id"]), 0)
+            row["hard_miss_count"] = miss_count
+            row["hard_miss_fraction"] = min(2.0, float(miss_count) / max(1, len(row["instance_ids"])))
+        print(json.dumps({"hard_example_tiles": sum(value > 0 for value in hard_misses.values()), "hard_example_missed_instances": sum(hard_misses.values()), "hard_example_csv": str(args.hard_example_csv)}), flush=True)
     id_to_index = {row["tile_id"]: index for index, row in enumerate(train_dataset.rows)}
     missing_ids = [str(row["tile_id"]) for row in exposure_rows if str(row["tile_id"]) not in id_to_index]
     if missing_ids:
@@ -185,6 +208,7 @@ def main() -> int:
     started = time.perf_counter()
     best_recall = -1.0
     best_epoch = None
+    training_source = train_dataset if args.augmentation == "none" else AugmentedDataset(train_dataset, args.augmentation, seed=args.seed)
     for epoch in range(start_epoch, args.epochs + 1):
         epoch_started = time.perf_counter()
         indices, _, _ = sample_indices(exposure_rows, args.sampling, sample_size=len(exposure_rows), seed=args.seed + epoch - 1)
@@ -193,7 +217,7 @@ def main() -> int:
         model.train()
         loss_rows: list[dict[str, float]] = []
         for step, index in enumerate(sample_plan, start=1):
-            image, target, _ = train_dataset[index]
+            image, target, _ = training_source[index]
             target_on_device = {key: value.to(args.device) if hasattr(value, "to") else value for key, value in target.items()}
             optimizer.zero_grad(set_to_none=True)
             losses = model([image.to(args.device)], [target_on_device])
@@ -241,6 +265,7 @@ def main() -> int:
         "source_class_metadata_preserved": True,
         "input_size": args.input_size,
         "sampling": args.sampling,
+        "augmentation": args.augmentation,
         "epochs": args.epochs,
         "start_epoch": start_epoch,
         "train_tile_count": len(train_dataset),
@@ -268,7 +293,7 @@ def main() -> int:
         "",
         f"- Status: **{summary['status']}**",
         f"- Model: `{summary['model']}`; task mode: `single_tls` (background/TLS)",
-        f"- Sampling: `{args.sampling}`; epochs: `{args.epochs}`; input: `{args.input_size}`",
+        f"- Sampling: `{args.sampling}`; augmentation: `{args.augmentation}`; epochs: `{args.epochs}`; input: `{args.input_size}`",
         f"- Train/Val tiles: `{len(train_dataset)}` / `{len(val_dataset)}`; train exposure rows: `{len(exposure_rows)}`",
         f"- Best epoch: `{best_epoch}`; best Box Recall@0.5: `{best_recall:.4f}`",
         f"- Final Box/Mask Recall@0.5: `{final['box_recall_iou_0_5']:.4f}` / `{final['mask_recall_iou_0_5']:.4f}`",
