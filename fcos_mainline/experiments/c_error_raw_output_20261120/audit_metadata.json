@@ -1,0 +1,78 @@
+{
+  "checkpoint": "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/scale_conditioned_frozen_v1/full_run_20261120/checkpoints/best.pt",
+  "checkpoint_epoch": 15,
+  "formal_training_state": {
+    "configured_epochs": 40,
+    "history_entries": 15,
+    "history_last_epoch": 15,
+    "checkpoint_epoch": 15,
+    "checkpoint_has_optimizer_state": false,
+    "checkpoint_has_scheduler_state": false,
+    "completion_assessment": "incomplete_at_epoch_15"
+  },
+  "device": "cuda:7",
+  "threshold": 0.4,
+  "nms_threshold": 0.6,
+  "topk_candidates": 1000,
+  "detections_per_image": 100,
+  "center_tolerance_factor_patch_size": 2.0,
+  "torch": "2.3.0+cu121",
+  "selection": {
+    "train_difficult": [
+      "PA2235921-13-14",
+      "PA2235921-15",
+      "PA2022038-19-20",
+      "PA2351780,17+18,",
+      "PA2020380-15-16",
+      "PA2113399,21+22,",
+      "PA2344225,15+16,",
+      "PA2019820-09-10",
+      "PA2019155-23-24",
+      "PA2225935-15-16"
+    ],
+    "internal_hard_validation": [
+      "2020208-25-26",
+      "PA2022253-17-18",
+      "PA2018767-13-14",
+      "PA2351780,15+16,",
+      "PA2029665-13-14",
+      "PA2224318-21-22",
+      "PA2225262-15-16"
+    ],
+    "excluded_from_internal_validation": "all 10 difficult-training slides and all 12 previously passed overfit slides",
+    "threshold": 0.4
+  },
+  "reproduced_nms_path_check": {
+    "max_box_abs_diff_level0": 0.0,
+    "max_score_abs_diff": 0.0,
+    "labels_equal": true,
+    "official_nms_count": 100,
+    "reproduced_nms_count": 100
+  },
+  "status_discrepancies_against_previous_spatial_audit": [],
+  "train_difficult_eval": {
+    "slides": 10,
+    "gt": 424,
+    "pred_at_0.4": 361,
+    "center_tp": 247,
+    "center_fp": 114,
+    "center_fn": 177,
+    "center_precision": 0.6842105263157895,
+    "center_recall": 0.5825471698113207,
+    "center_f1": 0.6292993630573248
+  },
+  "internal_hard_validation_eval": {
+    "slides": 7,
+    "gt": 180,
+    "pred_at_0.4": 180,
+    "center_tp": 129,
+    "center_fp": 51,
+    "center_fn": 51,
+    "center_precision": 0.7166666666666667,
+    "center_recall": 0.7166666666666667,
+    "center_f1": 0.7166666666666667
+  },
+  "all_gt_rows": 604,
+  "train_difficult_gt_rows": 424,
+  "internal_hard_validation_gt_rows": 180
+}

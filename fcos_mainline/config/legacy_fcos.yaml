@@ -1,0 +1,49 @@
+project:
+  seed: 42
+paths:
+  wsi_dir: /jhcnas3/Pathology/original_data/TLS
+  annotation_dir: data/annotations_labeled
+  split_dir: data/splits
+  prepath_dir: third_party/PrePATH
+  prepath_output_dir: outputs/prepath/full
+  checkpoint_dir: outputs/checkpoints
+  prediction_dir: outputs/predictions
+wsi:
+  slide_ext: .dyqx;.sdpc;.svs;.mdsx
+  supported_extensions: [.dyqx, .sdpc, .svs, .mdsx]
+  patch_level: 0
+prepath:
+  model: h-optimus-1
+  batch_size: 32
+  coords_subdir: coords/patches
+  features_subdir: features/pt_files/h-optimus-1
+model:
+  name: feature_grid_fcos
+  architecture: feature_grid_fcos
+  input_dim: null
+  grid_dim: 64
+  hidden_dim: 64
+  fpn_strides: [1, 2, 4, 8]
+  head_convs: 4
+  num_classes: 2
+  score_threshold: 0.01
+  nms_threshold: 0.30
+  detections_per_image: 2000
+  topk_candidates: 5000
+  min_target_cells: 2.0
+training:
+  epochs: 20
+  lr: 0.0001
+  weight_decay: 0.0001
+  grad_clip_norm: 5.0
+  amp: true
+  num_workers: 0
+  batch_size: 1
+  save_every: 1
+evaluation:
+  default_score_threshold: 0.30
+  iou_threshold: 0.50
+  threshold_start: 0.05
+  threshold_end: 0.90
+  threshold_step: 0.05
+  center_match_tolerance_cells: 2.0

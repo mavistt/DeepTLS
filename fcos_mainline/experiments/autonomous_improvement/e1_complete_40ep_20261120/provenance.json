@@ -1,0 +1,52 @@
+{
+  "route": "fcos_adapter_repair_v1_full_scale_conditioned_support_aware_threshold040",
+  "formal_manifest": "/data2/lyt/TLS_Detection_Starter/data/TLS_Instance_Clean_v1/all_labeled.csv",
+  "train_csv": "/data2/lyt/TLS_Detection_Starter/data/TLS_Instance_Clean_v1/train.csv",
+  "val_csv": "/data2/lyt/TLS_Detection_Starter/data/TLS_Instance_Clean_v1/val.csv",
+  "test_csv": "/data2/lyt/TLS_Detection_Starter/data/TLS_Instance_Clean_v1/test.csv",
+  "feature_root": "/data2/lyt/TLS_Detection_Starter/outputs/prepath/full/features/pt_files/h-optimus-1",
+  "coords_root": "/data2/lyt/TLS_Detection_Starter/outputs/prepath/full/coords/patches",
+  "torch": "2.3.0+cu121",
+  "torchvision": "0.18.0+cu121",
+  "input_dim": 1536,
+  "num_classes": 2,
+  "labels": {
+    "Primary": 0,
+    "Secondary": 1
+  },
+  "mapping": "shared patch_center_to_anchor_indices; origin=(0,0); nearest integer FCOS anchor",
+  "target_geometry": "shared boxes_level0_to_grid; raw tight bbox / stride",
+  "grid_dim": 128,
+  "hidden_dim": 64,
+  "fpn_strides": [
+    1
+  ],
+  "anchor_size": 2,
+  "regression_bias_init": 1.0,
+  "postprocess": {
+    "score": 0.4,
+    "nms": 0.6,
+    "topk": 1000,
+    "detections_per_img": 100
+  },
+  "optimizer": {
+    "name": "AdamW",
+    "lr": 0.0001,
+    "weight_decay": 0.0001
+  },
+  "precision": "FP32",
+  "seed": 42,
+  "epochs": 40,
+  "empty_background_loss_mask": "classification_valid = valid_feature_cell; invalid positive cells ignored for all losses",
+  "scale_conditioning": "one appended channel: log2(patch_size_level0 / 512); 0 for 512 and 1 for 1024; frozen after 12-slide pass",
+  "split_counts": {
+    "train": 195,
+    "val": 57,
+    "test": 29
+  },
+  "input_hashes": {
+    "/data2/lyt/TLS_Detection_Starter/data/TLS_Instance_Clean_v1/train.csv": "2c11239c1a544fef695be7cadf60ad7409a34df5ac22058d3b3fd420310faffd",
+    "/data2/lyt/TLS_Detection_Starter/data/TLS_Instance_Clean_v1/val.csv": "4d214facfdb708912fb206fb95579bcca73a5ef47d45b698b577c35b19bf7e35",
+    "/data2/lyt/TLS_Detection_Starter/data/TLS_Instance_Clean_v1/test.csv": "2ba8ba46194929b7d3880226af2c4aed23a7d46c53793715bfeb8197aa221399"
+  }
+}

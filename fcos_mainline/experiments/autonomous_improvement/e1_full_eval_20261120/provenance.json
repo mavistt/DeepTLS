@@ -1,0 +1,35 @@
+{
+  "checkpoint": "experiments/fcos_adapter_repair_v1/autonomous_improvement/e1_complete_40ep_20261120/checkpoints/best.pt",
+  "checkpoint_epoch": 15,
+  "device": "cuda:3",
+  "postprocess": {
+    "score_internal": 0.0,
+    "nms": 0.6,
+    "topk": 1000,
+    "detections_per_img": 100
+  },
+  "thresholds": [
+    [
+      0.4,
+      0.4
+    ],
+    [
+      0.42,
+      0.42
+    ],
+    [
+      0.4,
+      0.48
+    ],
+    [
+      0.44,
+      0.58
+    ]
+  ],
+  "training": false,
+  "formal_split": {
+    "train": "/data2/lyt/TLS_Detection_Starter/data/TLS_Instance_Clean_v1/train.csv",
+    "val": "/data2/lyt/TLS_Detection_Starter/data/TLS_Instance_Clean_v1/val.csv",
+    "test": "/data2/lyt/TLS_Detection_Starter/data/TLS_Instance_Clean_v1/test.csv"
+  }
+}

@@ -1,0 +1,919 @@
+{
+  "checkpoint": "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/full_baseline_40ep_validation_20261120/run_40ep/checkpoints/best.pt",
+  "checkpoint_epoch": 39,
+  "formal_training_state": {
+    "configured_epochs": 40,
+    "history_entries": 40,
+    "history_last_epoch": 40,
+    "checkpoint_epoch": 39,
+    "checkpoint_has_optimizer_state": true,
+    "checkpoint_has_scheduler_state": true,
+    "completion_assessment": "not_confirmed"
+  },
+  "device": "cuda:7",
+  "threshold": 0.4,
+  "nms_threshold": 0.6,
+  "topk_candidates": 1000,
+  "detections_per_image": 100,
+  "center_tolerance_factor_patch_size": 2.0,
+  "torch": "2.3.0+cu121",
+  "selection": {
+    "train_difficult": [
+      "PA2235921-13-14",
+      "PA2235921-15",
+      "PA2022038-19-20",
+      "PA2351780,17+18,",
+      "PA2020380-15-16",
+      "PA2113399,21+22,",
+      "PA2344225,15+16,",
+      "PA2019820-09-10",
+      "PA2019155-23-24",
+      "PA2225935-15-16"
+    ],
+    "internal_hard_validation": [
+      "2020208-25-26",
+      "PA2022253-17-18",
+      "PA2018767-13-14",
+      "PA2351780,15+16,",
+      "PA2029665-13-14",
+      "PA2224318-21-22",
+      "PA2225262-15-16"
+    ],
+    "excluded_from_internal_validation": "all 10 difficult-training slides and all 12 previously passed overfit slides",
+    "threshold": 0.4
+  },
+  "reproduced_nms_path_check": {
+    "max_box_abs_diff_level0": 0.0,
+    "max_score_abs_diff": 0.0,
+    "labels_equal": true,
+    "official_nms_count": 100,
+    "reproduced_nms_count": 100
+  },
+  "status_discrepancies_against_previous_spatial_audit": [
+    {
+      "slide_id": "PA2235921-13-14",
+      "gt_id": 1,
+      "stored": "FN_classification",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2235921-13-14",
+      "gt_id": 2,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2235921-13-14",
+      "gt_id": 5,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2235921-13-14",
+      "gt_id": 9,
+      "stored": "FN_classification",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2235921-13-14",
+      "gt_id": 10,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2235921-13-14",
+      "gt_id": 13,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2235921-13-14",
+      "gt_id": 14,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2235921-13-14",
+      "gt_id": 15,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2235921-13-14",
+      "gt_id": 17,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2235921-13-14",
+      "gt_id": 20,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2235921-13-14",
+      "gt_id": 29,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2235921-13-14",
+      "gt_id": 30,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2235921-13-14",
+      "gt_id": 34,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2235921-13-14",
+      "gt_id": 36,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2235921-13-14",
+      "gt_id": 37,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2235921-13-14",
+      "gt_id": 39,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2235921-13-14",
+      "gt_id": 40,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2235921-13-14",
+      "gt_id": 41,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2235921-13-14",
+      "gt_id": 42,
+      "stored": "FN_classification",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2235921-13-14",
+      "gt_id": 44,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2235921-13-14",
+      "gt_id": 45,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2235921-13-14",
+      "gt_id": 48,
+      "stored": "FN_classification",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2235921-13-14",
+      "gt_id": 50,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2235921-13-14",
+      "gt_id": 51,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2235921-13-14",
+      "gt_id": 53,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2235921-13-14",
+      "gt_id": 54,
+      "stored": "FN_classification",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2235921-13-14",
+      "gt_id": 55,
+      "stored": "FN_classification",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2235921-13-14",
+      "gt_id": 63,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2235921-13-14",
+      "gt_id": 66,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2235921-13-14",
+      "gt_id": 71,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2235921-13-14",
+      "gt_id": 72,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2235921-13-14",
+      "gt_id": 75,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2235921-13-14",
+      "gt_id": 76,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2235921-13-14",
+      "gt_id": 78,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2235921-13-14",
+      "gt_id": 81,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2235921-13-14",
+      "gt_id": 83,
+      "stored": "FN_classification",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2235921-15",
+      "gt_id": 0,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2235921-15",
+      "gt_id": 2,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2235921-15",
+      "gt_id": 3,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2235921-15",
+      "gt_id": 5,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2235921-15",
+      "gt_id": 8,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2235921-15",
+      "gt_id": 13,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2235921-15",
+      "gt_id": 16,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2235921-15",
+      "gt_id": 18,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2235921-15",
+      "gt_id": 21,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2235921-15",
+      "gt_id": 27,
+      "stored": "TP",
+      "computed": "FN"
+    },
+    {
+      "slide_id": "PA2235921-15",
+      "gt_id": 28,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2235921-15",
+      "gt_id": 30,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2235921-15",
+      "gt_id": 31,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2235921-15",
+      "gt_id": 33,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2235921-15",
+      "gt_id": 36,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2235921-15",
+      "gt_id": 38,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2235921-15",
+      "gt_id": 41,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2235921-15",
+      "gt_id": 44,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2235921-15",
+      "gt_id": 45,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2235921-15",
+      "gt_id": 46,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2235921-15",
+      "gt_id": 47,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2235921-15",
+      "gt_id": 48,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2235921-15",
+      "gt_id": 54,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2235921-15",
+      "gt_id": 55,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2235921-15",
+      "gt_id": 68,
+      "stored": "FN_classification",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2022038-19-20",
+      "gt_id": 0,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2022038-19-20",
+      "gt_id": 4,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2022038-19-20",
+      "gt_id": 14,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2022038-19-20",
+      "gt_id": 15,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2022038-19-20",
+      "gt_id": 16,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2022038-19-20",
+      "gt_id": 18,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2022038-19-20",
+      "gt_id": 20,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2022038-19-20",
+      "gt_id": 21,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2022038-19-20",
+      "gt_id": 23,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2022038-19-20",
+      "gt_id": 26,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2022038-19-20",
+      "gt_id": 27,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2022038-19-20",
+      "gt_id": 28,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2022038-19-20",
+      "gt_id": 31,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2022038-19-20",
+      "gt_id": 32,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2022038-19-20",
+      "gt_id": 33,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2022038-19-20",
+      "gt_id": 47,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2022038-19-20",
+      "gt_id": 54,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2022038-19-20",
+      "gt_id": 60,
+      "stored": "FN_classification",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2022038-19-20",
+      "gt_id": 61,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2022038-19-20",
+      "gt_id": 64,
+      "stored": "FN_classification",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2022038-19-20",
+      "gt_id": 65,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2022038-19-20",
+      "gt_id": 66,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2022038-19-20",
+      "gt_id": 67,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2022038-19-20",
+      "gt_id": 69,
+      "stored": "FN_classification",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2022038-19-20",
+      "gt_id": 70,
+      "stored": "FN_classification",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2351780,17+18,",
+      "gt_id": 5,
+      "stored": "FN_classification",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2351780,17+18,",
+      "gt_id": 6,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2351780,17+18,",
+      "gt_id": 7,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2351780,17+18,",
+      "gt_id": 8,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2351780,17+18,",
+      "gt_id": 9,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2351780,17+18,",
+      "gt_id": 10,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2351780,17+18,",
+      "gt_id": 12,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2351780,17+18,",
+      "gt_id": 13,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2351780,17+18,",
+      "gt_id": 15,
+      "stored": "FN_classification",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2351780,17+18,",
+      "gt_id": 17,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2351780,17+18,",
+      "gt_id": 18,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2351780,17+18,",
+      "gt_id": 23,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2351780,17+18,",
+      "gt_id": 25,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2351780,17+18,",
+      "gt_id": 38,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2351780,17+18,",
+      "gt_id": 39,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2351780,17+18,",
+      "gt_id": 41,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2351780,17+18,",
+      "gt_id": 42,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2351780,17+18,",
+      "gt_id": 43,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2351780,17+18,",
+      "gt_id": 45,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2351780,17+18,",
+      "gt_id": 47,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2351780,17+18,",
+      "gt_id": 49,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2351780,17+18,",
+      "gt_id": 52,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2351780,17+18,",
+      "gt_id": 54,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2020380-15-16",
+      "gt_id": 2,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2020380-15-16",
+      "gt_id": 3,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2020380-15-16",
+      "gt_id": 9,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2020380-15-16",
+      "gt_id": 12,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2020380-15-16",
+      "gt_id": 18,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2020380-15-16",
+      "gt_id": 21,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2020380-15-16",
+      "gt_id": 28,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2020380-15-16",
+      "gt_id": 30,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2020380-15-16",
+      "gt_id": 32,
+      "stored": "FN_duplicate_or_assignment",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2113399,21+22,",
+      "gt_id": 2,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2113399,21+22,",
+      "gt_id": 6,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2113399,21+22,",
+      "gt_id": 7,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2113399,21+22,",
+      "gt_id": 12,
+      "stored": "FN_classification",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2113399,21+22,",
+      "gt_id": 13,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2113399,21+22,",
+      "gt_id": 16,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2344225,15+16,",
+      "gt_id": 0,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2344225,15+16,",
+      "gt_id": 1,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2344225,15+16,",
+      "gt_id": 2,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2344225,15+16,",
+      "gt_id": 3,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2344225,15+16,",
+      "gt_id": 4,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2344225,15+16,",
+      "gt_id": 5,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2344225,15+16,",
+      "gt_id": 6,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2344225,15+16,",
+      "gt_id": 8,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2344225,15+16,",
+      "gt_id": 9,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2344225,15+16,",
+      "gt_id": 14,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2344225,15+16,",
+      "gt_id": 16,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2344225,15+16,",
+      "gt_id": 21,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2344225,15+16,",
+      "gt_id": 23,
+      "stored": "FN_classification",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2344225,15+16,",
+      "gt_id": 24,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2344225,15+16,",
+      "gt_id": 25,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    },
+    {
+      "slide_id": "PA2344225,15+16,",
+      "gt_id": 26,
+      "stored": "FN_no_near_prediction",
+      "computed": "TP"
+    }
+  ],
+  "train_difficult_eval": {
+    "slides": 10,
+    "gt": 424,
+    "pred_at_0.4": 430,
+    "center_tp": 385,
+    "center_fp": 45,
+    "center_fn": 39,
+    "center_precision": 0.8953488372093024,
+    "center_recall": 0.9080188679245284,
+    "center_f1": 0.9016393442622952
+  },
+  "internal_hard_validation_eval": {
+    "slides": 7,
+    "gt": 180,
+    "pred_at_0.4": 164,
+    "center_tp": 154,
+    "center_fp": 10,
+    "center_fn": 26,
+    "center_precision": 0.9390243902439024,
+    "center_recall": 0.8555555555555555,
+    "center_f1": 0.8953488372093023
+  },
+  "all_gt_rows": 604,
+  "train_difficult_gt_rows": 424,
+  "internal_hard_validation_gt_rows": 180
+}

@@ -1,0 +1,10 @@
+{
+  "checkpoint": "experiments/fcos_adapter_repair_v1/autonomous_improvement/e1_complete_40ep_20261120/checkpoints/best.pt",
+  "cap": 100,
+  "n_val": 57,
+  "device": "cuda:3",
+  "nms": 0.6,
+  "topk": 1000,
+  "mapping": "frozen shared mapping",
+  "training": false
+}

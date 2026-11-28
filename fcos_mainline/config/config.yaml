@@ -1,0 +1,79 @@
+project:
+  seed: 42
+
+paths:
+  # Raw human WSIs are direct files under this directory. The matching script
+  # deliberately does not recurse into the separate mouse-data subdirectory.
+  wsi_dir: /jhcnas3/Pathology/original_data/TLS
+  annotation_dir: data/annotations_labeled
+  split_dir: data/splits
+  prepath_dir: third_party/PrePATH
+  prepath_output_dir: outputs/prepath/full
+  checkpoint_dir: outputs/checkpoints
+  prediction_dir: outputs/predictions
+
+wsi:
+  # PrePATH feature extraction accepts this semicolon-delimited extension list.
+  # .intemedic is deliberately excluded because it is not a supported WSI input.
+  slide_ext: .dyqx;.sdpc;.svs;.mdsx
+  supported_extensions: [.dyqx, .sdpc, .svs, .mdsx]
+  patch_level: 0
+
+prepath:
+  model: h-optimus-1
+  batch_size: 32
+  coords_subdir: coords/patches
+  features_subdir: features/pt_files/h-optimus-1
+
+model:
+  name: feature_grid_fcos_standard
+  # The input is frozen H-optimus patch embeddings rather than RGB images.
+  # Use the mature torchvision FCOS head over the feature-grid/FPN; a standard
+  # ImageNet-pretrained VFNet backbone cannot be loaded onto these channels.
+  architecture: feature_grid_fcos_standard
+  input_dim: null
+  grid_dim: 64
+  hidden_dim: 64
+  fpn_strides: [1, 2, 4, 8]
+  head_convs: 4
+  num_classes: 2
+  score_threshold: 0.01
+  # Less aggressive suppression is important for adjacent TLS markers.
+  nms_threshold: 0.50
+  detections_per_image: 4000
+  topk_candidates: 10000
+  # Do not inflate tiny annotation boxes to two cells; that causes neighboring
+  # targets to overlap before NMS.
+  min_target_cells: 1.0
+  vfnet_loss_weight: 0.0
+
+candidate_mil:
+  # Primary, Secondary, and a reject/background class for false proposals.
+  num_classes: 3
+  background_weight: 0.5
+  hidden_dim: 256
+  attention_dim: 128
+  dropout: 0.10
+  lr: 0.0001
+  weight_decay: 0.0001
+
+training:
+  epochs: 50
+  lr: 0.0001
+  weight_decay: 0.0001
+  grad_clip_norm: 5.0
+  amp: true
+  num_workers: 0
+  batch_size: 1
+  save_every: 1
+  # Use torchrun for multi-GPU DDP; one WSI remains one training sample.
+  distributed: true
+  early_stopping_patience: 10
+
+evaluation:
+  default_score_threshold: 0.30
+  iou_threshold: 0.50
+  threshold_start: 0.05
+  threshold_end: 0.90
+  threshold_step: 0.05
+  center_match_tolerance_cells: 2.0

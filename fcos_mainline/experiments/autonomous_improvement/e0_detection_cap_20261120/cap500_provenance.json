@@ -1,0 +1,10 @@
+{
+  "checkpoint": "experiments/fcos_adapter_repair_v1/scale_conditioned_frozen_v1/full_run_20261120/checkpoints/best.pt",
+  "cap": 500,
+  "n_val": 57,
+  "device": "cuda:7",
+  "nms": 0.6,
+  "topk": 1000,
+  "mapping": "frozen shared mapping",
+  "training": false
+}

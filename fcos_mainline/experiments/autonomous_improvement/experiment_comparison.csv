@@ -1,0 +1,8 @@
+experiment,split,change,primary_threshold,secondary_threshold,primary_count_mae,secondary_count_mae,true_total_count_mae,joint_count_exact_accuracy,total_count_exact_accuracy,center_f1,status
+frozen_full_v1,validation,unchanged frozen checkpoint epoch 15; cap=100,0.40,0.40,3.3158,1.4386,3.9474,0.2281,0.2105,0.4865,baseline_reference
+frozen_full_v1,validation,unchanged frozen checkpoint; Validation-selected count threshold,0.40,0.48,3.3158,1.3333,3.7719,0.1930,0.2105,0.4743,threshold_locked
+frozen_full_v1,test,unchanged frozen checkpoint; threshold locked from Validation,0.40,0.48,0.7931,0.6552,1.3793,0.2414,0.2414,0.5833,locked_test_reference
+E0_cap500,validation,detections_per_img 100->500 only,0.40,0.40,3.3158,1.4386,3.9474,0.2281,0.2105,0.4865,no_improvement
+E1_epoch15,validation,same architecture/config; independent run stopped at epoch 15,0.44,0.58,2.9649,1.2632,3.2807,0.2456,0.2807,0.4615,validation_improvement_only
+E1_epoch15,test,same checkpoint; threshold locked from Validation,0.44,0.58,1.1034,1.0345,1.9310,0.2069,0.2069,0.4337,rejected_for_generalization
+E1_epoch15,validation,same checkpoint; fixed diagnostic threshold,0.40,0.40,3.4737,1.4561,4.2982,0.1053,0.1579,0.4929,regressed_fixed_threshold
