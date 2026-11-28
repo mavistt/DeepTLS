@@ -54,6 +54,7 @@ def main() -> int:
             "froc": str(froc_path),
             "status": "PASS" if metrics and froc_path.exists() else "INCOMPLETE",
             "checkpoint": summary.get("checkpoint", str(report_root / "stage1_checkpoints" / f"{prefix}_best.pt")),
+            "epochs": summary.get("epochs", 0),
         }
         for metric in METRICS:
             row[metric] = float(metrics.get(metric, "nan"))
@@ -109,6 +110,7 @@ def main() -> int:
         "seed_count": len(valid_rows),
         "seeds": seeds,
         "same_budget": {"epochs": 10, "manifest_prefix": "deeptls_rgb_tile_complete_s1024_v2", "input_size": 512, "augmentation": "none", "score_threshold_for_tile_metrics": 0.05},
+        "adaptive_budget": json.loads((report_root / f"adaptive_budget_{args.candidate}.json").read_text(encoding="utf-8")) if (report_root / f"adaptive_budget_{args.candidate}.json").exists() else {"uniform_epoch_budget": max((int(row.get("epochs", 0)) for row in valid_rows), default=10)},
         "per_seed": seed_rows,
         "tile_metrics": aggregates,
         "froc_by_threshold": froc_by_threshold,

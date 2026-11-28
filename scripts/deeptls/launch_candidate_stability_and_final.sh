@@ -18,6 +18,83 @@ candidate_sampling() {
   esac
 }
 
+adaptive_target_for_seed() {
+  local candidate="$1"
+  local seed="$2"
+  "$PYTHON" "$ROOT/scripts/deeptls/decide_adaptive_extension.py" \
+    --log "$REPORT_ROOT/stage7_stability_${candidate}_seed${seed}.log"
+}
+
+extend_candidate_to_budget() {
+  local candidate="$1"
+  local target="$2"
+  local sampling
+  sampling="$(candidate_sampling "$candidate")"
+  local next_index=0
+  while [[ "$next_index" -lt "${#SEEDS[@]}" ]]; do
+    wait_for_gpus
+    mapfile -t GPU_LIST < <(free_gpus)
+    local pids=()
+    local batch_size="${#GPU_LIST[@]}"
+    [[ "$batch_size" -gt 3 ]] && batch_size=3
+    for ((offset=0; offset<batch_size && next_index+offset<${#SEEDS[@]}; offset++)); do
+      local index=$((next_index + offset))
+      local seed="${SEEDS[$index]}"
+      local prefix="stage7_stability_${candidate}_seed${seed}"
+      local latest="$REPORT_ROOT/stage1_checkpoints/${prefix}_latest.pt"
+      local log="$REPORT_ROOT/${prefix}.log"
+      local decision
+      decision="$(adaptive_target_for_seed "$candidate" "$seed")"
+      local current
+      current="$($PYTHON -c 'import json,sys; print(json.loads(sys.argv[1])["current_epoch"])' "$decision")"
+      if [[ "$current" -ge "$target" ]]; then
+        continue
+      fi
+      local gpu="${GPU_LIST[$offset]}"
+      echo "adaptive_extend candidate=$candidate seed=$seed from=$current to=$target gpu=$gpu" | tee -a "$log"
+      CUDA_VISIBLE_DEVICES="$gpu" "$PYTHON" "$ROOT/scripts/deeptls/train_epochs.py" \
+        --old-root "$OLD_ROOT" --deeptls-root "$ROOT" --manifest-prefix "$MANIFEST" \
+        --cache-dir "$CACHE" --device cuda:0 --input-size 512 --epochs "$target" \
+        --sampling "$sampling" --augmentation none --seed "$seed" --eval-score-threshold 0.05 \
+        --report-prefix "$prefix" --resume "$latest" >> "$log" 2>&1 &
+      pids+=("$!")
+    done
+    for pid in "${pids[@]}"; do wait "$pid" || true; done
+    next_index=$((next_index + batch_size))
+  done
+}
+
+adapt_candidate_budget() {
+  local candidate="$1"
+  local target=10
+  for seed in "${SEEDS[@]}"; do
+    local decision
+    decision="$(adaptive_target_for_seed "$candidate" "$seed")"
+    local desired
+    desired="$($PYTHON -c 'import json,sys; print(json.loads(sys.argv[1])["target_epoch"])' "$decision")"
+    [[ "$desired" -gt "$target" ]] && target="$desired"
+  done
+  if [[ "$target" -gt 10 ]]; then
+    extend_candidate_to_budget "$candidate" "$target"
+  fi
+  if [[ "$target" -eq 15 ]]; then
+    local extend_to20=0
+    for seed in "${SEEDS[@]}"; do
+      local decision
+      decision="$(adaptive_target_for_seed "$candidate" "$seed")"
+      local desired
+      desired="$($PYTHON -c 'import json,sys; print(json.loads(sys.argv[1])["target_epoch"])' "$decision")"
+      [[ "$desired" -ge 20 ]] && extend_to20=1
+    done
+    if [[ "$extend_to20" -eq 1 ]]; then
+      target=20
+      extend_candidate_to_budget "$candidate" "$target"
+    fi
+  fi
+  "$PYTHON" -c 'import json,sys; p,c,t=sys.argv[1:]; json.dump({"candidate":c,"uniform_epoch_budget":int(t),"decision_basis":"Validation tile Recall/Mask Recall/F1/AP50; cap 20","test_used":False},open(p,"w",encoding="utf-8"),ensure_ascii=False,indent=2); open(p,"a",encoding="utf-8").write("\\n")' \
+    "$REPORT_ROOT/adaptive_budget_${candidate}.json" "$candidate" "$target"
+}
+
 free_gpus() {
   nvidia-smi --query-gpu=index,memory.free --format=csv,noheader,nounits \
     | awk -F, '{gsub(/[[:space:]]/, "", $1); gsub(/[[:space:]]/, "", $2); if ($2 >= 8000) print $2, $1}' \
@@ -58,11 +135,15 @@ run_candidate_training() {
       local gpu="${GPU_LIST[$offset]}"
       local log="$REPORT_ROOT/${prefix}.log"
       echo "start_training candidate=$candidate sampling=$sampling seed=$seed gpu=$gpu" | tee "$log"
+      local resume_args=()
+      if [[ -s "$REPORT_ROOT/stage1_checkpoints/${prefix}_latest.pt" && ! -s "$summary" ]]; then
+        resume_args+=(--resume "$REPORT_ROOT/stage1_checkpoints/${prefix}_latest.pt")
+      fi
       CUDA_VISIBLE_DEVICES="$gpu" "$PYTHON" "$ROOT/scripts/deeptls/train_epochs.py" \
         --old-root "$OLD_ROOT" --deeptls-root "$ROOT" --manifest-prefix "$MANIFEST" \
         --cache-dir "$CACHE" --device cuda:0 --input-size 512 --epochs 10 \
         --sampling "$sampling" --augmentation none --seed "$seed" --eval-score-threshold 0.05 \
-        --report-prefix "$prefix" >> "$log" 2>&1 &
+        --report-prefix "$prefix" "${resume_args[@]}" >> "$log" 2>&1 &
       pids+=("$!")
     done
     for pid in "${pids[@]}"; do
@@ -71,6 +152,7 @@ run_candidate_training() {
     next_index=$((next_index + batch_size))
   done
   echo "training_batch_complete candidate=$candidate failed=$failed" >> "$REPORT_ROOT/candidate_stability_launcher.log"
+  adapt_candidate_budget "$candidate"
   return "$failed"
 }
 
@@ -146,6 +228,7 @@ done
 selected_candidate="$($PYTHON -c 'import json,sys; print(json.load(open(sys.argv[1],encoding="utf-8"))["selected_candidate"])' "$REPORT_ROOT/stage7_candidate_stability_selection.json")"
 selected_sampling="$($PYTHON -c 'import json,sys; print(json.load(open(sys.argv[1],encoding="utf-8"))["selected_sampling"])' "$REPORT_ROOT/stage7_candidate_stability_selection.json")"
 selected_threshold="$($PYTHON -c 'import json,sys; print(json.load(open(sys.argv[1],encoding="utf-8"))["threshold_for_final"])' "$REPORT_ROOT/stage7_candidate_stability_selection.json")"
+selected_epochs="$($PYTHON -c 'import json,sys; p=sys.argv[1]; print(json.load(open(p,encoding="utf-8")).get("uniform_epoch_budget",10))' "$REPORT_ROOT/adaptive_budget_${selected_candidate}.json" 2>/dev/null || echo 10)"
 
 trainval_manifest="${MANIFEST}_trainval"
 if [[ ! -s "$ROOT/data/manifests/deeptls/${trainval_manifest}_manifest.csv" ]]; then
@@ -161,7 +244,7 @@ if [[ ! -s "$final_summary" || ! -s "$final_checkpoint" ]]; then
   gpu="${GPU_LIST[0]}"
   CUDA_VISIBLE_DEVICES="$gpu" "$PYTHON" "$ROOT/scripts/deeptls/train_epochs.py" \
     --old-root "$OLD_ROOT" --deeptls-root "$ROOT" --manifest-prefix "$trainval_manifest" \
-    --cache-dir "$CACHE" --device cuda:0 --input-size 512 --epochs 10 \
+    --cache-dir "$CACHE" --device cuda:0 --input-size 512 --epochs "$selected_epochs" \
     --sampling "$selected_sampling" --augmentation none --seed 20261127 --eval-split none \
     --report-prefix "$final_prefix" > "$REPORT_ROOT/${final_prefix}.log" 2>&1
 fi
