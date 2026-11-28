@@ -24,11 +24,11 @@ free_gpus() {
     | sort -nr | awk '{print $2}' | head -n 3
 }
 
-wait_for_three_gpus() {
+wait_for_gpus() {
   while true; do
     mapfile -t GPU_LIST < <(free_gpus)
-    if [[ "${#GPU_LIST[@]}" -ge 3 ]]; then return 0; fi
-    echo "waiting_for_three_gpus available=${#GPU_LIST[@]}" >> "$REPORT_ROOT/candidate_stability_launcher.log"
+    if [[ "${#GPU_LIST[@]}" -ge 1 ]]; then return 0; fi
+    echo "waiting_for_gpu available=${#GPU_LIST[@]}" >> "$REPORT_ROOT/candidate_stability_launcher.log"
     sleep 60
   done
 }
@@ -37,30 +37,38 @@ run_candidate_training() {
   local candidate="$1"
   local sampling
   sampling="$(candidate_sampling "$candidate")"
-  wait_for_three_gpus
-  local pids=()
-  for index in 0 1 2; do
-    local seed="${SEEDS[$index]}"
-    local prefix="stage7_stability_${candidate}_seed${seed}"
-    local summary="$REPORT_ROOT/${prefix}_summary.json"
-    local checkpoint="$REPORT_ROOT/stage1_checkpoints/${prefix}_best.pt"
-    if [[ -s "$summary" && -s "$checkpoint" ]]; then
-      echo "reuse_training candidate=$candidate seed=$seed" >> "$REPORT_ROOT/candidate_stability_launcher.log"
-      continue
-    fi
-    local gpu="${GPU_LIST[$index]}"
-    local log="$REPORT_ROOT/${prefix}.log"
-    echo "start_training candidate=$candidate sampling=$sampling seed=$seed gpu=$gpu" | tee "$log"
-    CUDA_VISIBLE_DEVICES="$gpu" "$PYTHON" "$ROOT/scripts/deeptls/train_epochs.py" \
-      --old-root "$OLD_ROOT" --deeptls-root "$ROOT" --manifest-prefix "$MANIFEST" \
-      --cache-dir "$CACHE" --device cuda:0 --input-size 512 --epochs 10 \
-      --sampling "$sampling" --augmentation none --seed "$seed" --eval-score-threshold 0.05 \
-      --report-prefix "$prefix" >> "$log" 2>&1 &
-    pids+=("$!")
-  done
+  local next_index=0
   local failed=0
-  for pid in "${pids[@]}"; do
-    wait "$pid" || failed=1
+  while [[ "$next_index" -lt "${#SEEDS[@]}" ]]; do
+    wait_for_gpus
+    mapfile -t GPU_LIST < <(free_gpus)
+    local pids=()
+    local batch_size="${#GPU_LIST[@]}"
+    [[ "$batch_size" -gt 3 ]] && batch_size=3
+    for ((offset=0; offset<batch_size && next_index+offset<${#SEEDS[@]}; offset++)); do
+      local index=$((next_index + offset))
+      local seed="${SEEDS[$index]}"
+      local prefix="stage7_stability_${candidate}_seed${seed}"
+      local summary="$REPORT_ROOT/${prefix}_summary.json"
+      local checkpoint="$REPORT_ROOT/stage1_checkpoints/${prefix}_best.pt"
+      if [[ -s "$summary" && -s "$checkpoint" ]]; then
+        echo "reuse_training candidate=$candidate seed=$seed" >> "$REPORT_ROOT/candidate_stability_launcher.log"
+        continue
+      fi
+      local gpu="${GPU_LIST[$offset]}"
+      local log="$REPORT_ROOT/${prefix}.log"
+      echo "start_training candidate=$candidate sampling=$sampling seed=$seed gpu=$gpu" | tee "$log"
+      CUDA_VISIBLE_DEVICES="$gpu" "$PYTHON" "$ROOT/scripts/deeptls/train_epochs.py" \
+        --old-root "$OLD_ROOT" --deeptls-root "$ROOT" --manifest-prefix "$MANIFEST" \
+        --cache-dir "$CACHE" --device cuda:0 --input-size 512 --epochs 10 \
+        --sampling "$sampling" --augmentation none --seed "$seed" --eval-score-threshold 0.05 \
+        --report-prefix "$prefix" >> "$log" 2>&1 &
+      pids+=("$!")
+    done
+    for pid in "${pids[@]}"; do
+      wait "$pid" || failed=1
+    done
+    next_index=$((next_index + batch_size))
   done
   echo "training_batch_complete candidate=$candidate failed=$failed" >> "$REPORT_ROOT/candidate_stability_launcher.log"
   return "$failed"
@@ -72,7 +80,8 @@ run_candidate_evaluations() {
   sampling="$(candidate_sampling "$candidate")"
   local candidate_dir="$REPORT_ROOT/stability/$candidate"
   mkdir -p "$candidate_dir"
-  wait_for_three_gpus
+  wait_for_gpus
+  mapfile -t GPU_LIST < <(free_gpus)
   for index in 0 1 2; do
     local seed="${SEEDS[$index]}"
     local prefix="stage7_stability_${candidate}_seed${seed}"
@@ -83,7 +92,7 @@ run_candidate_evaluations() {
       echo "missing_checkpoint candidate=$candidate seed=$seed" >> "$REPORT_ROOT/candidate_stability_launcher.log"
       continue
     fi
-    local gpu="${GPU_LIST[$index]}"
+    local gpu="${GPU_LIST[$((index % ${#GPU_LIST[@]}))]}"
     if [[ ! -s "$seed_dir/val_tile_evaluation.json" ]]; then
       CUDA_VISIBLE_DEVICES="$gpu" "$PYTHON" "$ROOT/scripts/deeptls/evaluate_checkpoint_split.py" \
         --old-root "$OLD_ROOT" --deeptls-root "$ROOT" --manifest-prefix "$MANIFEST" \
@@ -93,8 +102,10 @@ run_candidate_evaluations() {
     fi
   done
 
-  wait_for_three_gpus
-  local gpu_csv="${GPU_LIST[0]},${GPU_LIST[1]},${GPU_LIST[2]}"
+  wait_for_gpus
+  mapfile -t GPU_LIST < <(free_gpus)
+  IFS=,
+  local gpu_csv="${GPU_LIST[*]}"
   for seed in "${SEEDS[@]}"; do
     local prefix="stage7_stability_${candidate}_seed${seed}"
     local checkpoint="$REPORT_ROOT/stage1_checkpoints/${prefix}_best.pt"
@@ -146,7 +157,7 @@ final_prefix="stage8_final_trainval_${selected_candidate}"
 final_summary="$REPORT_ROOT/${final_prefix}_summary.json"
 final_checkpoint="$REPORT_ROOT/stage1_checkpoints/${final_prefix}_latest.pt"
 if [[ ! -s "$final_summary" || ! -s "$final_checkpoint" ]]; then
-  wait_for_three_gpus
+  wait_for_gpus
   gpu="${GPU_LIST[0]}"
   CUDA_VISIBLE_DEVICES="$gpu" "$PYTHON" "$ROOT/scripts/deeptls/train_epochs.py" \
     --old-root "$OLD_ROOT" --deeptls-root "$ROOT" --manifest-prefix "$trainval_manifest" \
@@ -171,8 +182,10 @@ fi
 
 final_prediction_dir="$REPORT_ROOT/final_wsi_grid_predictions"
 if [[ ! -s "$final_prediction_dir/run_manifest.json" ]]; then
-  wait_for_three_gpus
-  gpu_csv="${GPU_LIST[0]},${GPU_LIST[1]},${GPU_LIST[2]}"
+  wait_for_gpus
+  mapfile -t GPU_LIST < <(free_gpus)
+  IFS=,
+  gpu_csv="${GPU_LIST[*]}"
   "$PYTHON" "$ROOT/scripts/deeptls/run_wsi_grid_split.py" --old-root "$OLD_ROOT" --deeptls-root "$ROOT" \
     --split test --checkpoint "$final_checkpoint" --output-dir "$final_prediction_dir" --gpus "$gpu_csv" \
     --tile-size 1024 --stride 768 --score-threshold "$selected_threshold" \
