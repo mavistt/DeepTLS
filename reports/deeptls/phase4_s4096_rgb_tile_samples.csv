@@ -1,0 +1,9 @@
+tile_id,status,output,width,height,pad_left,pad_top,pad_right,pad_bottom,visible_width,visible_height,error
+PA2018767-11-12__x108188__y69234__s4096,PASS,/data2/lyt/TLS_Detection_Starter/DeepTLS/reports/deeptls/phase4_s4096_rgb_tile_samples/PA2018767-11-12__x108188__y69234__s4096.png,4096,4096,0,0,0,0,4096,4096,
+PA2018767-11-12__x109330__y67508__s4096,PASS,/data2/lyt/TLS_Detection_Starter/DeepTLS/reports/deeptls/phase4_s4096_rgb_tile_samples/PA2018767-11-12__x109330__y67508__s4096.png,4096,4096,0,0,0,0,4096,4096,
+PA2018767-11-12__x110999__y65849__s4096,PASS,/data2/lyt/TLS_Detection_Starter/DeepTLS/reports/deeptls/phase4_s4096_rgb_tile_samples/PA2018767-11-12__x110999__y65849__s4096.png,4096,4096,0,0,0,0,4096,4096,
+PA2018767-11-12__x112625__y62772__s4096,PASS,/data2/lyt/TLS_Detection_Starter/DeepTLS/reports/deeptls/phase4_s4096_rgb_tile_samples/PA2018767-11-12__x112625__y62772__s4096.png,4096,4096,0,0,0,0,4096,4096,
+PA2018767-11-12__x113990__y61694__s4096,PASS,/data2/lyt/TLS_Detection_Starter/DeepTLS/reports/deeptls/phase4_s4096_rgb_tile_samples/PA2018767-11-12__x113990__y61694__s4096.png,4096,4096,0,0,0,0,4096,4096,
+PA2018767-11-12__x115778__y65481__s4096,PASS,/data2/lyt/TLS_Detection_Starter/DeepTLS/reports/deeptls/phase4_s4096_rgb_tile_samples/PA2018767-11-12__x115778__y65481__s4096.png,4096,4096,0,0,0,0,4096,4096,
+PA2018767-11-12__x116804__y61232__s4096,PASS,/data2/lyt/TLS_Detection_Starter/DeepTLS/reports/deeptls/phase4_s4096_rgb_tile_samples/PA2018767-11-12__x116804__y61232__s4096.png,4096,4096,0,0,0,0,4096,4096,
+PA2018767-11-12__x119398__y59126__s4096,PASS,/data2/lyt/TLS_Detection_Starter/DeepTLS/reports/deeptls/phase4_s4096_rgb_tile_samples/PA2018767-11-12__x119398__y59126__s4096.png,4096,4096,0,0,0,0,4096,4096,

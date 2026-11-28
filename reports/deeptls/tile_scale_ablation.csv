@@ -1,0 +1,5 @@
+configuration,tile_size_level0,input_size,geometry_coverage_fraction,status,best_box_recall_iou_0_5,final_box_recall_iou_0_5,final_mask_recall_iou_0_5,final_precision_iou_0_5,summary_path
+1024->512,1024,512,0.0483,BASELINE,,,,,
+2048->1024,2048,1024,0.3954,PILOT_PENDING,,,,,
+4096->1024,4096,1024,0.7394,PILOT_PENDING,,,,,
+4096->2048,4096,2048,0.7394,PASS,,,,,

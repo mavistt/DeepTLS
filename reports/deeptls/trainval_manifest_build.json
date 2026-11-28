@@ -1,0 +1,13 @@
+{
+  "status": "PASS_TRAIN_PLUS_VAL_ONLY",
+  "source_prefix": "deeptls_rgb_tile_complete_s1024_v2",
+  "output_prefix": "deeptls_rgb_tile_complete_s1024_v2_trainval",
+  "manifest_rows": 2596,
+  "target_rows": 2643,
+  "source_split_counts": {
+    "train": 2047,
+    "val": 549
+  },
+  "test_rows_included": 0,
+  "note": "Split V2 Test is excluded and remains frozen for final evaluation."
+}

@@ -1,0 +1,53 @@
+{
+  "status": "PASS_WITH_LIMITATION",
+  "checkpoint": "/data2/lyt/TLS_Detection_Starter/DeepTLS/reports/deeptls/stage1_checkpoints/stage1_natural_epoch_baseline_s1024_i512_best.pt",
+  "manifest_prefix": "deeptls_rgb_tile_complete_s1024_v2",
+  "split": "train",
+  "output_prefix": "train",
+  "tile_count": 2047,
+  "instance_count": 2087,
+  "score_threshold": 0.0,
+  "input_size": 512,
+  "elapsed_seconds": 732.4448348572478,
+  "stage_failure_counts": {
+    "rpn_actual_top20_failure": 66,
+    "rpn_capacity_failure_at1000": 6,
+    "roi_input_failure": 58,
+    "roi_regression_failure": 31,
+    "classification_or_score_failure": 55,
+    "mask_only_failure": 778
+  },
+  "box_recall_iou_0_5": 0.9362721609966459,
+  "mask_recall_iou_0_5": 0.5778629611883086,
+  "by_source_class": {
+    "0": {
+      "count": 1583,
+      "box_recall_iou_0_5": 0.9387239418825016
+    },
+    "1": {
+      "count": 504,
+      "box_recall_iou_0_5": 0.9285714285714286
+    }
+  },
+  "by_size_bin": {
+    "small": {
+      "count": 15,
+      "box_recall_iou_0_5": 0.06666666666666667
+    },
+    "medium": {
+      "count": 10,
+      "box_recall_iou_0_5": 0.2
+    },
+    "large": {
+      "count": 2062,
+      "box_recall_iou_0_5": 0.946168768186227
+    }
+  },
+  "per_instance_csv": "/data2/lyt/TLS_Detection_Starter/DeepTLS/reports/deeptls/train_per_instance_error_diagnosis.csv",
+  "visual_directory": "/data2/lyt/TLS_Detection_Starter/DeepTLS/reports/deeptls/single_tls_diagnostics",
+  "limitations": [
+    "Val pool is the audited annotation-bearing tile pool; unlabeled WSI regions are not treated as verified negatives.",
+    "Stage flags are non-exclusive diagnostic observations.",
+    "Formal WSI-level recall/counting remains restricted by annotation completeness."
+  ]
+}

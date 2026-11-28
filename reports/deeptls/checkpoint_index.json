@@ -1,0 +1,210 @@
+{
+  "generated_at_utc": "2026-11-27T18:56:57.252821+00:00",
+  "checkpoints": [
+    {
+      "path": "/data2/lyt/TLS_Detection_Starter/DeepTLS/reports/deeptls/stage1_checkpoints/e0_dual_baseline_s1024_i512.pt",
+      "filename": "e0_dual_baseline_s1024_i512.pt",
+      "bytes": 366666786,
+      "status": "HPC_LOCAL_IGNORED"
+    },
+    {
+      "path": "/data2/lyt/TLS_Detection_Starter/DeepTLS/reports/deeptls/stage1_checkpoints/stage1_cache_smoke_s1024_i512_best.pt",
+      "filename": "stage1_cache_smoke_s1024_i512_best.pt",
+      "bytes": 366616334,
+      "status": "HPC_LOCAL_IGNORED"
+    },
+    {
+      "path": "/data2/lyt/TLS_Detection_Starter/DeepTLS/reports/deeptls/stage1_checkpoints/stage1_cache_smoke_s1024_i512_epoch01.pt",
+      "filename": "stage1_cache_smoke_s1024_i512_epoch01.pt",
+      "bytes": 366618218,
+      "status": "HPC_LOCAL_IGNORED"
+    },
+    {
+      "path": "/data2/lyt/TLS_Detection_Starter/DeepTLS/reports/deeptls/stage1_checkpoints/stage1_cache_smoke_s1024_i512_latest.pt",
+      "filename": "stage1_cache_smoke_s1024_i512_latest.pt",
+      "bytes": 366617590,
+      "status": "HPC_LOCAL_IGNORED"
+    },
+    {
+      "path": "/data2/lyt/TLS_Detection_Starter/DeepTLS/reports/deeptls/stage1_checkpoints/stage1_e1_single_tls_natural_overfit_s1024_i512.pt",
+      "filename": "stage1_e1_single_tls_natural_overfit_s1024_i512.pt",
+      "bytes": 366622898,
+      "status": "HPC_LOCAL_IGNORED"
+    },
+    {
+      "path": "/data2/lyt/TLS_Detection_Starter/DeepTLS/reports/deeptls/stage1_checkpoints/stage1_e2_single_tls_balanced40_overfit_s1024_i512.pt",
+      "filename": "stage1_e2_single_tls_balanced40_overfit_s1024_i512.pt",
+      "bytes": 366625422,
+      "status": "HPC_LOCAL_IGNORED"
+    },
+    {
+      "path": "/data2/lyt/TLS_Detection_Starter/DeepTLS/reports/deeptls/stage1_checkpoints/stage1_e2_single_tls_balanced40_pilot_s1024_i512.pt",
+      "filename": "stage1_e2_single_tls_balanced40_pilot_s1024_i512.pt",
+      "bytes": 366629158,
+      "status": "HPC_LOCAL_IGNORED"
+    },
+    {
+      "path": "/data2/lyt/TLS_Detection_Starter/DeepTLS/reports/deeptls/stage1_checkpoints/stage1_e2_single_tls_balanced50_overfit_s1024_i512.pt",
+      "filename": "stage1_e2_single_tls_balanced50_overfit_s1024_i512.pt",
+      "bytes": 366625422,
+      "status": "HPC_LOCAL_IGNORED"
+    },
+    {
+      "path": "/data2/lyt/TLS_Detection_Starter/DeepTLS/reports/deeptls/stage1_checkpoints/stage1_e2_single_tls_natural_pilot_s1024_i512.pt",
+      "filename": "stage1_e2_single_tls_natural_pilot_s1024_i512.pt",
+      "bytes": 366627402,
+      "status": "HPC_LOCAL_IGNORED"
+    },
+    {
+      "path": "/data2/lyt/TLS_Detection_Starter/DeepTLS/reports/deeptls/stage1_checkpoints/stage1_e3_single_tls_light_aug_overfit_s1024_i512.pt",
+      "filename": "stage1_e3_single_tls_light_aug_overfit_s1024_i512.pt",
+      "bytes": 366624986,
+      "status": "HPC_LOCAL_IGNORED"
+    },
+    {
+      "path": "/data2/lyt/TLS_Detection_Starter/DeepTLS/reports/deeptls/stage1_checkpoints/stage1_natural_epoch_baseline_s1024_i512_best.pt",
+      "filename": "stage1_natural_epoch_baseline_s1024_i512_best.pt",
+      "bytes": 366628746,
+      "status": "HPC_LOCAL_IGNORED"
+    },
+    {
+      "path": "/data2/lyt/TLS_Detection_Starter/DeepTLS/reports/deeptls/stage1_checkpoints/stage1_natural_epoch_baseline_s1024_i512_epoch01.pt",
+      "filename": "stage1_natural_epoch_baseline_s1024_i512_epoch01.pt",
+      "bytes": 366630630,
+      "status": "HPC_LOCAL_IGNORED"
+    },
+    {
+      "path": "/data2/lyt/TLS_Detection_Starter/DeepTLS/reports/deeptls/stage1_checkpoints/stage1_natural_epoch_baseline_s1024_i512_epoch02.pt",
+      "filename": "stage1_natural_epoch_baseline_s1024_i512_epoch02.pt",
+      "bytes": 366630630,
+      "status": "HPC_LOCAL_IGNORED"
+    },
+    {
+      "path": "/data2/lyt/TLS_Detection_Starter/DeepTLS/reports/deeptls/stage1_checkpoints/stage1_natural_epoch_baseline_s1024_i512_epoch03.pt",
+      "filename": "stage1_natural_epoch_baseline_s1024_i512_epoch03.pt",
+      "bytes": 366630630,
+      "status": "HPC_LOCAL_IGNORED"
+    },
+    {
+      "path": "/data2/lyt/TLS_Detection_Starter/DeepTLS/reports/deeptls/stage1_checkpoints/stage1_natural_epoch_baseline_s1024_i512_epoch04.pt",
+      "filename": "stage1_natural_epoch_baseline_s1024_i512_epoch04.pt",
+      "bytes": 366630630,
+      "status": "HPC_LOCAL_IGNORED"
+    },
+    {
+      "path": "/data2/lyt/TLS_Detection_Starter/DeepTLS/reports/deeptls/stage1_checkpoints/stage1_natural_epoch_baseline_s1024_i512_epoch05.pt",
+      "filename": "stage1_natural_epoch_baseline_s1024_i512_epoch05.pt",
+      "bytes": 366630630,
+      "status": "HPC_LOCAL_IGNORED"
+    },
+    {
+      "path": "/data2/lyt/TLS_Detection_Starter/DeepTLS/reports/deeptls/stage1_checkpoints/stage1_natural_epoch_baseline_s1024_i512_epoch06.pt",
+      "filename": "stage1_natural_epoch_baseline_s1024_i512_epoch06.pt",
+      "bytes": 366630630,
+      "status": "HPC_LOCAL_IGNORED"
+    },
+    {
+      "path": "/data2/lyt/TLS_Detection_Starter/DeepTLS/reports/deeptls/stage1_checkpoints/stage1_natural_epoch_baseline_s1024_i512_epoch07.pt",
+      "filename": "stage1_natural_epoch_baseline_s1024_i512_epoch07.pt",
+      "bytes": 366630630,
+      "status": "HPC_LOCAL_IGNORED"
+    },
+    {
+      "path": "/data2/lyt/TLS_Detection_Starter/DeepTLS/reports/deeptls/stage1_checkpoints/stage1_natural_epoch_baseline_s1024_i512_epoch08.pt",
+      "filename": "stage1_natural_epoch_baseline_s1024_i512_epoch08.pt",
+      "bytes": 366630630,
+      "status": "HPC_LOCAL_IGNORED"
+    },
+    {
+      "path": "/data2/lyt/TLS_Detection_Starter/DeepTLS/reports/deeptls/stage1_checkpoints/stage1_natural_epoch_baseline_s1024_i512_epoch09.pt",
+      "filename": "stage1_natural_epoch_baseline_s1024_i512_epoch09.pt",
+      "bytes": 366630630,
+      "status": "HPC_LOCAL_IGNORED"
+    },
+    {
+      "path": "/data2/lyt/TLS_Detection_Starter/DeepTLS/reports/deeptls/stage1_checkpoints/stage1_natural_epoch_baseline_s1024_i512_epoch10.pt",
+      "filename": "stage1_natural_epoch_baseline_s1024_i512_epoch10.pt",
+      "bytes": 366630630,
+      "status": "HPC_LOCAL_IGNORED"
+    },
+    {
+      "path": "/data2/lyt/TLS_Detection_Starter/DeepTLS/reports/deeptls/stage1_checkpoints/stage1_natural_epoch_baseline_s1024_i512_latest.pt",
+      "filename": "stage1_natural_epoch_baseline_s1024_i512_latest.pt",
+      "bytes": 366630002,
+      "status": "HPC_LOCAL_IGNORED"
+    },
+    {
+      "path": "/data2/lyt/TLS_Detection_Starter/DeepTLS/reports/deeptls/stage1_checkpoints/stage3_sampling_hard_example_s1024_i512_pilot_best.pt",
+      "filename": "stage3_sampling_hard_example_s1024_i512_pilot_best.pt",
+      "bytes": 366631566,
+      "status": "HPC_LOCAL_IGNORED"
+    },
+    {
+      "path": "/data2/lyt/TLS_Detection_Starter/DeepTLS/reports/deeptls/stage1_checkpoints/stage3_sampling_hard_example_s1024_i512_pilot_epoch01.pt",
+      "filename": "stage3_sampling_hard_example_s1024_i512_pilot_epoch01.pt",
+      "bytes": 366633450,
+      "status": "HPC_LOCAL_IGNORED"
+    },
+    {
+      "path": "/data2/lyt/TLS_Detection_Starter/DeepTLS/reports/deeptls/stage1_checkpoints/stage3_sampling_hard_example_s1024_i512_pilot_epoch02.pt",
+      "filename": "stage3_sampling_hard_example_s1024_i512_pilot_epoch02.pt",
+      "bytes": 366633514,
+      "status": "HPC_LOCAL_IGNORED"
+    },
+    {
+      "path": "/data2/lyt/TLS_Detection_Starter/DeepTLS/reports/deeptls/stage1_checkpoints/stage3_sampling_hard_example_s1024_i512_pilot_latest.pt",
+      "filename": "stage3_sampling_hard_example_s1024_i512_pilot_latest.pt",
+      "bytes": 366632886,
+      "status": "HPC_LOCAL_IGNORED"
+    },
+    {
+      "path": "/data2/lyt/TLS_Detection_Starter/DeepTLS/reports/deeptls/stage1_checkpoints/stage3_sampling_size_aware_s1024_i512_pilot_best.pt",
+      "filename": "stage3_sampling_size_aware_s1024_i512_pilot_best.pt",
+      "bytes": 366630502,
+      "status": "HPC_LOCAL_IGNORED"
+    },
+    {
+      "path": "/data2/lyt/TLS_Detection_Starter/DeepTLS/reports/deeptls/stage1_checkpoints/stage3_sampling_size_aware_s1024_i512_pilot_epoch01.pt",
+      "filename": "stage3_sampling_size_aware_s1024_i512_pilot_epoch01.pt",
+      "bytes": 366632258,
+      "status": "HPC_LOCAL_IGNORED"
+    },
+    {
+      "path": "/data2/lyt/TLS_Detection_Starter/DeepTLS/reports/deeptls/stage1_checkpoints/stage3_sampling_size_aware_s1024_i512_pilot_epoch02.pt",
+      "filename": "stage3_sampling_size_aware_s1024_i512_pilot_epoch02.pt",
+      "bytes": 366632386,
+      "status": "HPC_LOCAL_IGNORED"
+    },
+    {
+      "path": "/data2/lyt/TLS_Detection_Starter/DeepTLS/reports/deeptls/stage1_checkpoints/stage3_sampling_size_aware_s1024_i512_pilot_latest.pt",
+      "filename": "stage3_sampling_size_aware_s1024_i512_pilot_latest.pt",
+      "bytes": 366631758,
+      "status": "HPC_LOCAL_IGNORED"
+    },
+    {
+      "path": "/data2/lyt/TLS_Detection_Starter/DeepTLS/reports/deeptls/stage1_checkpoints/stage3_sampling_wsi_balanced_s1024_i512_pilot_best.pt",
+      "filename": "stage3_sampling_wsi_balanced_s1024_i512_pilot_best.pt",
+      "bytes": 366632078,
+      "status": "HPC_LOCAL_IGNORED"
+    },
+    {
+      "path": "/data2/lyt/TLS_Detection_Starter/DeepTLS/reports/deeptls/stage1_checkpoints/stage3_sampling_wsi_balanced_s1024_i512_pilot_epoch01.pt",
+      "filename": "stage3_sampling_wsi_balanced_s1024_i512_pilot_epoch01.pt",
+      "bytes": 366634026,
+      "status": "HPC_LOCAL_IGNORED"
+    },
+    {
+      "path": "/data2/lyt/TLS_Detection_Starter/DeepTLS/reports/deeptls/stage1_checkpoints/stage3_sampling_wsi_balanced_s1024_i512_pilot_epoch02.pt",
+      "filename": "stage3_sampling_wsi_balanced_s1024_i512_pilot_epoch02.pt",
+      "bytes": 366633962,
+      "status": "HPC_LOCAL_IGNORED"
+    },
+    {
+      "path": "/data2/lyt/TLS_Detection_Starter/DeepTLS/reports/deeptls/stage1_checkpoints/stage3_sampling_wsi_balanced_s1024_i512_pilot_latest.pt",
+      "filename": "stage3_sampling_wsi_balanced_s1024_i512_pilot_latest.pt",
+      "bytes": 366633334,
+      "status": "HPC_LOCAL_IGNORED"
+    }
+  ],
+  "note": "Large checkpoints are retained on HPC and excluded from Git."
+}

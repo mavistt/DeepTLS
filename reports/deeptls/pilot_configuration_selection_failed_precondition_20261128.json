@@ -1,0 +1,109 @@
+{
+  "status": "PILOT_SELECTION_ONLY",
+  "selection_rule": "maximize Val Box Recall@0.5, then Mask Recall@0.5, Precision@0.5, F1; Test untouched",
+  "selected": {
+    "family": "sampling",
+    "experiment_id": "stage3_sampling_wsi_balanced_s1024_i512_pilot",
+    "summary_path": "/data2/lyt/TLS_Detection_Starter/DeepTLS/reports/deeptls/stage3_sampling_wsi_balanced_s1024_i512_pilot_summary.json",
+    "manifest_prefix": "deeptls_rgb_tile_complete_s1024_v2",
+    "input_size": 512,
+    "sampling": "WSI-balanced",
+    "augmentation": "none",
+    "box_recall_iou_0_5": 0.9406474820143885,
+    "mask_recall_iou_0_5": 0.6312949640287769,
+    "precision_iou_0_5": 0.39323308270676693,
+    "f1_iou_0_5": 0.5546129374337222,
+    "count_mae": 1.424408014571949
+  },
+  "ranked_candidates": [
+    {
+      "family": "sampling",
+      "experiment_id": "stage3_sampling_wsi_balanced_s1024_i512_pilot",
+      "summary_path": "/data2/lyt/TLS_Detection_Starter/DeepTLS/reports/deeptls/stage3_sampling_wsi_balanced_s1024_i512_pilot_summary.json",
+      "manifest_prefix": "deeptls_rgb_tile_complete_s1024_v2",
+      "input_size": 512,
+      "sampling": "WSI-balanced",
+      "augmentation": "none",
+      "box_recall_iou_0_5": 0.9406474820143885,
+      "mask_recall_iou_0_5": 0.6312949640287769,
+      "precision_iou_0_5": 0.39323308270676693,
+      "f1_iou_0_5": 0.5546129374337222,
+      "count_mae": 1.424408014571949
+    },
+    {
+      "family": "natural_baseline",
+      "experiment_id": "stage1_natural_epoch_baseline_s1024_i512",
+      "summary_path": "/data2/lyt/TLS_Detection_Starter/DeepTLS/reports/deeptls/stage1_natural_epoch_baseline_s1024_i512_summary.json",
+      "manifest_prefix": "deeptls_rgb_tile_complete_s1024_v2",
+      "input_size": 512,
+      "sampling": "Natural",
+      "augmentation": "none",
+      "box_recall_iou_0_5": 0.9154676258992805,
+      "mask_recall_iou_0_5": 0.5989208633093526,
+      "precision_iou_0_5": 0.6445047489823609,
+      "f1_iou_0_5": 0.7347254447022429,
+      "count_mae": 0.35154826958105645
+    },
+    {
+      "family": "augmentation",
+      "experiment_id": "stage4_aug_flip_rotate_color_s1024_i512_pilot",
+      "summary_path": "/data2/lyt/TLS_Detection_Starter/DeepTLS/reports/deeptls/stage4_aug_flip_rotate_color_s1024_i512_pilot_summary.json",
+      "manifest_prefix": "deeptls_rgb_tile_complete_s1024_v2",
+      "input_size": 512,
+      "sampling": "Natural",
+      "augmentation": "flip_rotate_color",
+      "box_recall_iou_0_5": 0.8992805755395683,
+      "mask_recall_iou_0_5": 0.6366906474820144,
+      "precision_iou_0_5": 0.8756567425569177,
+      "f1_iou_0_5": 0.8873114463176575,
+      "count_mae": 0.052823315118397086
+    },
+    {
+      "family": "sampling",
+      "experiment_id": "stage3_sampling_size_aware_s1024_i512_pilot",
+      "summary_path": "/data2/lyt/TLS_Detection_Starter/DeepTLS/reports/deeptls/stage3_sampling_size_aware_s1024_i512_pilot_summary.json",
+      "manifest_prefix": "deeptls_rgb_tile_complete_s1024_v2",
+      "input_size": 512,
+      "sampling": "Size-aware",
+      "augmentation": "none",
+      "box_recall_iou_0_5": 0.8974820143884892,
+      "mask_recall_iou_0_5": 0.6294964028776978,
+      "precision_iou_0_5": 0.9089253187613844,
+      "f1_iou_0_5": 0.9031674208144796,
+      "count_mae": 0.012750455373406194
+    },
+    {
+      "family": "sampling",
+      "experiment_id": "stage3_sampling_hard_example_s1024_i512_pilot",
+      "summary_path": "/data2/lyt/TLS_Detection_Starter/DeepTLS/reports/deeptls/stage3_sampling_hard_example_s1024_i512_pilot_summary.json",
+      "manifest_prefix": "deeptls_rgb_tile_complete_s1024_v2",
+      "input_size": 512,
+      "sampling": "Hard-example",
+      "augmentation": "none",
+      "box_recall_iou_0_5": 0.8039568345323741,
+      "mask_recall_iou_0_5": 0.6312949640287769,
+      "precision_iou_0_5": 0.8947368421052632,
+      "f1_iou_0_5": 0.8063241106719368,
+      "count_mae": 0.20036429872495445
+    },
+    {
+      "family": "scale",
+      "experiment_id": "stage2_scale_s2048_i1024_natural_pilot",
+      "summary_path": "/data2/lyt/TLS_Detection_Starter/DeepTLS/reports/deeptls/stage2_scale_s2048_i1024_natural_pilot_summary.json",
+      "manifest_prefix": "deeptls_rgb_tile_s2048",
+      "input_size": 1024,
+      "sampling": "Natural",
+      "augmentation": "none",
+      "box_recall_iou_0_5": 0.7272727272727273,
+      "mask_recall_iou_0_5": 0.5673400673400674,
+      "precision_iou_0_5": 0.4911242603550296,
+      "f1_iou_0_5": 0.5767894371091036,
+      "count_mae": 0.668488160291439
+    }
+  ],
+  "limitations": [
+    "Pilot epoch counts may differ from final training and are not sufficient for final claims.",
+    "Selection is based on annotation-bearing Val tiles; WSI completeness remains unverified.",
+    "The selected configuration must be confirmed with at least three seeds before final Train+Val fitting."
+  ]
+}

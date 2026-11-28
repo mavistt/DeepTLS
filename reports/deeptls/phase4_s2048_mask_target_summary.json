@@ -1,0 +1,25 @@
+{
+  "generated_at_utc": "2026-11-27T15:52:42.703799+00:00",
+  "status": "PASS_WITH_LIMITATION",
+  "tile_count": 2877,
+  "input_annotation_map_rows": 3139,
+  "target_rows": 3139,
+  "target_status_counts": {
+    "FULLY_INSIDE": 1142,
+    "CLIPPED": 1997
+  },
+  "sample_tile_count": 8,
+  "sample_instance_mask_count": 10,
+  "sample_nonempty_mask_count": 10,
+  "hard_fail": [],
+  "limitations": [
+    "Clipped polygon targets are derived from the preserved XML contours; no rectangular pseudo-mask is used.",
+    "Masks are rasterized on demand for the future detector dataset; this phase does not start training.",
+    "Cell-level ground truth remains NOT FOUND."
+  ],
+  "outputs": [
+    "/data2/lyt/TLS_Detection_Starter/DeepTLS/data/manifests/deeptls/deeptls_rgb_tile_s2048_target_map.csv",
+    "/data2/lyt/TLS_Detection_Starter/DeepTLS/reports/deeptls/phase4_s2048_mask_target_exceptions.csv",
+    "/data2/lyt/TLS_Detection_Starter/DeepTLS/reports/deeptls/phase4_s2048_mask_samples"
+  ]
+}

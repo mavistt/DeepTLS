@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "configuration": "4096->2048",
+  "cache_dir": "data/cache/rgb_s4096_v2",
+  "input_size": 2048,
+  "device": "cuda:0",
+  "sample_tile": "data/cache/rgb_s4096_v2/1700383-15-16__x29870__y125544__s4096.png",
+  "peak_memory_bytes": 2375598592,
+  "elapsed_seconds": 18.091017152182758,
+  "prediction_count": 0
+}

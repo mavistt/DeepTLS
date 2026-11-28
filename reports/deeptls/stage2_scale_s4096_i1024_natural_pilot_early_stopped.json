@@ -1,0 +1,36 @@
+{
+  "status": "INCOMPLETE",
+  "termination": "EARLY_STOPPED",
+  "reason": "user_requested_stop_before_epoch_2_completion",
+  "experiment": "stage2_scale_s4096_i1024_natural_pilot",
+  "manifest_prefix": "deeptls_rgb_tile_s4096",
+  "tile_size": 4096,
+  "input_size": 1024,
+  "sampling": "Natural",
+  "seed": 20261127,
+  "planned_epochs": 2,
+  "completed_epochs": 1,
+  "last_observed_training_step": {
+    "epoch": 2,
+    "step": 384,
+    "steps": 2047,
+    "loss_total": 0.3085540235042572
+  },
+  "completed_epoch_metrics": {
+    "epoch_complete": 1,
+    "metrics": {
+      "box_recall_iou_0_5": 0.7686062246278755,
+      "mask_recall_iou_0_5": 0.6901217861975643,
+      "precision_iou_0_5": 0.2757281553398058,
+      "f1_iou_0_5": 0.405859235441229,
+      "ap50": 0.49366445085633703,
+      "count_mae": 2.4899817850637525
+    }
+  },
+  "latest_checkpoint": "reports/deeptls/stage1_checkpoints/stage2_scale_s4096_i1024_natural_pilot_latest.pt",
+  "best_checkpoint": "reports/deeptls/stage1_checkpoints/stage2_scale_s4096_i1024_natural_pilot_best.pt",
+  "log": "reports/deeptls/scale_4096_i1024_pilot.log",
+  "test_used_for_selection": false,
+  "note": "Epoch 1 is retained as partial evidence only; Epoch 2 was not completed and must not be treated as a fully trained scale conclusion.",
+  "stopped_at_utc": "2026-11-28T00:53:18.681469+00:00"
+}

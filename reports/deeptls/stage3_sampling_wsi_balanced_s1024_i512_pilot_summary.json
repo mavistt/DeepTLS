@@ -1,0 +1,70 @@
+{
+  "status": "PASS_WITH_LIMITATION",
+  "task": "official torchvision single-foreground TLS Mask R-CNN epoch baseline",
+  "model": "Mask R-CNN ResNet50-FPN v2",
+  "task_mode": "single_tls",
+  "class_map": {
+    "0": "background",
+    "1": "TLS"
+  },
+  "source_class_metadata_preserved": true,
+  "input_size": 512,
+  "manifest_prefix": "deeptls_rgb_tile_complete_s1024_v2",
+  "sampling": "WSI-balanced",
+  "augmentation": "none",
+  "epochs": 2,
+  "start_epoch": 1,
+  "train_tile_count": 2047,
+  "val_tile_count": 549,
+  "train_exposure_tile_count": 2047,
+  "cache_dir": "/data2/lyt/TLS_Detection_Starter/DeepTLS/data/cache/rgb_s1024_v2",
+  "cache_required": true,
+  "official_weights": "https://download.pytorch.org/models/maskrcnn_resnet50_fpn_v2_coco-73cbd019.pth",
+  "best_epoch_by_box_recall": 2,
+  "best_box_recall_iou_0_5": 0.9406474820143885,
+  "final_epoch_metrics": {
+    "epoch": 2,
+    "learning_rate": 0.005,
+    "steps": 2047,
+    "loss_total": 1.1601247943839506,
+    "loss_classifier": 0.241272626808218,
+    "loss_box_reg": 0.6587729880638133,
+    "loss_mask": 0.25533945358012095,
+    "loss_objectness": 0.003086954490607513,
+    "loss_rpn_box_reg": 0.001652769823169914,
+    "tile_count": 549,
+    "gt_count": 556,
+    "prediction_count": 1330,
+    "box_recall_iou_0_5": 0.9406474820143885,
+    "box_recall_iou_0_3": 0.9838129496402878,
+    "box_recall_iou_0_75": 0.5809352517985612,
+    "mask_recall_iou_0_5": 0.6312949640287769,
+    "precision_iou_0_5": 0.39323308270676693,
+    "f1_iou_0_5": 0.5546129374337222,
+    "ap50": 0.8563812225917126,
+    "ap75": 0.45821374146389465,
+    "count_mae": 1.424408014571949,
+    "count_bias": 1.4098360655737705,
+    "by_source_class": {
+      "0": {
+        "count": 416,
+        "box_recall_iou_0_5": 0.9519230769230769,
+        "mask_recall_iou_0_5": 0.6754807692307693
+      },
+      "1": {
+        "count": 140,
+        "box_recall_iou_0_5": 0.9071428571428571,
+        "mask_recall_iou_0_5": 0.5
+      }
+    },
+    "elapsed_seconds": 905.3787051504478
+  },
+  "elapsed_seconds": 1779.6622024923563,
+  "epoch_metrics_csv": "/data2/lyt/TLS_Detection_Starter/DeepTLS/reports/deeptls/stage3_sampling_wsi_balanced_s1024_i512_pilot_epoch_metrics.csv",
+  "limitations": [
+    "Current audited manifest is annotation-bearing positive tiles; unlabeled regions are not verified negatives.",
+    "Validation and test remain original V2 pools; no test tuning was performed.",
+    "Formal WSI-level precision/counting remains restricted by annotation completeness.",
+    "This experiment does not start Swin/SENet or Cell Mask R-CNN."
+  ]
+}

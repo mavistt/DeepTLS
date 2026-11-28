@@ -1,0 +1,68 @@
+{
+  "status": "PASS_WITH_LIMITATION",
+  "task": "official torchvision single-foreground TLS Mask R-CNN epoch baseline",
+  "model": "Mask R-CNN ResNet50-FPN v2",
+  "task_mode": "single_tls",
+  "class_map": {
+    "0": "background",
+    "1": "TLS"
+  },
+  "source_class_metadata_preserved": true,
+  "input_size": 512,
+  "sampling": "Natural",
+  "epochs": 1,
+  "start_epoch": 1,
+  "train_tile_count": 4,
+  "val_tile_count": 4,
+  "train_exposure_tile_count": 4,
+  "cache_dir": "/data2/lyt/TLS_Detection_Starter/DeepTLS/data/cache/rgb_s1024_v2",
+  "cache_required": true,
+  "official_weights": "https://download.pytorch.org/models/maskrcnn_resnet50_fpn_v2_coco-73cbd019.pth",
+  "best_epoch_by_box_recall": 1,
+  "best_box_recall_iou_0_5": 1.0,
+  "final_epoch_metrics": {
+    "epoch": 1,
+    "learning_rate": 0.005,
+    "steps": 4,
+    "loss_total": 1.665734738111496,
+    "loss_classifier": 0.3834841437637806,
+    "loss_box_reg": 0.10512043256312609,
+    "loss_mask": 1.131567969918251,
+    "loss_objectness": 0.04186616465449333,
+    "loss_rpn_box_reg": 0.0036959948483854532,
+    "tile_count": 4,
+    "gt_count": 4,
+    "prediction_count": 42,
+    "box_recall_iou_0_5": 1.0,
+    "box_recall_iou_0_3": 1.0,
+    "box_recall_iou_0_75": 0.75,
+    "mask_recall_iou_0_5": 0.5,
+    "precision_iou_0_5": 0.09523809523809523,
+    "f1_iou_0_5": 0.17391304347826084,
+    "ap50": 1.0,
+    "ap75": 0.75,
+    "count_mae": 9.5,
+    "count_bias": 9.5,
+    "by_source_class": {
+      "0": {
+        "count": 4,
+        "box_recall_iou_0_5": 1.0,
+        "mask_recall_iou_0_5": 0.5
+      },
+      "1": {
+        "count": 0,
+        "box_recall_iou_0_5": 0.0,
+        "mask_recall_iou_0_5": 0.0
+      }
+    },
+    "elapsed_seconds": 8.690980774350464
+  },
+  "elapsed_seconds": 10.414929150603712,
+  "epoch_metrics_csv": "/data2/lyt/TLS_Detection_Starter/DeepTLS/reports/deeptls/stage1_cache_smoke_s1024_i512_epoch_metrics.csv",
+  "limitations": [
+    "Current audited manifest is annotation-bearing positive tiles; unlabeled regions are not verified negatives.",
+    "Validation and test remain original V2 pools; no test tuning was performed.",
+    "Formal WSI-level precision/counting remains restricted by annotation completeness.",
+    "This experiment does not start Swin/SENet or Cell Mask R-CNN."
+  ]
+}

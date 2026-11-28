@@ -13,10 +13,12 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+import time
 from pathlib import Path
 
 import numpy as np
 import torch
+from torchvision.ops import nms as torchvision_nms
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
@@ -65,15 +67,32 @@ def serialize_mask(mask: np.ndarray, origin_x: int, origin_y: int) -> dict:
 
 
 def deduplicate(detections: list[dict], iou_threshold: float) -> tuple[list[dict], int]:
-    kept: list[dict] = []
-    suppressed = 0
-    for candidate in sorted(detections, key=lambda item: (-float(item["score"]), item["tile_index"])):
-        if any(box_iou(candidate["box_global_level0"], existing["box_global_level0"]) >= iou_threshold for existing in kept):
-            suppressed += 1
-        else:
-            candidate["global_instance_index"] = len(kept)
-            kept.append(candidate)
-    return kept, suppressed
+    if not detections:
+        return [], 0
+
+    # The previous Python ``any(box_iou(...))`` loop was O(N^2) in the number
+    # of tile detections and became impractical for dense WSI outputs.  NMS
+    # implements the same descending-score box-IoU suppression in vectorized
+    # Torch code while preserving the persisted detection schema.
+    order = sorted(
+        range(len(detections)),
+        key=lambda index: (-float(detections[index]["score"]), detections[index]["tile_index"]),
+    )
+    boxes = torch.tensor(
+        [detections[index]["box_global_level0"] for index in order],
+        dtype=torch.float32,
+    )
+    scores = torch.tensor(
+        [float(detections[index]["score"]) for index in order],
+        dtype=torch.float32,
+    )
+    kept_relative = torchvision_nms(boxes, scores, float(iou_threshold)).tolist()
+    kept = []
+    for global_index, relative_index in enumerate(kept_relative):
+        candidate = dict(detections[order[relative_index]])
+        candidate["global_instance_index"] = global_index
+        kept.append(candidate)
+    return kept, len(detections) - len(kept)
 
 
 def main() -> int:
@@ -86,12 +105,14 @@ def main() -> int:
     parser.add_argument("--tile-size", type=int, default=1024)
     parser.add_argument("--stride", type=int, default=768)
     parser.add_argument("--max-tiles", type=int, default=0, help="0 means all independent-grid tiles")
+    parser.add_argument("--batch-size", type=int, default=4, help="number of tissue tiles per model forward pass")
     parser.add_argument("--score-threshold", type=float, default=0.05)
     parser.add_argument("--min-tissue-fraction", type=float, default=0.05)
     parser.add_argument("--global-dedupe-iou", type=float, default=0.5)
     parser.add_argument("--output", type=Path, default=None)
     args = parser.parse_args()
     args.device = torch.device(args.device)
+    started_at = time.monotonic()
 
     wsi_manifest = read_csv(args.deeptls_root / "data/manifests/deeptls/deeptls_wsi_manifest.csv")
     matches = [row for row in wsi_manifest if row.get("wsi_id") == args.wsi_id]
@@ -120,13 +141,51 @@ def main() -> int:
     tiles: list[dict] = []
     detections: list[dict] = []
     skipped_low_tissue = 0
+
+    def process_batch(pending: list[dict]) -> None:
+        """Run a small fixed-size batch while preserving the per-tile output schema."""
+        if not pending:
+            return
+        predictions = model([item["tensor"].to(args.device) for item in pending])
+        for item, prediction in zip(pending, predictions):
+            origin_x = item["origin_x"]
+            origin_y = item["origin_y"]
+            tile_index = item["tile_index"]
+            padding = item["padding"]
+            tissue_fraction = item["tissue_fraction"]
+            boxes = prediction["boxes"].detach().cpu().numpy()
+            scores = prediction["scores"].detach().cpu().numpy()
+            masks = (prediction["masks"].detach().cpu().numpy()[:, 0] >= 0.5) if "masks" in prediction else np.zeros((0, args.tile_size, args.tile_size), dtype=bool)
+            labels = prediction["labels"].detach().cpu().numpy() if "labels" in prediction else np.ones((len(boxes),), dtype=np.int64)
+            tile_count = 0
+            for det_index, (box, score) in enumerate(zip(boxes, scores)):
+                if float(score) < args.score_threshold:
+                    continue
+                mask = masks[det_index] if det_index < len(masks) else np.zeros((args.tile_size, args.tile_size), dtype=bool)
+                detection = {
+                    "tile_index": tile_index,
+                    "origin_x": origin_x,
+                    "origin_y": origin_y,
+                    "tile_detection_index": int(det_index),
+                    "label": int(labels[det_index]) if det_index < len(labels) else 1,
+                    "score": float(score),
+                    "box_tile": [float(value) for value in box],
+                    "box_global_level0": [float(box[0] + origin_x), float(box[1] + origin_y), float(box[2] + origin_x), float(box[3] + origin_y)],
+                    "mask_global_level0": serialize_mask(mask, origin_x, origin_y),
+                }
+                detections.append(detection)
+                tile_count += 1
+            tiles.append({"tile_index": tile_index, "origin_x": origin_x, "origin_y": origin_y, "tissue_fraction": tissue_fraction, "status": "PROCESSED", "padding": padding, "detection_count": tile_count})
+        pending.clear()
+
     with AslideWSI(source, args.old_root) as reader:
         width, height = reader.dimensions
         origins = grid_origins(width, height, args.tile_size, args.stride)
         candidate_tile_count = len(origins)
         if args.max_tiles > 0:
             origins = origins[: args.max_tiles]
-        with torch.no_grad():
+        pending: list[dict] = []
+        with torch.inference_mode():
             for tile_index, (origin_x, origin_y) in enumerate(origins):
                 image, padding = reader.read_rgb_tile(origin_x, origin_y, args.tile_size, pad_value=255)
                 image_array = np.asarray(image, dtype=np.uint8)
@@ -136,30 +195,24 @@ def main() -> int:
                     tiles.append({"tile_index": tile_index, "origin_x": origin_x, "origin_y": origin_y, "tissue_fraction": tissue_fraction, "status": "SKIP_LOW_TISSUE", "padding": padding})
                     continue
                 tensor = torch.from_numpy(image_array.copy()).permute(2, 0, 1).float() / 255.0
-                prediction = model([tensor.to(args.device)])[0]
-                boxes = prediction["boxes"].detach().cpu().numpy()
-                scores = prediction["scores"].detach().cpu().numpy()
-                masks = (prediction["masks"].detach().cpu().numpy()[:, 0] >= 0.5) if "masks" in prediction else np.zeros((0, args.tile_size, args.tile_size), dtype=bool)
-                labels = prediction["labels"].detach().cpu().numpy() if "labels" in prediction else np.ones((len(boxes),), dtype=np.int64)
-                tile_count = 0
-                for det_index, (box, score) in enumerate(zip(boxes, scores)):
-                    if float(score) < args.score_threshold:
-                        continue
-                    mask = masks[det_index] if det_index < len(masks) else np.zeros((args.tile_size, args.tile_size), dtype=bool)
-                    detection = {
-                        "tile_index": tile_index,
-                        "origin_x": int(origin_x),
-                        "origin_y": int(origin_y),
-                        "tile_detection_index": int(det_index),
-                        "label": int(labels[det_index]) if det_index < len(labels) else 1,
-                        "score": float(score),
-                        "box_tile": [float(value) for value in box],
-                        "box_global_level0": [float(box[0] + origin_x), float(box[1] + origin_y), float(box[2] + origin_x), float(box[3] + origin_y)],
-                        "mask_global_level0": serialize_mask(mask, origin_x, origin_y),
-                    }
-                    detections.append(detection)
-                    tile_count += 1
-                tiles.append({"tile_index": tile_index, "origin_x": origin_x, "origin_y": origin_y, "tissue_fraction": tissue_fraction, "status": "PROCESSED", "padding": padding, "detection_count": tile_count})
+                pending.append({
+                    "tile_index": tile_index,
+                    "origin_x": int(origin_x),
+                    "origin_y": int(origin_y),
+                    "padding": padding,
+                    "tissue_fraction": tissue_fraction,
+                    "tensor": tensor,
+                })
+                if len(pending) >= max(1, args.batch_size):
+                    process_batch(pending)
+                if (tile_index + 1) % 100 == 0:
+                    elapsed = time.monotonic() - started_at
+                    print(json.dumps({"status": "PROGRESS", "wsi_id": args.wsi_id, "tile_index": tile_index, "candidate_tile_count": candidate_tile_count, "processed_tile_count": len(tiles), "detections": len(detections), "elapsed_seconds": round(elapsed, 1)}, ensure_ascii=False), flush=True)
+            process_batch(pending)
+
+    # Batch flushing can temporarily append processed records after later skipped
+    # tiles; restore the original grid order in the persisted manifest.
+    tiles.sort(key=lambda item: int(item["tile_index"]))
 
     global_detections, suppressed_count = deduplicate(detections, args.global_dedupe_iou)
     output = args.output or (args.deeptls_root / "reports/deeptls" / f"wsi_grid_inference_{args.wsi_id}.json")
@@ -172,6 +225,7 @@ def main() -> int:
         "checkpoint_input_size": input_size,
         "tile_size": args.tile_size,
         "stride": args.stride,
+        "batch_size": max(1, args.batch_size),
         "independent_grid": True,
         "uses_annotation_coordinates": False,
         "tissue_aware_filter": {"min_tissue_fraction": args.min_tissue_fraction, "skipped_low_tissue": skipped_low_tissue},
