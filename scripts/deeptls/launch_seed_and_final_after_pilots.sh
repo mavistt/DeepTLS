@@ -4,6 +4,7 @@ set -u
 ROOT="/data2/lyt/TLS_Detection_Starter/DeepTLS"
 PYTHON="/data2/lyt/TLS_Detection_Starter/.venv/bin/python"
 REPORT_ROOT="$ROOT/reports/deeptls"
+SKIP_MULTI_SEED="${DEEPLTLS_SKIP_MULTI_SEED:-1}"
 
 echo "waiting_for_natural_summary"
 while [[ ! -s "$REPORT_ROOT/stage1_natural_epoch_baseline_s1024_i512_summary.json" ]]; do sleep 60; done
@@ -58,9 +59,14 @@ run_seed() {
   echo "seed=$seed status=$?" >> "$log"
 }
 
-for seed in 20261127 20261128 20261129; do
-  run_seed "$seed" || true
-done
+if [[ "$SKIP_MULTI_SEED" == "1" ]]; then
+  echo "multi_seed=SKIPPED_BY_USER" | tee "$REPORT_ROOT/multi_seed_pipeline.log"
+  "$PYTHON" -c 'import json,sys; p,e=sys.argv[1:]; json.dump({"status":"SKIPPED_BY_USER","reason":"user_requested_temporarily_skip_3_seed","experiment_id":e}, open(p,"w",encoding="utf-8"), ensure_ascii=False, indent=2); open(p,"a",encoding="utf-8").write("\n")' "$REPORT_ROOT/multi_seed_summary.json" "$experiment_id"
+else
+  for seed in 20261127 20261128 20261129; do
+    run_seed "$seed" || true
+  done
+fi
 
 trainval_manifest="${manifest}_trainval"
 "$PYTHON" "$ROOT/scripts/deeptls/build_trainval_manifest.py" --deeptls-root "$ROOT" --source-prefix "$manifest" --output-prefix "$trainval_manifest"
@@ -96,6 +102,9 @@ if [[ ! -f "$final_checkpoint" ]]; then echo "FINAL_CHECKPOINT_NOT_FOUND" >&2; e
 # final Train+Val fit is evaluated on Test.  This avoids reusing a Natural
 # baseline threshold when a scale/sampling/augmentation pilot wins.
 selected_seed_checkpoint="$REPORT_ROOT/stage1_checkpoints/stage7_seed20261127_${experiment_id}_best.pt"
+if [[ "$SKIP_MULTI_SEED" == "1" ]]; then
+  selected_seed_checkpoint="$REPORT_ROOT/stage1_checkpoints/${experiment_id}_best.pt"
+fi
 selected_threshold_csv="$REPORT_ROOT/selected_config_score_threshold_analysis.csv"
 if [[ -f "$selected_seed_checkpoint" ]]; then
   gpu="$(nvidia-smi --query-gpu=index,memory.free --format=csv,noheader,nounits | awk -F, '{gsub(/[[:space:]]/, "", $1); gsub(/[[:space:]]/, "", $2); print $2, $1}' | sort -nr | awk 'NR == 1 {print $2}')"
