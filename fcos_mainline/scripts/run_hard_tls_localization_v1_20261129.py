@@ -271,6 +271,8 @@ def main() -> None:
     (run_dir / 'epoch0_evaluation_val.json').write_text(json.dumps(epoch0_summary, ensure_ascii=False, indent=2), encoding='utf-8')
     (run_dir / 'epoch0_predictions_val.json').write_text(json.dumps(jsonable_outputs(epoch0_outputs), ensure_ascii=False), encoding='utf-8')
     save_checkpoint(run_dir / 'checkpoints/epoch0.pt', model, optimizer, 0, provenance, args.seed, None, 'epoch0_baseline')
+    save_checkpoint(run_dir / 'checkpoints/best.pt', model, optimizer, 0, provenance, args.seed, None, 'epoch0_best_baseline')
+    (run_dir / 'best_evaluation_val.json').write_text(json.dumps(epoch0_summary, ensure_ascii=False, indent=2), encoding='utf-8')
 
     history = [{'epoch': 0, 'validation': epoch0_summary, 'selection_key': selection_key(epoch0_summary)}]
     best_key = selection_key(epoch0_summary)
@@ -338,8 +340,6 @@ def main() -> None:
             log.info('early stopping after %d validation checks without improvement', validation_since_improvement)
             break
 
-    if not (run_dir / 'checkpoints/best.pt').is_file():
-        save_checkpoint(run_dir / 'checkpoints/best.pt', model, optimizer, history[-1]['epoch'], provenance, args.seed, float(best_key[0]), 'best_fallback')
     (run_dir / 'run_status.json').write_text(json.dumps({'status': 'finished', 'exit_code': 0, 'last_completed_epoch': history[-1]['epoch'], 'configured_epochs': args.epochs, 'best_epoch': best_epoch, 'normal_finish_marker': 'FCOS_HARD_TLS_LOCALIZATION_V1_FINISHED'}, indent=2), encoding='utf-8')
     log.info('FCOS_HARD_TLS_LOCALIZATION_V1_FINISHED best_epoch=%d', best_epoch)
 

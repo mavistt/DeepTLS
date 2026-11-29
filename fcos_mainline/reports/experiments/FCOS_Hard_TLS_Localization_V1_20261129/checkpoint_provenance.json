@@ -65,6 +65,6 @@
   "checkpoint_files": {
     "checkpoints/epoch0.pt": 2634426,
     "checkpoints/last.pt": 3857516,
-    "checkpoints/best.pt": 3857516
+    "checkpoints/best.pt": 2634426
   }
 }
