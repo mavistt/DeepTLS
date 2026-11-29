@@ -1,0 +1,70 @@
+{
+  "experiment": "FCOS_Hard_TLS_Localization_V1",
+  "checkpoint": "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/early_checkpoint_high_recall_20261121/run_20ep/epoch_checkpoints/epoch_11.pt",
+  "checkpoint_epoch": 11,
+  "train_csv": "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/split_v2_20261120/manifests/train.csv",
+  "val_csv": "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/split_v2_20261120/manifests/val.csv",
+  "train_wsi": 195,
+  "val_wsi": 57,
+  "seed": 42,
+  "epochs": 10,
+  "val_interval": 2,
+  "optimizer": {
+    "name": "AdamW",
+    "lr": 3e-05,
+    "weight_decay": 0.0001
+  },
+  "sampling": "WSI weighted sampling with replacement; weight 2.0 if any medium GT or train diagnostic low-IoU GT, otherwise 1.0; fixed steps=len(train WSI)",
+  "sampling_weight2_wsi": 122,
+  "sampling_weight1_wsi": 73,
+  "feature_augmentation": "none; skipped to avoid introducing coordinate errors in this single pilot",
+  "frozen_scope": "all parameters except detector.head.regression_head, which includes regression tower, bbox_reg, and shared bbox_ctrness",
+  "trainable_parameters": [
+    "detector.head.regression_head.conv.0.weight",
+    "detector.head.regression_head.conv.0.bias",
+    "detector.head.regression_head.conv.1.weight",
+    "detector.head.regression_head.conv.1.bias",
+    "detector.head.regression_head.conv.3.weight",
+    "detector.head.regression_head.conv.3.bias",
+    "detector.head.regression_head.conv.4.weight",
+    "detector.head.regression_head.conv.4.bias",
+    "detector.head.regression_head.conv.6.weight",
+    "detector.head.regression_head.conv.6.bias",
+    "detector.head.regression_head.conv.7.weight",
+    "detector.head.regression_head.conv.7.bias",
+    "detector.head.regression_head.conv.9.weight",
+    "detector.head.regression_head.conv.9.bias",
+    "detector.head.regression_head.conv.10.weight",
+    "detector.head.regression_head.conv.10.bias",
+    "detector.head.regression_head.bbox_reg.weight",
+    "detector.head.regression_head.bbox_reg.bias",
+    "detector.head.regression_head.bbox_ctrness.weight",
+    "detector.head.regression_head.bbox_ctrness.bias"
+  ],
+  "trainable_parameter_count": 151109,
+  "all_parameter_count": 649990,
+  "postprocessing": {
+    "threshold": 0.4,
+    "nms": 0.6,
+    "topk": 1000,
+    "detections_per_img": 100
+  },
+  "test_used": false,
+  "source_checkpoint_sha256": "6003be9409c94781687311ea8da473fee346313e6d650b4587692e1f06394320",
+  "root_cause_cache": "/data2/lyt/TLS_Detection_Starter/DeepTLS-fcos-mainline/DeepTLS-fcos-head-diagnosis-20261129/fcos_mainline/reports/diagnostics/fcos_head_diagnosis_20261129/per_gt_root_cause.csv",
+  "status": {
+    "status": "finished",
+    "exit_code": 0,
+    "last_completed_epoch": 6,
+    "configured_epochs": 10,
+    "best_epoch": 0,
+    "normal_finish_marker": "FCOS_HARD_TLS_LOCALIZATION_V1_FINISHED"
+  },
+  "best_epoch": 0,
+  "last_completed_epoch": 6,
+  "checkpoint_files": {
+    "checkpoints/epoch0.pt": 2634426,
+    "checkpoints/last.pt": 3857516,
+    "checkpoints/best.pt": 3857516
+  }
+}

@@ -1,0 +1,209 @@
+{
+  "checkpoint": "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/early_checkpoint_high_recall_20261121/run_20ep/epoch_checkpoints/epoch_11.pt",
+  "checkpoint_epoch": 11,
+  "model_cfg": {
+    "experiment": "fcos_adapter_repair_v1/early_checkpoint_high_recall_20261121",
+    "hypothesis": "merge Primary TLS and Secondary TLS into one foreground class",
+    "architecture": "exact current dual-class FCOS adapter/support-aware/scale-conditioned pipeline",
+    "formal_manifest": "/data2/lyt/TLS_Detection_Starter/data/TLS_Instance_Clean_v1/all_labeled.csv",
+    "train_csv": "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/split_v2_20261120/manifests/train.csv",
+    "val_csv": "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/split_v2_20261120/manifests/val.csv",
+    "test_csv": "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/split_v2_20261120/manifests/test.csv",
+    "feature_root": "/data2/lyt/TLS_Detection_Starter/outputs/prepath/full/features/pt_files/h-optimus-1",
+    "coords_root": "/data2/lyt/TLS_Detection_Starter/outputs/prepath/full/coords/patches",
+    "torch": "2.3.0+cu121",
+    "torchvision": "0.18.0+cu121",
+    "input_dim": 1536,
+    "num_classes": 1,
+    "class_mapping": {
+      "Primary TLS": 0,
+      "Secondary TLS": 0
+    },
+    "source_label_validation": "source labels must be 0/1; targets are copied to a new all-zero tensor",
+    "grid_dim": 128,
+    "hidden_dim": 64,
+    "head_convs": 4,
+    "fpn_strides": [
+      1
+    ],
+    "anchor_size": 2,
+    "regression_bias_init": 1.0,
+    "mapping": "shared patch_center_to_anchor_indices; origin=(0,0); nearest integer FCOS anchor",
+    "target_geometry": "shared boxes_level0_to_grid; raw tight bbox / stride",
+    "scatter": "mean",
+    "scale_conditioning": "one appended channel: log2(patch_size_level0 / 512)",
+    "empty_background_loss_mask": "classification_valid = valid_feature_cell; invalid positive cells ignored for all losses",
+    "postprocess": {
+      "internal_score_threshold": 0.0,
+      "nms": 0.6,
+      "topk": 1000,
+      "detections_per_img": 100
+    },
+    "optimizer": {
+      "name": "AdamW",
+      "lr": 0.0001,
+      "weight_decay": 0.0001
+    },
+    "scheduler": null,
+    "precision": "FP32",
+    "seed": 42,
+    "epochs": 20,
+    "requested_device": "cuda:0",
+    "cuda_visible_devices": "7",
+    "initialization": "fresh_random_initialization; no dual-class warm start",
+    "gradient_clip_norm": 5.0,
+    "threshold_sweep": [
+      0.05,
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9
+    ],
+    "threshold_selection": "validation only; highest recall under candidate budget, not selected on test",
+    "candidate_budget_per_wsi": 100,
+    "split_counts": {
+      "train": 195,
+      "val": 57,
+      "test": 29
+    },
+    "input_hashes": {
+      "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/split_v2_20261120/manifests/train.csv": "358440f4f233f05236ab80bac2a73b3c95a51260f136895a3727b1658a83be05",
+      "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/split_v2_20261120/manifests/val.csv": "823236e4afe86fc412b964ee2602414b4b2b02a7af91cf79fe2d718bc27d53e2",
+      "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/split_v2_20261120/manifests/test.csv": "82853708846f89ff26f8bf0195fdb35a5013142ece8add1b4cf2f00c271d96bb"
+    },
+    "training_script": "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/early_checkpoint_high_recall_20261121/single_class_early_training.py",
+    "training_script_sha256": "b60de0ece2b3c486088218a55318e6c7b873fc3ef59224f890986972d1108c10",
+    "source_hashes": {
+      "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/adapter_repair_model.py": "0c3f077c719329630b82ddd76c9357f39835be8b260c1c724c826648fb752079",
+      "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/early_checkpoint_high_recall_20261121/single_class_early_training.py": "b60de0ece2b3c486088218a55318e6c7b873fc3ef59224f890986972d1108c10",
+      "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/scale_conditioned_candidate_20261120/scale_conditioned_support_aware_adapter.py": "acf71aaf0f3386c8da19180986676f1383a63e247c7d81922ba82d97db832ec3",
+      "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/support_aware_adapter_repair.py": "73b2edb8ba183879de6cfbd50aea9b2f08f1e2064a30ff3cec8cc2ccbdd5ad98",
+      "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/support_aware_masked_fcos.py": "378101a8366dcc1f6eddfaa4f6d15099becedca440cc00fbce361041d600184c",
+      "/data2/lyt/TLS_Detection_Starter/src/tlsdet/dataset.py": "ddd5f0faccbfbe5d4ef30430325a8cca2318c1a13dd36efbbb8997a728e8ef27",
+      "/data2/lyt/TLS_Detection_Starter/src/tlsdet/feature_io.py": "10683e4d915d4fd0bd748111b9e8fb682e114236df48504d8bc7a69b267bf466",
+      "/data2/lyt/TLS_Detection_Starter/src/tlsdet/metrics.py": "a6ff02055e38f66650d417d119f86e581802509ee2f3725c5eb095b83debcbea",
+      "/data2/lyt/TLS_Detection_Starter/src/tlsdet/model.py": "601f49be530f6d12f07c3a6777bf534e2f6c02ab642d461d7ec8a61bc4d7d8d8"
+    }
+  },
+  "missing_keys": [],
+  "unexpected_keys": [],
+  "grid_spec": {
+    "stride": 512.0,
+    "width": 4,
+    "height": 6
+  },
+  "coords_to_indices": [
+    [
+      1,
+      1
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      5,
+      3
+    ]
+  ],
+  "prepared_boxes_grid": [
+    [
+      0.1953125,
+      0.390625,
+      1.7578125,
+      2.34375
+    ],
+    [
+      2.1484375,
+      1.3671875,
+      2.83203125,
+      2.1484375
+    ]
+  ],
+  "boxes_level0_grid_roundtrip_max_abs_error": 0.0,
+  "scale_condition_codes": {
+    "patch_512": 0.0,
+    "patch_1024": 1.0
+  },
+  "box_coder_roundtrip": {
+    "available": true,
+    "max_abs_error": 0.0,
+    "encoded_shape": [
+      2,
+      4
+    ]
+  },
+  "head_parameter_names": [
+    "detector.head.classification_head.conv.0.weight",
+    "detector.head.classification_head.conv.0.bias",
+    "detector.head.classification_head.conv.1.weight",
+    "detector.head.classification_head.conv.1.bias",
+    "detector.head.classification_head.conv.3.weight",
+    "detector.head.classification_head.conv.3.bias",
+    "detector.head.classification_head.conv.4.weight",
+    "detector.head.classification_head.conv.4.bias",
+    "detector.head.classification_head.conv.6.weight",
+    "detector.head.classification_head.conv.6.bias",
+    "detector.head.classification_head.conv.7.weight",
+    "detector.head.classification_head.conv.7.bias",
+    "detector.head.classification_head.conv.9.weight",
+    "detector.head.classification_head.conv.9.bias",
+    "detector.head.classification_head.conv.10.weight",
+    "detector.head.classification_head.conv.10.bias",
+    "detector.head.classification_head.cls_logits.weight",
+    "detector.head.classification_head.cls_logits.bias",
+    "detector.head.regression_head.conv.0.weight",
+    "detector.head.regression_head.conv.0.bias",
+    "detector.head.regression_head.conv.1.weight",
+    "detector.head.regression_head.conv.1.bias",
+    "detector.head.regression_head.conv.3.weight",
+    "detector.head.regression_head.conv.3.bias",
+    "detector.head.regression_head.conv.4.weight",
+    "detector.head.regression_head.conv.4.bias",
+    "detector.head.regression_head.conv.6.weight",
+    "detector.head.regression_head.conv.6.bias",
+    "detector.head.regression_head.conv.7.weight",
+    "detector.head.regression_head.conv.7.bias",
+    "detector.head.regression_head.conv.9.weight",
+    "detector.head.regression_head.conv.9.bias",
+    "detector.head.regression_head.conv.10.weight",
+    "detector.head.regression_head.conv.10.bias",
+    "detector.head.regression_head.bbox_reg.weight",
+    "detector.head.regression_head.bbox_reg.bias",
+    "detector.head.regression_head.bbox_ctrness.weight",
+    "detector.head.regression_head.bbox_ctrness.bias"
+  ],
+  "proposed_trainable_regression_and_shared_centerness": [
+    "detector.head.regression_head.conv.0.weight",
+    "detector.head.regression_head.conv.0.bias",
+    "detector.head.regression_head.conv.1.weight",
+    "detector.head.regression_head.conv.1.bias",
+    "detector.head.regression_head.conv.3.weight",
+    "detector.head.regression_head.conv.3.bias",
+    "detector.head.regression_head.conv.4.weight",
+    "detector.head.regression_head.conv.4.bias",
+    "detector.head.regression_head.conv.6.weight",
+    "detector.head.regression_head.conv.6.bias",
+    "detector.head.regression_head.conv.7.weight",
+    "detector.head.regression_head.conv.7.bias",
+    "detector.head.regression_head.conv.9.weight",
+    "detector.head.regression_head.conv.9.bias",
+    "detector.head.regression_head.conv.10.weight",
+    "detector.head.regression_head.conv.10.bias",
+    "detector.head.regression_head.bbox_reg.weight",
+    "detector.head.regression_head.bbox_reg.bias",
+    "detector.head.regression_head.bbox_ctrness.weight",
+    "detector.head.regression_head.bbox_ctrness.bias"
+  ],
+  "all_parameter_count": 649990,
+  "proposed_trainable_parameter_count": 151109
+}
