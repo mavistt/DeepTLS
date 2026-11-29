@@ -1,0 +1,38 @@
+{
+  "stage": "Stage 3 Background Recognition and Generalization",
+  "device": "cuda:0",
+  "seed": 42,
+  "data": "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/next_stage_e11_hps_mil/mil_data_e11_thr020",
+  "test_data": "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/next_stage_e11_hps_mil/mil_data_e11_test_thr020",
+  "stage2_checkpoint": "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/next_stage_e11_hps_mil/abmil_optimization_20261128_v3/stage2_bag_augmentation/checkpoints/best.pt",
+  "stage2_augmentation_rebuilt": true,
+  "augmentation_summary": {
+    "n_augmented": 3520,
+    "source_counts": {
+      "roi_jitter": 3322,
+      "safe_background_sampling": 173,
+      "gt_assisted_positive": 25
+    },
+    "label_counts": {
+      "2": 689,
+      "0": 1220,
+      "1": 1611
+    },
+    "gt_assisted_cap": 25
+  },
+  "hard_negative_summary": {
+    "stage2_checkpoint": "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/next_stage_e11_hps_mil/abmil_optimization_20261128_v3/stage2_bag_augmentation/checkpoints/best.pt",
+    "stage2_epoch": 14,
+    "train_background_records": 1047,
+    "misclassified_background_before_roi_audit": 170,
+    "roi_contamination_excluded": 55,
+    "hard_negative_pool": 115,
+    "target_fraction_of_background_budget": 0.25,
+    "per_slide_cap": 8,
+    "selected_slide_count": 60
+  },
+  "selected_model": "Stage 2",
+  "selected_checkpoint": "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/next_stage_e11_hps_mil/abmil_optimization_20261128_v3/stage2_bag_augmentation/checkpoints/best.pt",
+  "validation_threshold": 0.25,
+  "test_used_once_after_selection": true
+}

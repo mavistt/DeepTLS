@@ -1,0 +1,14 @@
+{
+  "n_augmented": 3520,
+  "source_counts": {
+    "roi_jitter": 3322,
+    "safe_background_sampling": 173,
+    "gt_assisted_positive": 25
+  },
+  "label_counts": {
+    "2": 689,
+    "0": 1220,
+    "1": 1611
+  },
+  "gt_assisted_cap": 25
+}

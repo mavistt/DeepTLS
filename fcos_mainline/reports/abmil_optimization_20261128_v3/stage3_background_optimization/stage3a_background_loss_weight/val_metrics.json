@@ -1,0 +1,112 @@
+{
+  "best_epoch": 2,
+  "main": {
+    "n_candidates": 984,
+    "accuracy": 0.6310975609756098,
+    "balanced_accuracy": 0.6860410830999067,
+    "confusion_matrix": [
+      [
+        245,
+        147,
+        118
+      ],
+      [
+        38,
+        246,
+        22
+      ],
+      [
+        15,
+        23,
+        130
+      ]
+    ],
+    "per_class": {
+      "Background": {
+        "tp": 245,
+        "fp": 53,
+        "fn": 265,
+        "precision": 0.8221476510067114,
+        "recall": 0.4803921568627451,
+        "f1": 0.6064356435643564
+      },
+      "Primary": {
+        "tp": 246,
+        "fp": 170,
+        "fn": 60,
+        "precision": 0.5913461538461539,
+        "recall": 0.803921568627451,
+        "f1": 0.6814404432132963
+      },
+      "Secondary": {
+        "tp": 130,
+        "fp": 140,
+        "fn": 38,
+        "precision": 0.48148148148148145,
+        "recall": 0.7738095238095238,
+        "f1": 0.593607305936073
+      }
+    },
+    "macro_f1": 0.6271611309045753,
+    "loss": 1.3166307889349091,
+    "unweighted_cross_entropy": 1.3166307889349091,
+    "uncertain_included": false,
+    "true_tls_typing_accuracy": 0.7932489451476793,
+    "conditional_typing_accuracy": 0.8931116389548693
+  },
+  "compatibility_including_uncertain": {
+    "n_candidates": 1056,
+    "accuracy": 0.6013257575757576,
+    "balanced_accuracy": 0.6742494248558529,
+    "confusion_matrix": [
+      [
+        259,
+        186,
+        137
+      ],
+      [
+        38,
+        246,
+        22
+      ],
+      [
+        15,
+        23,
+        130
+      ]
+    ],
+    "per_class": {
+      "Background": {
+        "tp": 259,
+        "fp": 53,
+        "fn": 323,
+        "precision": 0.8301282051282052,
+        "recall": 0.44501718213058417,
+        "f1": 0.5794183445190157
+      },
+      "Primary": {
+        "tp": 246,
+        "fp": 209,
+        "fn": 60,
+        "precision": 0.5406593406593406,
+        "recall": 0.803921568627451,
+        "f1": 0.6465177398160316
+      },
+      "Secondary": {
+        "tp": 130,
+        "fp": 159,
+        "fn": 38,
+        "precision": 0.44982698961937717,
+        "recall": 0.7738095238095238,
+        "f1": 0.5689277899343544
+      }
+    },
+    "macro_f1": 0.5982879580898005,
+    "loss": 1.4531523856249722,
+    "unweighted_cross_entropy": 1.4531523856249722,
+    "uncertain_included": true,
+    "true_tls_typing_accuracy": 0.7932489451476793,
+    "conditional_typing_accuracy": 0.8931116389548693
+  },
+  "test_used_for_selection": false
+}

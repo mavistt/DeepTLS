@@ -1,0 +1,35 @@
+{
+  "stage": "Stage 3B Hard Negative Mining",
+  "architecture": "TLSCandidateMIL Gated ABMIL unchanged",
+  "class_order": [
+    "Background",
+    "Primary",
+    "Secondary"
+  ],
+  "input_dim": 1536,
+  "hidden_dim": 256,
+  "attention_dim": 128,
+  "dropout": 0.1,
+  "init_checkpoint": "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/next_stage_e11_hps_mil/abmil_optimization_20261128_v3/stage2_bag_augmentation/checkpoints/best.pt",
+  "init_epoch": 14,
+  "class_loss_weights": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "sampler_weights": {
+    "Background": 1.0,
+    "Primary": 1.0,
+    "Secondary": 2.0
+  },
+  "augmentation_reused": true,
+  "batch_size": 64,
+  "lr": 3e-05,
+  "weight_decay": 0.0001,
+  "seed": 42,
+  "max_epochs": 12,
+  "patience": 3,
+  "samples_per_epoch": 3322,
+  "hard_negative_sampling_fraction_within_background": 0.25,
+  "test_used_for_selection": false
+}

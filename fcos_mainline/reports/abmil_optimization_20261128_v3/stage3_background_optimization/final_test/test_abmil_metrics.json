@@ -1,0 +1,107 @@
+{
+  "selected_model": "Stage 2",
+  "checkpoint": "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/next_stage_e11_hps_mil/abmil_optimization_20261128_v3/stage2_bag_augmentation/checkpoints/best.pt",
+  "checkpoint_epoch": 14,
+  "test_reused_fixed_29_wsi": true,
+  "metrics": {
+    "n_candidates": 948,
+    "accuracy": 0.5548523206751055,
+    "balanced_accuracy": 0.7036259878659278,
+    "confusion_matrix": [
+      [
+        261,
+        238,
+        135
+      ],
+      [
+        26,
+        163,
+        8
+      ],
+      [
+        4,
+        11,
+        102
+      ]
+    ],
+    "per_class": {
+      "Background": {
+        "tp": 261,
+        "fp": 30,
+        "fn": 373,
+        "precision": 0.8969072164948454,
+        "recall": 0.4116719242902208,
+        "f1": 0.5643243243243243
+      },
+      "Primary": {
+        "tp": 163,
+        "fp": 249,
+        "fn": 34,
+        "precision": 0.39563106796116504,
+        "recall": 0.8274111675126904,
+        "f1": 0.535303776683087
+      },
+      "Secondary": {
+        "tp": 102,
+        "fp": 143,
+        "fn": 15,
+        "precision": 0.4163265306122449,
+        "recall": 0.8717948717948718,
+        "f1": 0.5635359116022098
+      }
+    },
+    "macro_f1": 0.5543880042032071,
+    "true_tls_typing_accuracy": 0.8439490445859873,
+    "conditional_typing_accuracy": 0.9330985915492958,
+    "compatibility_including_uncertain": {
+      "n_candidates": 1026,
+      "accuracy": 0.5253411306042886,
+      "balanced_accuracy": 0.6946791666605732,
+      "confusion_matrix": [
+        [
+          274,
+          278,
+          160
+        ],
+        [
+          26,
+          163,
+          8
+        ],
+        [
+          4,
+          11,
+          102
+        ]
+      ],
+      "per_class": {
+        "Background": {
+          "tp": 274,
+          "fp": 30,
+          "fn": 438,
+          "precision": 0.9013157894736842,
+          "recall": 0.3848314606741573,
+          "f1": 0.5393700787401575
+        },
+        "Primary": {
+          "tp": 163,
+          "fp": 289,
+          "fn": 34,
+          "precision": 0.3606194690265487,
+          "recall": 0.8274111675126904,
+          "f1": 0.50231124807396
+        },
+        "Secondary": {
+          "tp": 102,
+          "fp": 168,
+          "fn": 15,
+          "precision": 0.37777777777777777,
+          "recall": 0.8717948717948718,
+          "f1": 0.5271317829457365
+        }
+      },
+      "macro_f1": 0.5229377032532847
+    },
+    "n_wsi": 29
+  }
+}
