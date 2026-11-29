@@ -1,0 +1,24 @@
+{
+  "scope": "train_split",
+  "n_wsi": 195,
+  "n_gt": 2048,
+  "aggregate": {
+    "gt_total": 2048,
+    "official_positive_total": 20702,
+    "valid_positive_total": 19064,
+    "empty_positive_gt": 102,
+    "no_official_positive_gt": 6
+  },
+  "size_stats": {
+    "large_relative_to_patch": {
+      "n": 2048,
+      "valid_positive_zero": 108
+    }
+  },
+  "checkpoint": "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/early_checkpoint_high_recall_20261121/run_20ep/epoch_checkpoints/epoch_11.pt",
+  "checkpoint_epoch": 11,
+  "runtime_torch": "2.3.0+cu121",
+  "runtime_torchvision": "0.18.0+cu121",
+  "assignment_radius": 1.0,
+  "assignment_implementation": "SupportAwareMaskedFCOS.compute_loss / torchvision FCOS matching logic; train audit reimplemented gates exactly"
+}

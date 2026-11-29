@@ -1,0 +1,3 @@
+scope,group,n_gt,zero_valid_positive_gt,zero_valid_positive_rate,official_positive_total,valid_positive_total
+size,large_relative_to_patch,2048,108,0.052734375,,
+overall,all,2048,108,0.052734375,20702,19064

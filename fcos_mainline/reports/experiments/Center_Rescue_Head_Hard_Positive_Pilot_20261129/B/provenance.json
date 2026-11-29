@@ -1,0 +1,22 @@
+{
+  "experiment": "B",
+  "epochs_requested": 12,
+  "best_epoch": 0,
+  "checkpoint": "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/early_checkpoint_high_recall_20261121/run_20ep/epoch_checkpoints/epoch_11.pt",
+  "checkpoint_sha256": "6003be9409c94781687311ea8da473fee346313e6d650b4587692e1f06394320",
+  "train_wsi": 195,
+  "val_wsi": 57,
+  "threshold": 0.2,
+  "dedup_distance_level0": 1956.4,
+  "hard_positive": {
+    "enabled": true,
+    "weight_min": 1.0,
+    "weight_max": 2.0,
+    "formula": "clip(1 + 0.75*(previous_gt_loss/median_loss - 1), 1, 2); train-only previous-epoch loss"
+  },
+  "frozen_scope": "H-Optimus/Projection/Scatter frozen; original FCOS head frozen; FPN frozen in A and low-LR trainable in B; CenterRescueHead trainable",
+  "center_source": "CenterNet Objects as Points (official xingyizhou/CenterNet gaussian radius, UMich Gaussian, modified focal loss), adapted to one FeatureGridFPN level",
+  "center_source_url": "https://github.com/xingyizhou/CenterNet",
+  "runtime_torch": "2.3.0+cu121",
+  "runtime_torchvision": "0.18.0+cu121"
+}

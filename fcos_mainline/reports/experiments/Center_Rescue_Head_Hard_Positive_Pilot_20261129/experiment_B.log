@@ -1,0 +1,8 @@
+[transformers] Disabling PyTorch because PyTorch >= 2.6 is required but found 2.3.0+cu121
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+/data2/lyt/TLS_Detection_Starter/.venv/lib/python3.10/site-packages/torch/nn/modules/conv.py:456: UserWarning: Plan failed with a cudnnException: CUDNN_BACKEND_EXECUTION_PLAN_DESCRIPTOR: cudnnFinalize Descriptor Failed cudnn_status: CUDNN_STATUS_NOT_SUPPORTED (Triggered internally at ../aten/src/ATen/native/cudnn/Conv_v8.cpp:919.)
+  return F.conv2d(input, weight, bias, self.stride,
+{"experiment": "B", "epoch": 0, "val": {"n_wsi": 57, "gt_count": 549, "candidate_count": 4837, "tp": 164, "fp": 4673, "fn": 385, "center_precision": 0.03390531321066777, "center_recall": 0.2987249544626594, "center_f1": 0.06089862606758262, "fp_per_wsi": 81.98245614035088, "candidate_per_wsi": 84.85964912280701}, "best_epoch": 0, "stale": 0}
+{"experiment": "B", "epoch": 1, "val": {"n_wsi": 57, "gt_count": 549, "candidate_count": 0, "tp": 0, "fp": 0, "fn": 549, "center_precision": 0.0, "center_recall": 0.0, "center_f1": 0.0, "fp_per_wsi": 0.0, "candidate_per_wsi": 0.0}, "best_epoch": 0, "stale": 1}
+{"experiment": "B", "epoch": 2, "val": {"n_wsi": 57, "gt_count": 549, "candidate_count": 0, "tp": 0, "fp": 0, "fn": 549, "center_precision": 0.0, "center_recall": 0.0, "center_f1": 0.0, "fp_per_wsi": 0.0, "candidate_per_wsi": 0.0}, "best_epoch": 0, "stale": 2}
+{"experiment": "B", "epoch": 3, "val": {"n_wsi": 57, "gt_count": 549, "candidate_count": 0, "tp": 0, "fp": 0, "fn": 549, "center_precision": 0.0, "center_recall": 0.0, "center_f1": 0.0, "fp_per_wsi": 0.0, "candidate_per_wsi": 0.0}, "best_epoch": 0, "stale": 3}

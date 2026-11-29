@@ -1,0 +1,24 @@
+[transformers] Disabling PyTorch because PyTorch >= 2.6 is required but found 2.3.0+cu121
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+/data2/lyt/TLS_Detection_Starter/.venv/lib/python3.10/site-packages/torch/nn/modules/conv.py:456: UserWarning: Plan failed with a cudnnException: CUDNN_BACKEND_EXECUTION_PLAN_DESCRIPTOR: cudnnFinalize Descriptor Failed cudnn_status: CUDNN_STATUS_NOT_SUPPORTED (Triggered internally at ../aten/src/ATen/native/cudnn/Conv_v8.cpp:919.)
+  return F.conv2d(input, weight, bias, self.stride,
+{"processed": 10, "total": 195}
+{"processed": 20, "total": 195}
+{"processed": 30, "total": 195}
+{"processed": 40, "total": 195}
+{"processed": 50, "total": 195}
+{"processed": 60, "total": 195}
+{"processed": 70, "total": 195}
+{"processed": 80, "total": 195}
+{"processed": 90, "total": 195}
+{"processed": 100, "total": 195}
+{"processed": 110, "total": 195}
+{"processed": 120, "total": 195}
+{"processed": 130, "total": 195}
+{"processed": 140, "total": 195}
+{"processed": 150, "total": 195}
+{"processed": 160, "total": 195}
+{"processed": 170, "total": 195}
+{"processed": 180, "total": 195}
+{"processed": 190, "total": 195}
+{"status": "finished", "output": "/data2/lyt/TLS_Detection_Starter/DeepTLS-fcos-mainline/DeepTLS-fcos-head-diagnosis-20261129/fcos_mainline/reports/experiments/Center_Rescue_Head_Hard_Positive_Pilot_20261129", "n_gt": 2048, "aggregate": {"gt_total": 2048, "official_positive_total": 20702, "valid_positive_total": 19064, "empty_positive_gt": 102, "no_official_positive_gt": 6}}
