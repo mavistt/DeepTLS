@@ -1,0 +1,23 @@
+{
+  "script": "fcos_mainline/scripts/run_regression_root_cause_analysis_20261129.py",
+  "checkpoint": "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/early_checkpoint_high_recall_20261121/run_20ep/epoch_checkpoints/epoch_11.pt",
+  "inputs": [
+    "/data2/lyt/TLS_Detection_Starter/DeepTLS-fcos-mainline/DeepTLS-fcos-head-diagnosis-20261129/fcos_mainline/reports/diagnostics/fcos_head_diagnosis_20261129/per_gt_head_diagnosis.csv",
+    "/data2/lyt/TLS_Detection_Starter/DeepTLS-fcos-mainline/DeepTLS-fcos-head-diagnosis-20261129/fcos_mainline/reports/diagnostics/fcos_head_diagnosis_20261129/regression_error_analysis.csv",
+    "/data2/lyt/TLS_Detection_Starter/DeepTLS-fcos-mainline/DeepTLS-fcos-head-diagnosis-20261129/fcos_mainline/reports/diagnostics/fcos_mainline_20261129/small_tls_analysis.csv",
+    "/data2/lyt/TLS_Detection_Starter/reports/diagnostics/adapter_repair/gt_context_support.csv"
+  ],
+  "n_gt_total": 706,
+  "n_gt_val": 549,
+  "new_forward": false,
+  "new_training": false,
+  "postprocessing_search": false,
+  "test_used": false,
+  "unknown_geometry_fields": [
+    "oracle_box_area_ratio",
+    "oracle_box_aspect_ratio",
+    "multi_tls_overlap",
+    "expanded_roi_background",
+    "bag_patch_coverage"
+  ]
+}

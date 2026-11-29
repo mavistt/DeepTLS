@@ -1,0 +1,16 @@
+split,cause,n_gt,count,rate
+val,A_support_or_assignment,549,27,0.04918032786885246
+val,B_oracle_regression_failure,549,120,0.2185792349726776
+val,C_low_classification_response,549,148,0.26958105646630237
+val,D_centerness_suppression,549,0,0.0
+val,E_postprocessing_loss,549,86,0.15664845173041894
+val_overlap,A_support_or_assignment&B_oracle_regression_failure,549,13,0.023679417122040074
+val_overlap,A_support_or_assignment&C_low_classification_response,549,21,0.03825136612021858
+val_overlap,A_support_or_assignment&D_centerness_suppression,549,0,0.0
+val_overlap,A_support_or_assignment&E_postprocessing_loss,549,0,0.0
+val_overlap,B_oracle_regression_failure&C_low_classification_response,549,62,0.11293260473588343
+val_overlap,B_oracle_regression_failure&D_centerness_suppression,549,0,0.0
+val_overlap,B_oracle_regression_failure&E_postprocessing_loss,549,31,0.056466302367941715
+val_overlap,C_low_classification_response&D_centerness_suppression,549,0,0.0
+val_overlap,C_low_classification_response&E_postprocessing_loss,549,45,0.08196721311475409
+val_overlap,D_centerness_suppression&E_postprocessing_loss,549,0,0.0
