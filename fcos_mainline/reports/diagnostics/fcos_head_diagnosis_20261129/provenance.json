@@ -1,0 +1,117 @@
+{
+  "task": "Frozen E11 FCOS Head Diagnosis and High-Recall Optimization",
+  "checkpoint": "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/early_checkpoint_high_recall_20261121/run_20ep/epoch_checkpoints/epoch_11.pt",
+  "checkpoint_sha256": "6003be9409c94781687311ea8da473fee346313e6d650b4587692e1f06394320",
+  "checkpoint_epoch": 11,
+  "device": "cuda:0",
+  "torch": "2.3.0+cu121",
+  "split": "Split V2; representative Train 10 WSI and full Val 57 WSI; Test unused",
+  "train_slides": [
+    "20230922_082354_0",
+    "PA2348519,17+18,",
+    "PA2349152,11+12,",
+    "PA2021965-17-18",
+    "2019399-47-48",
+    "PA2022252-11-12",
+    "PA2020380-17-18",
+    "2029669-11-12",
+    "PA2112847,05+06,",
+    "PA2235921-13-14"
+  ],
+  "val_wsi": 57,
+  "raw_forward_count": 67,
+  "post_configs": [
+    [
+      "F0_joint_thr020_topk1000_nms060_cap100",
+      "F0_joint",
+      0.2,
+      1000,
+      0.6,
+      100
+    ],
+    [
+      "F1_cls_thr020_topk1000_nms060_cap100",
+      "F1_cls",
+      0.2,
+      1000,
+      0.6,
+      100
+    ],
+    [
+      "F2_weighted_thr020_topk1000_nms060_cap100",
+      "F2_cls075_ctr025",
+      0.2,
+      1000,
+      0.6,
+      100
+    ],
+    [
+      "F0_joint_thr010_topk1000_nms060_cap100",
+      "F0_joint",
+      0.1,
+      1000,
+      0.6,
+      100
+    ],
+    [
+      "F1_cls_thr010_topk1000_nms060_cap100",
+      "F1_cls",
+      0.1,
+      1000,
+      0.6,
+      100
+    ],
+    [
+      "F2_weighted_thr010_topk1000_nms060_cap100",
+      "F2_cls075_ctr025",
+      0.1,
+      1000,
+      0.6,
+      100
+    ],
+    [
+      "F0_joint_thr020_topk1000_nms060_cap200",
+      "F0_joint",
+      0.2,
+      1000,
+      0.6,
+      200
+    ],
+    [
+      "F1_cls_thr020_topk1000_nms060_cap200",
+      "F1_cls",
+      0.2,
+      1000,
+      0.6,
+      200
+    ],
+    [
+      "F2_weighted_thr020_topk1000_nms060_cap200",
+      "F2_cls075_ctr025",
+      0.2,
+      1000,
+      0.6,
+      200
+    ],
+    [
+      "F0_joint_thr020_topk3000_nms060_cap100",
+      "F0_joint",
+      0.2,
+      3000,
+      0.6,
+      100
+    ]
+  ],
+  "head_budgets": [
+    100,
+    200,
+    500,
+    1000
+  ],
+  "nms_iou_baseline": 0.6,
+  "external_eval_threshold": 0.2,
+  "best_low_budget_config": "F0_joint_thr010_topk1000_nms060_cap100",
+  "training_started": false,
+  "feature_extraction_started": false,
+  "abmil_modified": false
+}
