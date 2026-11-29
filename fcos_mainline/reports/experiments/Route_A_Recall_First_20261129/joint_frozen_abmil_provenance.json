@@ -1,0 +1,8 @@
+{
+  "joint_checkpoint": "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/route_a_joint_fcos_20261129/checkpoints/best.pt",
+  "abmil_checkpoint": "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/next_stage_e11_hps_mil/abmil_optimization_20261128_v3/stage2_bag_augmentation/checkpoints/best.pt",
+  "val_wsi": 57,
+  "test_used": false,
+  "candidate_generation": "best Joint FCOS predict score_threshold=0, historical detections_per_image=100",
+  "note": "A2 only; A0/A1 historical frozen ABMIL rows are retained in frozen_abmil_system_comparison.csv"
+}

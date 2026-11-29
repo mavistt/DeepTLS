@@ -1,0 +1,5 @@
+system,checkpoint_or_method,candidate_recall_at_100,candidate_precision_at_100,candidate_fp_per_wsi,abmil_scheme,final_recall,final_precision,final_f1,final_fp_per_wsi,primary_recall,secondary_recall,primary_count_mae,secondary_count_mae,total_count_mae,status
+A0,E11 formal cache @ score 0.05,0.897996,0.086491,91.35,legacy_joint@0.20,0.744991,0.260013,0.385485,20.42,0.734793,0.775362,10.77,7.54,18.18,completed historical frozen ABMIL
+A1,Epoch6 formal cache @ score 0.05,0.896175,0.086316,91.37,legacy_joint@0.20,0.746812,0.273881,0.400782,19.07,0.734793,0.782609,10.44,6.54,16.88,completed historical frozen ABMIL
+A2,Joint FCOS best Epoch4,0.919854,0.088596,91.14,abmil_fg@0.30,0.792350,0.114263,0.199725,59.16,0.785888,0.811594,38.95,18.28,57.16,completed frozen Stage2 ABMIL; adaptation not trained
+A3,Joint FCOS + adapted ABMIL,,,,,,,,,,,,,,not run; candidate-pool adaptation requires a separate Train candidate-label build

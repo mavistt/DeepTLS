@@ -1,0 +1,26 @@
+{
+  "experiment": "Route_A_Recall_First_20261129",
+  "branch": "fcos/head-diagnosis-20261129",
+  "validation": {"wsi": 57, "gt": 549, "test_used": false},
+  "historical_checkpoints": {
+    "e11": "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/early_checkpoint_high_recall_20261121/run_20ep/epoch_checkpoints/epoch_11.pt",
+    "epoch6": "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/FCOS_Hard_TLS_Localization_V1_20261129/checkpoints/last.pt",
+    "stage2_abmil": "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/next_stage_e11_hps_mil/abmil_optimization_20261128_v3/stage2_bag_augmentation/checkpoints/best.pt"
+  },
+  "joint_fcos": {
+    "output": "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/route_a_joint_fcos_20261129",
+    "best_epoch": 4,
+    "stop_epoch": 7,
+    "head_fpn_lr": 0.00003,
+    "projection_lr": 0.000003,
+    "patience": 3,
+    "augmentations": ["horizontal_flip", "vertical_flip", "rotation_90"],
+    "hard_positive_note": "Existing Train hard-WSI weights were applied to total slide loss because historical model API does not expose per-GT losses; no WSI duplication was used."
+  },
+  "center_rescue_raw_forward": {
+    "status": "blocked_runtime",
+    "reason": "Two attempts on shared GPUs stalled in large-WSI cuDNN convolution planning; fixed-threshold formal cached results retained; no model conclusion drawn."
+  },
+  "abmil": {"a2_frozen_validation": true, "a3_adaptation_trained": false},
+  "commit_note": "Route A code/report/checkpoint provenance are committed on the independent head-diagnosis branch."
+}
