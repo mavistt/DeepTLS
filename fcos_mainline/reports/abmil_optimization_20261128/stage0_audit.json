@@ -1,0 +1,61 @@
+{
+  "checks": {
+    "e11_checkpoint_exists": true,
+    "e11_checkpoint_sha256": "6003be9409c94781687311ea8da473fee346313e6d650b4587692e1f06394320",
+    "historical_builder_split_counts": true,
+    "case_overlap_train_val_empty": true,
+    "candidate_counts_match_expected": true,
+    "val_counts_match_expected": true,
+    "train_uncertain_excluded": true,
+    "val_uncertain_count": true,
+    "all_bags_nonempty_in_historical_cache": true
+  },
+  "historical_audit": {
+    "threshold": 0.2,
+    "background_ratio": 3.0,
+    "uncertain_radius_multiplier": 1.0,
+    "neighbor_expansion": 0.5,
+    "fallback_patches": 8,
+    "split_counts": {
+      "train": 195,
+      "val": 57
+    },
+    "case_overlap": {
+      "train_val": []
+    },
+    "candidate_total": 4697,
+    "train_used_class_counts": {
+      "2": 664,
+      "0": 1047,
+      "1": 1611
+    },
+    "class_counts": {
+      "train|positive|2": 664,
+      "train|uncertain_background|0": 266,
+      "train|background|0": 1100,
+      "train|positive|1": 1611,
+      "val|positive|1": 306,
+      "val|background|0": 510,
+      "val|uncertain_background|0": 72,
+      "val|positive|2": 168
+    },
+    "negative_policy": "Train safe background only; uncertain candidates near any GT excluded from Train negatives",
+    "formal_files_modified": false,
+    "detector_checkpoint": "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/early_checkpoint_high_recall_20261121/run_20ep/epoch_checkpoints/epoch_11.pt",
+    "prediction_dir": "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/early_checkpoint_high_recall_20261121/run_20ep",
+    "detector_checkpoint_sha256": "6003be9409c94781687311ea8da473fee346313e6d650b4587692e1f06394320"
+  },
+  "counts": {
+    "train|positive": 2275,
+    "train|uncertain_background": 266,
+    "train|background": 1100,
+    "val|positive": 474,
+    "val|background": 510,
+    "val|uncertain_background": 72
+  },
+  "train_use": {
+    "train|Secondary TLS": 664,
+    "train|Background": 1047,
+    "train|Primary TLS": 1611
+  }
+}

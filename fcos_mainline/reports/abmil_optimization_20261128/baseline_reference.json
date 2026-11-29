@@ -1,0 +1,66 @@
+{
+  "source": "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/next_stage_e11_hps_mil/mil_v2_run/checkpoints/best.pt",
+  "best_epoch": 6,
+  "historical_including_uncertain": {
+    "split": "val",
+    "n_candidates": 1056,
+    "loss": 0.8646231386810541,
+    "confusion_matrix": [
+      [
+        213,
+        209,
+        160
+      ],
+      [
+        47,
+        238,
+        21
+      ],
+      [
+        16,
+        23,
+        129
+      ]
+    ],
+    "per_class": {
+      "Background": {
+        "tp": 213,
+        "fp": 63,
+        "fn": 369,
+        "precision": 0.7717391304347826,
+        "recall": 0.36597938144329895,
+        "f1": 0.4965034965034965
+      },
+      "Primary": {
+        "tp": 238,
+        "fp": 232,
+        "fn": 68,
+        "precision": 0.5063829787234042,
+        "recall": 0.7777777777777778,
+        "f1": 0.61340206185567
+      },
+      "Secondary": {
+        "tp": 129,
+        "fp": 181,
+        "fn": 39,
+        "precision": 0.4161290322580645,
+        "recall": 0.7678571428571429,
+        "f1": 0.5397489539748954
+      }
+    },
+    "macro_f1": 0.5498848374446873
+  },
+  "record_counts": {
+    "train": {
+      "positive|2": 664,
+      "background|0": 1047,
+      "positive|1": 1611
+    },
+    "val_main": {
+      "positive|1": 306,
+      "background|0": 510,
+      "positive|2": 168
+    },
+    "val_all": 1056
+  }
+}

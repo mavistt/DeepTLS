@@ -1,0 +1,47 @@
+{
+  "stage": "Stage 2 Secondary Oversampling + Bag Augmentation",
+  "init_checkpoint": "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/next_stage_e11_hps_mil/abmil_optimization_20261128_v3/stage1_secondary_oversampling/checkpoints/best.pt",
+  "init_epoch": 19,
+  "architecture": "unchanged TLSCandidateMIL Gated ABMIL",
+  "augmentations": {
+    "roi_jitter": "scale 0.9-1.1, center shift +/-10%, label rechecked",
+    "patch_dropout": "10-20%, min one patch",
+    "gt_assisted_positive": "Secondary only, cap 10% of original Train Bags",
+    "safe_background_sampling": "same-WSI safe Background only"
+  },
+  "class_order": [
+    "Background",
+    "Primary",
+    "Secondary"
+  ],
+  "class_loss_weights": [
+    0.5,
+    1.0,
+    1.0
+  ],
+  "sampler_weights": {
+    "Background": 1.0,
+    "Primary": 1.0,
+    "Secondary": 2.0
+  },
+  "replacement": true,
+  "samples_per_epoch": 3322,
+  "synthetic_sampling_multiplier": 0.25,
+  "batch_size": 64,
+  "seed": 42,
+  "test_used_for_selection": false,
+  "augmentation_summary": {
+    "n_augmented": 3520,
+    "source_counts": {
+      "roi_jitter": 3322,
+      "safe_background_sampling": 173,
+      "gt_assisted_positive": 25
+    },
+    "label_counts": {
+      "2": 689,
+      "0": 1220,
+      "1": 1611
+    },
+    "gt_assisted_cap": 25
+  }
+}

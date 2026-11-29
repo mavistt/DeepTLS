@@ -1,0 +1,35 @@
+{
+  "stage": "Stage 1 Secondary Oversampling",
+  "architecture": "TLSCandidateMIL Gated ABMIL",
+  "init_checkpoint": "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/next_stage_e11_hps_mil/mil_v2_run/checkpoints/best.pt",
+  "init_epoch": 6,
+  "class_order": [
+    "Background",
+    "Primary",
+    "Secondary"
+  ],
+  "input_dim": 1536,
+  "hidden_dim": 256,
+  "attention_dim": 128,
+  "dropout": 0.1,
+  "class_loss_weights": [
+    0.5,
+    1.0,
+    1.0
+  ],
+  "sampler_weights": {
+    "Background": 1.0,
+    "Primary": 1.0,
+    "Secondary": 2.0
+  },
+  "replacement": true,
+  "samples_per_epoch": 3322,
+  "batch_size": 64,
+  "lr": 0.0001,
+  "weight_decay": 0.0001,
+  "seed": 42,
+  "max_epochs": 30,
+  "patience": 5,
+  "selection": "Validation main Macro F1 excluding Uncertain",
+  "test_used_for_selection": false
+}
