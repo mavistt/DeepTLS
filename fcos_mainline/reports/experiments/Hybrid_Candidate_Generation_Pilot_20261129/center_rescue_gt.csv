@@ -1,0 +1,6 @@
+slide_id,gt_id,gt_class,size_group,category,epoch6_center_hit,center_center_hit,epoch6_best_nearby_score,center_best_nearby_score,epoch6_best_center_distance_px,center_best_center_distance_px,target_patch_count,epoch6_nearby_candidate_count,center_nearby_candidate_count,epoch6_nearby_merge_max,center_nearby_merge_max,patch_size_level0
+PA2015013-13-14,3,1,medium,center_only,0,1,0.0,0.22307707369327545,,201.90158493682014,6,0,1,0,1,512.0
+PA2021964-21-22,2,1,medium,center_only,0,1,0.0,0.21763740479946136,,224.74541152157033,4,0,1,0,1,512.0
+"PA2238640,17+18,#1_9",19,1,medium,center_only,0,1,0.3775221109390259,0.3793228268623352,1327.4936149946493,878.8192362482743,4,1,1,2,2,1024.0
+"PA2238640,17+18,#1_9",24,1,large,center_only,0,1,0.0,0.23395997285842896,,1441.9738208441927,8,0,1,0,1,1024.0
+"PA2238640,19+20,#1_10",1,1,large,center_only,0,1,0.0,0.28001266717910767,,1925.2495942085015,24,0,1,0,1,1024.0

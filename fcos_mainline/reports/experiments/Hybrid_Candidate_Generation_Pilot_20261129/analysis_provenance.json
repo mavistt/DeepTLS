@@ -1,0 +1,26 @@
+{
+  "experiment": "Hybrid_Candidate_Generation_Pretraining_Audit_20261129",
+  "source_pilot": "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/center_based_candidate_pilot_20261129",
+  "per_gt_source": "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/center_based_candidate_pilot_20261129/per_gt_candidate_comparison.csv",
+  "raw_cache": "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/center_based_candidate_pilot_20261129/raw_cache",
+  "new_forward": false,
+  "training": false,
+  "threshold": 0.2,
+  "dedup_distance_level0": 1956.4,
+  "counts": {
+    "center_rescue": 5,
+    "unresolved": 79
+  },
+  "visualizations": [
+    "center_rescue_PA2015013-13-14_gt3.png",
+    "center_rescue_PA2021964-21-22_gt2.png",
+    "center_rescue_PA2238640_17_18_1_9_gt19.png",
+    "center_rescue_PA2238640_17_18_1_9_gt24.png",
+    "center_rescue_PA2238640_19_20_1_10_gt1.png",
+    "unresolved_2020361-21-22_gt2.png",
+    "unresolved_2020361-23-24_gt0.png",
+    "unresolved_2027278-11-12_gt3.png",
+    "unresolved_2027278-11-12_gt9.png",
+    "unresolved_PA2015013-13-14_gt1.png"
+  ]
+}
