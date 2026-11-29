@@ -1,0 +1,51 @@
+{
+  "created_by": "run_fcos_mainline_diagnostic_20261129.py",
+  "seed": 42,
+  "checkpoint": "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/early_checkpoint_high_recall_20261121/run_20ep/epoch_checkpoints/epoch_11.pt",
+  "checkpoint_sha256": "6003be9409c94781687311ea8da473fee346313e6d650b4587692e1f06394320",
+  "checkpoint_epoch": 11,
+  "split": "Split V2 Train/Val/Test = 195/57/29; only Train/Val used",
+  "raw_audit_dir": "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/early_checkpoint_high_recall_20261121/raw_score_diag_e11",
+  "candidate_manifest": "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/next_stage_e11_hps_mil/mil_data_e11_thr020/candidate_manifest.csv",
+  "raw_gt_rows": 549,
+  "raw_prediction_rows": 5700,
+  "candidate_val_rows": 1056,
+  "support_gt_rows": 549,
+  "probe_train_slides": [
+    "2019399-47-48",
+    "20230922_082354_0",
+    "2029669-11-12",
+    "PA2020380-17-18",
+    "PA2021965-17-18",
+    "PA2022252-11-12",
+    "PA2112847,05+06,",
+    "PA2235921-13-14",
+    "PA2348519,17+18,",
+    "PA2349152,11+12,"
+  ],
+  "probe_val_slides": [
+    "PA2019433-29-30",
+    "PA2019433-31-32",
+    "PA2021964-21-22",
+    "PA2021964-23",
+    "PA2022038-19-20",
+    "PA2025739-17-18",
+    "PA2026020-09-10",
+    "PA2225008-21-22"
+  ],
+  "visualization_count": 14,
+  "thresholds": [
+    0.01,
+    0.05,
+    0.1,
+    0.2
+  ],
+  "budgets": [
+    10,
+    25,
+    50,
+    100
+  ],
+  "physical_mpp_available": false,
+  "test_used": false
+}
