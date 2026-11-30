@@ -1,0 +1,10 @@
+source,label_name,reason,count,training_use,uncertain_rows,quality_failure_rows
+gt_derived_proposal,Primary,cross_class_patch_support,75,0,75,0
+gt_derived_proposal,Primary,support_below_train_p10,453,0,0,453
+gt_derived_proposal,Secondary,cross_class_patch_support,27,0,27,0
+gt_derived_proposal,Secondary,support_below_train_p10,35,0,0,35
+real_fcos_proposal,Primary,cross_class_patch_support,55,0,55,0
+real_fcos_proposal,Primary,real_proposal_support_below_train_p10,228,0,0,228
+real_fcos_proposal,Secondary,cross_class_patch_support,21,0,21,0
+real_fcos_proposal,Secondary,real_proposal_support_below_train_p10,11,0,0,11
+TOTAL,ALL,all_training_use_0,905,0,178,727

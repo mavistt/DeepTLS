@@ -1,0 +1,156 @@
+{
+  "decision": "PASS WITH WARNINGS",
+  "pass_count": 6,
+  "warn_count": 3,
+  "fail_count": 0,
+  "statistics": {
+    "total": 6769,
+    "training": 5864,
+    "pos": 2932,
+    "bg": 2932,
+    "real": 1474,
+    "derived": 1458,
+    "uncertain": 178,
+    "gt": 2048,
+    "no_real": 259,
+    "hard": 733,
+    "random": 2199
+  },
+  "source_all": {
+    "real_fcos_proposal": 1789,
+    "gt_derived_proposal": 2048,
+    "fcos_hard_negative": 733,
+    "random_safe_background": 2199
+  },
+  "source_training": {
+    "real_fcos_proposal": 1474,
+    "gt_derived_proposal": 1458,
+    "fcos_hard_negative": 733,
+    "random_safe_background": 2199
+  },
+  "label_training": {
+    "Primary": 2066,
+    "Secondary": 866,
+    "Background": 2932
+  },
+  "background_sources": {
+    "fcos_hard_negative": 733,
+    "random_safe_background": 2199
+  },
+  "gt_training_contribution_distribution": {
+    "0": 481,
+    "1": 202,
+    "2": 1365
+  },
+  "cross_class_ambiguous_all_rows": 497,
+  "quality_failure_training_rows": 0,
+  "uncertain_excluded_rows": 178,
+  "empty_bags": 0,
+  "bag_size_mismatches": 0,
+  "invalid_used_indices": 0,
+  "feature_coordinate_integrity_rows": 195,
+  "feature_error_count": 0,
+  "coordinate_error_count": 0,
+  "split_case_overlap": {
+    "train_val": [],
+    "test_train": [],
+    "test_val": []
+  },
+  "split_slide_overlap": {
+    "train_val": [],
+    "test_train": [],
+    "test_val": []
+  },
+  "smoke": {
+    "status": "PASS",
+    "loader_interface": "record_based_load_bag_requires_feature_path_coords_path",
+    "selected_rows": {
+      "Primary": 2,
+      "Secondary": 2,
+      "Background": 2
+    },
+    "forward_shape": "[6, 3]",
+    "loss": 0.4900146424770355,
+    "loss_finite": true,
+    "backward_ok": true,
+    "gradient_nan_inf_count": 0,
+    "parameter_changed": false,
+    "error": ""
+  },
+  "checks": [
+    {
+      "name": "manifest_statistics",
+      "status": "PASS",
+      "severity": "INFO",
+      "evidence": "{\"expected\": {\"total\": 6769, \"training\": 5864, \"pos\": 2932, \"bg\": 2932, \"real\": 1474, \"derived\": 1458, \"uncertain\": 178, \"gt\": 2048, \"no_real\": 259, \"hard\": 733, \"random\": 2199}, \"actual\": {\"total\": 6769, \"training\": 5864, \"pos\": 2932, \"bg\": 2932, \"real\": 1474, \"derived\": 1458, \"uncertain\": 178, \"gt\": 2048, \"no_real\": 259, \"hard\": 733, \"random\": 2199}}"
+    },
+    {
+      "name": "feature_coordinate_integrity",
+      "status": "PASS",
+      "severity": "HIGH",
+      "evidence": "WSI=195, feature_errors=0, coord_errors=0, invalid_used_indices=0"
+    },
+    {
+      "name": "bag_label_integrity",
+      "status": "PASS",
+      "severity": "HIGH",
+      "evidence": "empty=0, bag_size_mismatch=0, label_source_mismatch=0, max_positive_per_gt=2, uncertain_in_train=0"
+    },
+    {
+      "name": "gt_derived_quality_gate",
+      "status": "PASS",
+      "severity": "HIGH",
+      "evidence": "accepted_failures=0, min_count=3, min_ratio=0.090909"
+    },
+    {
+      "name": "split_isolation",
+      "status": "PASS",
+      "severity": "HIGH",
+      "evidence": "split_error=, train_wsi=195, manifest_outside_train=0, slide_overlap=0, case_overlap=0"
+    },
+    {
+      "name": "gated_abmil_smoke",
+      "status": "PASS",
+      "severity": "INFO",
+      "evidence": "{\"status\": \"PASS\", \"loader_interface\": \"record_based_load_bag_requires_feature_path_coords_path\", \"forward_shape\": \"[6, 3]\", \"loss\": 0.4900146424770355, \"loss_finite\": true, \"backward_ok\": true, \"gradient_nan_inf_count\": 0, \"parameter_changed\": false, \"error\": \"\"}"
+    },
+    {
+      "name": "small_tls_coverage",
+      "status": "WARN",
+      "severity": "MEDIUM",
+      "evidence": "unique_gt_small=19, gt_derived_small_training=0"
+    },
+    {
+      "name": "patch_reuse",
+      "status": "WARN",
+      "severity": "LOW",
+      "evidence": "positive_shared_ratio_median=0.9333, background_with_gt_polygon_support=319"
+    },
+    {
+      "name": "loader_interface",
+      "status": "WARN",
+      "severity": "MEDIUM",
+      "evidence": "Current ABMIL code is record-based and requires feature_path/coords_path; new CSV stores slide_id and bag_indices. Audit restored paths from frozen Train raw cache; smoke check used the actual model/forward_ragged path."
+    }
+  ],
+  "findings": [
+    "Manifest counts independently reproduce the expected 6769 total / 5864 training-use rows and preserve the unique-GT grain.",
+    "All 195 Train WSI Feature/Coordinates checks completed; invalid used indices=0, NaN/Inf or read errors=0.",
+    "Actual Gated ABMIL forward/loss/backward smoke check status=PASS; optimizer.step was not called and parameter_changed=False.",
+    "Small TLS coverage is absent under the current size-bin definition; this limits conclusions for Small TLS but does not invalidate the Large/Medium smoke test.",
+    "Patch reuse remains intentionally visible and high; the audit does not alter Bags or attempt deduplication.",
+    "The current loader has no direct CSV-manifest Dataset interface; the frozen raw-cache path adapter is required for training integration."
+  ],
+  "provenance": {
+    "manifest": "/data2/lyt/TLS_Detection_Starter/experiments/diagnostics/region_augmented_gated_abmil_20261130/region_augmented_train_manifest.csv",
+    "manifest_sha256": "adb0df1d079cdaad1ccc41a52b4347c52c0080c0632e66f891e1a43411ef785e",
+    "m1_checkpoint": "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/final_abmil_optimization_20261130/checkpoints/M1_best.pt",
+    "m1_checkpoint_sha256": "f405f611c994597a77db88c47032590da89afc299d406dfb160d3b34d7586c1d",
+    "m1_config": "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/final_abmil_optimization_20261130/final_abmil_config.yaml",
+    "m1_config_sha256": "39f68212da7ef4e19b7137dfc9e71a89580a1cbe0cc131f07841f42964583e48",
+    "split_dir": "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/split_v2_20261120/manifests",
+    "test_labels_used": false,
+    "feature_extraction": false,
+    "optimizer_step": false
+  }
+}
