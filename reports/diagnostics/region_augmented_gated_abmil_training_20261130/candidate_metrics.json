@@ -1,4 +1,47 @@
 {
-  "status": "NOT_RUN",
-  "reason": "dry_run"
+  "n": 1964,
+  "confusion_matrix": [
+    [
+      687,
+      328,
+      170
+    ],
+    [
+      127,
+      356,
+      21
+    ],
+    [
+      62,
+      56,
+      157
+    ]
+  ],
+  "macro_f1": 0.5810089248797294,
+  "per_class": [
+    {
+      "class": "Background",
+      "precision": 0.7842465753424658,
+      "recall": 0.579746835443038,
+      "f1": 0.6666666666666667,
+      "support": 1185
+    },
+    {
+      "class": "Primary",
+      "precision": 0.4810810810810811,
+      "recall": 0.7063492063492064,
+      "f1": 0.5723472668810289,
+      "support": 504
+    },
+    {
+      "class": "Secondary",
+      "precision": 0.4511494252873563,
+      "recall": 0.5709090909090909,
+      "f1": 0.5040128410914928,
+      "support": 275
+    }
+  ],
+  "conditional_primary_secondary_accuracy": 0.8694915254237288,
+  "tls_vs_background_auroc": 0.726989595012539,
+  "tls_vs_background_auprc": 0.5949835603755065
 }

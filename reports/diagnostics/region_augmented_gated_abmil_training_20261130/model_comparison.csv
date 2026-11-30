@@ -1,2 +1,2 @@
-status,reason
-NOT_RUN,dry_run
+model,threshold,tp,fp,fn,precision,recall,f1,fp_per_wsi,primary_count_mae,secondary_count_mae,total_count_mae,candidate_macro_f1
+Region-Augmented,0.1,329,759,220,0.3023897058823529,0.599271402550091,0.401954795357361,13.31578947368421,6.719298245614035,4.421052631578948,10.263157894736842,0.5810089248797294
