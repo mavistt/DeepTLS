@@ -1,0 +1,17 @@
+metric,value
+original_manifest_rows,6769
+binary_training_rows,5632
+binary_tls_rows,3019
+binary_background_rows,2613
+recovered_cross_class_positive_rows,87
+contaminated_background_excluded,319
+unique_positive_gt,1601
+ignore_rows,1137
+TLS_rows_all_manifest,3019
+Background_rows_all_manifest,2613
+Ignore_rows_all_manifest,1137
+source_fcos_hard_negative_training_rows,691
+source_gt_derived_proposal_training_rows,1458
+source_random_safe_background_training_rows,1922
+source_real_fcos_proposal_training_rows,1474
+source_recovered_cross_class_positive_training_rows,87

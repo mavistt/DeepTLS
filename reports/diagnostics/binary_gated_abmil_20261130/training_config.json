@@ -1,0 +1,33 @@
+{
+  "model": "TLSCandidateMIL binary",
+  "input_dim": 1536,
+  "hidden_dim": 256,
+  "attention_dim": 128,
+  "num_classes": 2,
+  "dropout": 0.1,
+  "init_checkpoint": "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/region_augmented_gated_abmil_training_20261130/checkpoints/best.pt",
+  "phases": {
+    "phase1": {
+      "lr": 0.0001,
+      "max_epochs": 10,
+      "patience": 3
+    },
+    "phase2": {
+      "lr": 5e-05,
+      "max_epochs": 5,
+      "patience": 2
+    }
+  },
+  "batch_size": 64,
+  "balanced_batch": "32 TLS + 32 Background",
+  "epoch_budget": 4096,
+  "patch_drop": "10% when K>=16, min 4",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "hard_negative_fraction": 0.25,
+  "test_used": false,
+  "score_fusion": false
+}

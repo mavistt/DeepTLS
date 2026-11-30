@@ -1,0 +1,18 @@
+{
+  "original_manifest_rows": 6769,
+  "binary_training_rows": 5632,
+  "tls_rows": 3019,
+  "background_rows": 2613,
+  "recovered_cross_class_positive_rows": 87,
+  "contaminated_background_excluded": 319,
+  "unique_positive_gt": 1601,
+  "gt_without_usable_positive": 447,
+  "ignore_rows": 1137,
+  "quality_gate": {
+    "min_count": 3,
+    "min_ratio": 0.09090909090909091
+  },
+  "background_contamination_rule": "any Bag patch center inside any Train GT Polygon; candidate center is not used as a safety shortcut",
+  "test_used": false,
+  "validation_used_for_construction": false
+}

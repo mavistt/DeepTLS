@@ -1,0 +1,17 @@
+{
+  "manifest_sha256": "1d8d4721ada104510c991c1e28a36c11e10969cdde5b7abd1bf16e6d18d60a5d",
+  "original_manifest_sha256": "adb0df1d079cdaad1ccc41a52b4347c52c0080c0632e66f891e1a43411ef785e",
+  "region_checkpoint_sha256": "66aefc2e427ce627ff19cbd885a1948b7b8f6d2efb6509112acb91a2f45398c8",
+  "stage2_checkpoint_sha256": "bd472a1af9a4b11aa0d30eb47422ac7cf560019a71073576759b578d6900b08e",
+  "validation_manifest_sha256": "633b2ad396ab71620216f1d8cfad8c9f787059e63d3c2fecbfbffe22fc67952d",
+  "test_used": false,
+  "validation_candidates": 1964,
+  "train_wsi": 195,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "device": "cuda:6",
+  "binary_center_rule": "no center-inside-polygon requirement for recovered cross-class positives"
+}

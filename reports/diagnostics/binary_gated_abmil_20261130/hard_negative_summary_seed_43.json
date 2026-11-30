@@ -1,0 +1,8 @@
+{
+  "clean_background_total": 2613,
+  "selected_top_20_percent": 523,
+  "fraction": 0.20015308075009566,
+  "source_train_only": true,
+  "polygon_contamination_preexcluded": true,
+  "test_used": false
+}
