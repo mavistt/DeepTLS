@@ -40,6 +40,32 @@ def sha256(path: Path) -> str:
     return h.hexdigest()
 
 
+def set_seed(seed: int) -> None:
+    random.seed(seed)
+    np.random.seed(seed)
+    torch.manual_seed(seed)
+    if torch.cuda.is_available():
+        torch.cuda.manual_seed_all(seed)
+    torch.backends.cudnn.deterministic = True
+    torch.backends.cudnn.benchmark = False
+
+
+def resolve_device(spec: str) -> torch.device:
+    if spec.startswith('cuda'):
+        if not torch.cuda.is_available():
+            raise RuntimeError(f'requested {spec}, but CUDA is unavailable; refusing CPU fallback')
+        requested = torch.device(spec)
+        index = 0 if requested.index is None else int(requested.index)
+        count = torch.cuda.device_count()
+        if index < 0 or index >= count:
+            raise RuntimeError(f'requested {spec}, but only {count} CUDA devices are visible')
+        torch.cuda.set_device(index)
+        return requested
+    if spec == 'cpu':
+        return torch.device('cpu')
+    raise ValueError(f'unsupported device specification: {spec!r}; use cpu or cuda:<index>')
+
+
 def write_csv(path: Path, rows: list[dict]) -> None:
     fields: list[str] = []
     seen: set[str] = set()
@@ -289,7 +315,7 @@ def system_metrics(outputs: list[dict], raw_val: list[dict], threshold: float) -
 
 
 def train_formal(args, dataset: ManifestAwareBagDataset, raw_val: list[dict], validation_records: list[dict]) -> None:
-    device = torch.device(args.device if torch.cuda.is_available() else 'cpu')
+    device = resolve_device(args.device)
     out = Path(args.out); out.mkdir(parents=True, exist_ok=True); (out / 'checkpoints').mkdir(exist_ok=True)
     model = load_stage2(device); optimizer = torch.optim.AdamW(model.parameters(), lr=1e-4, weight_decay=1e-4)
     (out / 'training_config.json').write_text(json.dumps({'dry_run': False, 'manifest': str(MANIFEST), 'stage2': str(STAGE2), 'batch_size': args.batch_size, 'epoch_budget': args.epoch_budget, 'max_epochs': args.max_epochs, 'patience': args.patience, 'optimizer': {'name': 'AdamW', 'lr': 1e-4, 'weight_decay': 1e-4, 'class_weights': [0.5, 1.0, 1.0], 'gradient_clip': 10.0}, 'sampling_reference': dataset.sampling_reference, 'sampling_rule': 'M1 hard positive/hard negative weight=1.5; GT-derived and other rows weight=1.0; no Secondary oversampling', 'test_used': False}, indent=2), encoding='utf-8')
@@ -313,6 +339,8 @@ def train_formal(args, dataset: ManifestAwareBagDataset, raw_val: list[dict], va
         else:
             stale += 1
         if stale >= args.patience: break
+    best_checkpoint = torch.load(out / 'checkpoints/best.pt', map_location=device, weights_only=False)
+    model.load_state_dict(best_checkpoint['model'], strict=True)
     outputs = run_validation(model, validation_records, raw_val_map, device, args.batch_size); cm = candidate_metrics(outputs); threshold = select_validation_threshold(outputs); sm, per_wsi = system_metrics(outputs, raw_val, threshold)
     write_csv(out / 'training_history.csv', history); write_csv(out / 'validation_predictions.csv', outputs); (out / 'candidate_metrics.json').write_text(json.dumps(cm, indent=2), encoding='utf-8'); (out / 'system_metrics.json').write_text(json.dumps(sm, indent=2), encoding='utf-8'); write_csv(out / 'per_wsi_metrics.csv', per_wsi); write_csv(out / 'model_comparison.csv', [{'model': 'Region-Augmented', **sm, 'candidate_macro_f1': cm['macro_f1']}])
     (out / 'training_report.md').write_text('# Region-Augmented Gated ABMIL formal training\n\nFormal training completed. See JSON/CSV outputs for validation metrics.\n', encoding='utf-8')
@@ -388,6 +416,7 @@ def main() -> None:
     ap.add_argument('--patience', type=int, default=2)
     ap.add_argument('--seed', type=int, default=42)
     args = ap.parse_args()
+    set_seed(args.seed)
     if not args.dry_run:
         raw_train = load_cache('train'); raw_val = load_cache('val')
         dataset = ManifestAwareBagDataset(MANIFEST, raw_train)
@@ -396,7 +425,7 @@ def main() -> None:
             raise RuntimeError(f'Validation precondition failed: {val_meta}')
         train_formal(args, dataset, raw_val, validation_records)
         return
-    device = torch.device(args.device if torch.cuda.is_available() else 'cpu')
+    device = resolve_device(args.device)
     errors: list[str] = []
     warnings = ['dry-run requested: formal training intentionally skipped', 'no Validation labels enter gradient updates']
     raw_train = load_cache('train')
