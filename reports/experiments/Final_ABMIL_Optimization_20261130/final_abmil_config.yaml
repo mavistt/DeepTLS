@@ -1,0 +1,8 @@
+{
+  "upstream_config": "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/route_a_candidate_finalization_20261130_v7/final_candidate_config.yaml",
+  "stage2": "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/next_stage_e11_hps_mil/abmil_optimization_20261128_v3/stage2_bag_augmentation/checkpoints/best.pt",
+  "train_budget": 4096,
+  "epochs": 6,
+  "patience": 2,
+  "test_used": false
+}

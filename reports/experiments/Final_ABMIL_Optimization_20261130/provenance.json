@@ -1,0 +1,33 @@
+{
+  "final_candidate_config": "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/route_a_candidate_finalization_20261130_v7/final_candidate_config.yaml",
+  "final_candidate_manifest": "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/route_a_candidate_finalization_20261130_v7/final_candidate_manifest.csv",
+  "abmil_interface": "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/route_a_candidate_finalization_20261130_v7/abmil_interface.md",
+  "stage2_checkpoint": "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/next_stage_e11_hps_mil/abmil_optimization_20261128_v3/stage2_bag_augmentation/checkpoints/best.pt",
+  "joint_checkpoint": "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/route_a_joint_fcos_20261129/checkpoints/best.pt",
+  "joint_sha256": "3b6c5a6ac1b613660944634ba5465cf7d6223a329fc022bd6e955443497a0b76",
+  "split": "V2 Train 195 / Val 57 / Test unused",
+  "test_used": false,
+  "seed": 42,
+  "training_config": {
+    "budget": 4096,
+    "epochs": 6,
+    "patience": 2
+  },
+  "outputs_completed": [
+    "abmil_model_comparison.csv",
+    "background_recall_at_fixed_tls_recall.csv",
+    "candidate_distribution.csv",
+    "confidence_fusion_results.csv",
+    "confidence_stratified_analysis.csv",
+    "experiment_summary.md",
+    "final_abmil_config.yaml",
+    "final_training_candidate_manifest.csv",
+    "hard_example_analysis.csv",
+    "per_gt_retention.csv",
+    "provenance.json",
+    "system_audit_provenance.json",
+    "system_comparison.csv",
+    "system_recall_fp_tradeoff.csv",
+    "wsi_count_metrics.csv"
+  ]
+}
