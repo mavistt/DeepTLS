@@ -1,0 +1,162 @@
+slide_id,gt_id,gt_type,failure_category,gt_width,gt_height,relative_size,size_bin,proposal_exists_within_2patch,nearby_candidate_count,best_candidate_id,best_binary_p_tls,best_native_fcos_score,best_candidate_center_distance,best_bag_size,target_polygon_patch_count,target_polygon_patch_ratio,candidate_source
+2020361-19-20,4,Primary,candidate_exists_binary_rejected,1384.0,846.0,2.703125,medium_relative_to_patch,1,2,8,0.23614372809727988,0.5349777340888977,241.7993941518176,12,3,0.25,Joint FCOS Epoch4
+2020361-21-22,2,Primary,FCOS_proposal_miss,992.0,721.0,1.9375,medium_relative_to_patch,0,0,,,,,,nan,nan,
+2020361-21-22,4,Primary,candidate_exists_binary_rejected,1328.0,1255.0,2.59375,medium_relative_to_patch,1,1,1,0.3550380766391754,0.6831552982330322,344.48500130811385,36,5,0.1388888888888889,Joint FCOS Epoch4
+2020361-23-24,0,Primary,FCOS_proposal_miss,1536.0,975.0,3.0,medium_relative_to_patch,0,0,,,,,,nan,nan,
+2020361-23-24,2,Primary,candidate_exists_binary_rejected,839.0,1749.0,3.416015625,large_relative_to_patch,1,1,3,0.3131856123606364,0.4636852443218231,229.73845915921828,14,3,0.21428571428571427,Joint FCOS Epoch4
+2020361-23-24,4,Primary,candidate_exists_positive_support_insufficient,1892.0,734.0,3.6953125,large_relative_to_patch,1,1,7,0.13317185640335083,0.28634893894195557,300.5306267388271,19,2,0.10526315789473684,Joint FCOS Epoch4
+2027278-11-12,3,Primary,FCOS_proposal_miss,655.0,931.0,1.818359375,medium_relative_to_patch,0,0,,,,,,nan,nan,
+2027278-11-12,19,Secondary,candidate_exists_binary_rejected,2890.0,3441.0,6.720703125,large_relative_to_patch,1,1,23,0.07224619885285695,0.43501368165016174,547.2325487870169,93,24,0.25806451612903225,Joint FCOS Epoch4
+PA2015013-13-14,1,Primary,candidate_exists_positive_support_insufficient,1183.0,890.0,2.310546875,medium_relative_to_patch,1,3,47,0.32585573693116504,0.21055427193641663,263.3615332203543,20,2,0.1,Joint FCOS Epoch4
+PA2015013-13-14,2,Primary,candidate_exists_binary_rejected,1035.0,1605.0,3.134765625,large_relative_to_patch,1,1,3,0.18867932260036469,0.60093092918396,422.3135400442855,25,4,0.16,Joint FCOS Epoch4
+PA2015013-13-14,3,Primary,candidate_exists_binary_rejected,994.0,1221.0,2.384765625,medium_relative_to_patch,1,1,20,0.04887884917358557,0.3175433278083801,158.12947480274386,9,3,0.3333333333333333,Joint FCOS Epoch4
+PA2015013-13-14,4,Primary,candidate_exists_positive_support_insufficient,1425.0,986.0,2.783203125,medium_relative_to_patch,1,2,28,0.014779713315268358,0.27415260672569275,614.1834239938981,44,2,0.045454545454545456,Joint FCOS Epoch4
+PA2015013-13-14,5,Primary,candidate_exists_binary_rejected,1100.0,961.0,2.1484375,medium_relative_to_patch,1,1,7,0.20880535244941711,0.5326628088951111,93.96670472152316,20,3,0.15,Joint FCOS Epoch4
+PA2015013-13-14,9,Primary,FCOS_proposal_miss,561.0,1443.0,2.818359375,medium_relative_to_patch,0,0,,,,,,nan,nan,
+PA2015013-13-14,10,Primary,FCOS_proposal_miss,751.0,960.0,1.875,medium_relative_to_patch,0,0,,,,,,nan,nan,
+PA2015013-13-14,11,Primary,candidate_exists_positive_support_insufficient,1143.0,622.0,2.232421875,medium_relative_to_patch,1,1,21,0.24466534703969955,0.3174487352371216,258.82524317027406,16,2,0.125,Joint FCOS Epoch4
+PA2019433-29-30,3,Primary,candidate_exists_positive_support_insufficient,682.0,1076.0,2.1015625,medium_relative_to_patch,1,1,5,0.22479398548603058,0.47733286023139954,223.0481264758701,12,1,0.08333333333333333,Joint FCOS Epoch4
+PA2019433-31-32,1,Primary,candidate_exists_positive_support_insufficient,1050.0,1041.0,2.05078125,medium_relative_to_patch,1,1,5,0.2021647741397222,0.4062706232070923,332.00312353870896,16,2,0.125,Joint FCOS Epoch4
+PA2019820-05-06,9,Primary,candidate_exists_positive_support_insufficient,741.0,1340.0,2.6171875,medium_relative_to_patch,1,1,27,0.023476072897513706,0.36498385667800903,161.54095190147714,9,2,0.2222222222222222,Joint FCOS Epoch4
+PA2019820-05-06,10,Primary,candidate_exists_positive_support_insufficient,1198.0,1034.0,2.33984375,medium_relative_to_patch,1,1,15,0.04370953142642975,0.48745763301849365,317.26714936326766,21,2,0.09523809523809523,Joint FCOS Epoch4
+PA2019820-05-06,11,Primary,candidate_exists_positive_support_insufficient,1253.0,1185.0,2.447265625,medium_relative_to_patch,1,1,14,0.029374362900853157,0.4920966923236847,214.73058711848782,10,2,0.2,Joint FCOS Epoch4
+PA2019820-05-06,13,Primary,accepted_candidate_not_matched_or_mixed,1440.0,1075.0,2.8125,medium_relative_to_patch,1,1,2,0.8023028373718262,0.6889498233795166,855.0268469082582,36,4,0.1111111111111111,Joint FCOS Epoch4
+PA2019820-07-08,3,Primary,candidate_exists_binary_rejected,653.0,2368.0,4.625,large_relative_to_patch,1,1,47,0.22560938199361166,0.23187988996505737,472.35644825111336,27,3,0.1111111111111111,Joint FCOS Epoch4
+PA2019820-07-08,6,Primary,candidate_exists_binary_rejected,2635.0,959.0,5.146484375,large_relative_to_patch,1,2,11,0.12822095801432928,0.4580647647380829,270.410445893292,23,8,0.34782608695652173,Joint FCOS Epoch4
+PA2019820-07-08,7,Primary,FCOS_proposal_miss,2378.0,1870.0,4.64453125,large_relative_to_patch,0,0,,,,,,nan,nan,
+PA2019820-07-08,8,Primary,candidate_exists_binary_rejected,2298.0,2898.0,5.66015625,large_relative_to_patch,1,6,24,0.3118336697419484,0.3588050305843353,901.2289076974444,20,5,0.25,Joint FCOS Epoch4
+PA2019820-07-08,10,Primary,candidate_exists_positive_support_insufficient,1131.0,890.0,2.208984375,medium_relative_to_patch,1,2,4,0.12442530194918315,0.5718178749084473,40.02883835972226,24,2,0.08333333333333333,Joint FCOS Epoch4
+PA2019820-07-08,11,Primary,FCOS_proposal_miss,589.0,677.0,1.322265625,small_relative_to_patch,0,0,,,,,,nan,nan,
+PA2019820-07-08,12,Primary,candidate_exists_binary_rejected,2774.0,4489.0,8.767578125,large_relative_to_patch,1,1,50,0.31826792160669964,0.21986790001392365,305.3605751756144,116,34,0.29310344827586204,Joint FCOS Epoch4
+PA2019820-07-08,13,Primary,FCOS_proposal_miss,2332.0,4199.0,8.201171875,large_relative_to_patch,0,0,,,,,,nan,nan,
+PA2019820-07-08,14,Primary,FCOS_proposal_miss,2238.0,2585.0,5.048828125,large_relative_to_patch,0,0,,,,,,nan,nan,
+PA2019820-07-08,16,Secondary,FCOS_proposal_miss,2572.0,3682.0,7.19140625,large_relative_to_patch,0,0,,,,,,nan,nan,
+PA2019820-09-10,7,Primary,candidate_exists_binary_rejected,1812.0,1249.0,3.5390625,large_relative_to_patch,1,1,15,0.2656762053569158,0.4920958876609802,154.8092744542838,24,4,0.16666666666666666,Joint FCOS Epoch4
+PA2021531-23-24,0,Primary,candidate_exists_binary_rejected,1609.0,1760.0,3.4375,large_relative_to_patch,1,2,3,0.20598974948128065,0.6004843711853027,372.3168703610856,20,4,0.2,Joint FCOS Epoch4
+PA2021531-23-24,2,Primary,FCOS_proposal_miss,1832.0,573.0,3.578125,large_relative_to_patch,0,0,,,,,,nan,nan,
+PA2021531-23-24,4,Primary,candidate_exists_binary_rejected,904.0,2316.0,4.5234375,large_relative_to_patch,1,1,5,0.017479791150738794,0.5748939514160156,270.7293421436625,33,5,0.15151515151515152,Joint FCOS Epoch4
+PA2021531-25-26,9,Primary,candidate_exists_binary_rejected,823.0,1142.0,2.23046875,medium_relative_to_patch,1,1,46,0.2324049025774002,0.33837950229644775,445.9734990239499,20,3,0.15,Joint FCOS Epoch4
+PA2021531-25-26,10,Primary,candidate_exists_binary_rejected,3270.0,583.0,6.38671875,large_relative_to_patch,1,2,84,0.01945227834706505,0.21847200393676758,182.29128289696396,24,5,0.20833333333333334,Joint FCOS Epoch4
+PA2021531-25-26,11,Primary,candidate_exists_binary_rejected,1936.0,1287.0,3.78125,large_relative_to_patch,1,1,74,0.12477689608931541,0.23185250163078308,362.8800935509307,18,3,0.16666666666666666,Joint FCOS Epoch4
+PA2021531-25-26,12,Primary,candidate_exists_binary_rejected,2481.0,1771.0,4.845703125,large_relative_to_patch,1,1,26,0.06829469154278438,0.40952005982398987,581.8454918022193,30,4,0.13333333333333333,Joint FCOS Epoch4
+PA2021531-25-26,17,Secondary,FCOS_proposal_miss,1607.0,1130.0,3.138671875,large_relative_to_patch,0,0,,,,,,nan,nan,
+PA2021531-25-26,22,Secondary,FCOS_proposal_miss,6921.0,6267.0,13.517578125,large_relative_to_patch,0,0,,,,,,nan,nan,
+PA2021531-25-26,29,Secondary,candidate_exists_binary_rejected,6202.0,3261.0,12.11328125,large_relative_to_patch,1,2,92,0.1816917173564434,0.2021116316318512,543.9422045608025,128,27,0.2109375,Joint FCOS Epoch4
+PA2021531-27-28,11,Secondary,candidate_exists_binary_rejected,2442.0,3295.0,6.435546875,large_relative_to_patch,1,1,25,0.29795514792203903,0.29549235105514526,141.89451806674168,115,21,0.1826086956521739,Joint FCOS Epoch4
+PA2021964-21-22,2,Primary,candidate_exists_binary_rejected,901.0,781.0,1.759765625,medium_relative_to_patch,1,1,16,0.2793915967146556,0.22620907425880432,126.5387993404909,16,3,0.1875,Joint FCOS Epoch4
+PA2021964-21-22,3,Primary,candidate_exists_binary_rejected,1263.0,870.0,2.466796875,medium_relative_to_patch,1,1,9,0.09408201773961385,0.3998561501502991,370.24973962170645,23,3,0.13043478260869565,Joint FCOS Epoch4
+PA2021964-21-22,4,Primary,FCOS_proposal_miss,1954.0,1699.0,3.81640625,large_relative_to_patch,0,0,,,,,,nan,nan,
+PA2021964-21-22,5,Primary,candidate_exists_binary_rejected,1895.0,2006.0,3.91796875,large_relative_to_patch,1,1,13,0.14651438097159067,0.26457858085632324,552.3096730126543,55,10,0.18181818181818182,Joint FCOS Epoch4
+PA2021964-21-22,8,Primary,candidate_exists_positive_support_insufficient,1020.0,1094.0,2.13671875,medium_relative_to_patch,1,1,7,0.08467089384794235,0.496448814868927,237.37550863379232,17,2,0.11764705882352941,Joint FCOS Epoch4
+PA2021964-21-22,9,Primary,candidate_exists_binary_rejected,2089.0,864.0,4.080078125,large_relative_to_patch,1,1,2,0.1548555021484693,0.5851826071739197,434.9663414747656,16,3,0.1875,Joint FCOS Epoch4
+PA2021964-23,0,Primary,candidate_exists_positive_support_insufficient,960.0,1113.0,2.173828125,medium_relative_to_patch,1,2,3,0.23170731961727142,0.43971577286720276,63.76061998058706,15,2,0.13333333333333333,Joint FCOS Epoch4
+PA2021964-23,2,Primary,candidate_exists_positive_support_insufficient,1681.0,797.0,3.283203125,large_relative_to_patch,1,4,7,0.061044614762067795,0.343321830034256,352.5680651375129,47,2,0.0425531914893617,Joint FCOS Epoch4
+PA2021964-23,3,Primary,candidate_exists_binary_rejected,828.0,1856.0,3.625,large_relative_to_patch,1,1,1,0.15032337605953217,0.5293073058128357,143.86406051713465,14,4,0.2857142857142857,Joint FCOS Epoch4
+PA2021964-23,4,Primary,candidate_exists_binary_rejected,4295.0,2035.0,8.388671875,large_relative_to_patch,1,3,5,0.046972730507453285,0.3937107026576996,208.16088976554798,60,18,0.3,Joint FCOS Epoch4
+PA2022038-19-20,5,Primary,FCOS_proposal_miss,920.0,1224.0,2.390625,medium_relative_to_patch,0,0,,,,,,nan,nan,
+PA2022038-19-20,13,Primary,candidate_exists_binary_rejected,1639.0,946.0,3.201171875,large_relative_to_patch,1,1,9,0.20965182284514108,0.49726441502571106,218.99172087048052,28,3,0.10714285714285714,Joint FCOS Epoch4
+PA2022038-19-20,14,Primary,candidate_exists_positive_support_insufficient,781.0,802.0,1.56640625,medium_relative_to_patch,1,1,62,0.08811099206407864,0.3052307665348053,283.2566047312551,14,2,0.14285714285714285,Joint FCOS Epoch4
+PA2022038-19-20,21,Primary,candidate_exists_positive_support_insufficient,1170.0,800.0,2.28515625,medium_relative_to_patch,1,1,85,0.06655436381697655,0.2609902322292328,217.3019822224678,16,2,0.125,Joint FCOS Epoch4
+PA2022038-19-20,23,Primary,FCOS_proposal_miss,1538.0,1413.0,3.00390625,large_relative_to_patch,0,0,,,,,,nan,nan,
+PA2022038-19-20,26,Primary,candidate_exists_binary_rejected,1460.0,738.0,2.8515625,medium_relative_to_patch,1,1,52,0.27713731676340103,0.33613982796669006,319.29207101618994,24,3,0.125,Joint FCOS Epoch4
+PA2022038-19-20,28,Primary,FCOS_proposal_miss,942.0,1572.0,3.0703125,large_relative_to_patch,0,0,,,,,,nan,nan,
+PA2022038-19-20,32,Primary,candidate_exists_binary_rejected,1821.0,727.0,3.556640625,large_relative_to_patch,1,1,83,0.19275183975696564,0.2689053416252136,264.7447713564355,12,4,0.3333333333333333,Joint FCOS Epoch4
+PA2022038-19-20,34,Primary,FCOS_proposal_miss,3691.0,5554.0,10.84765625,large_relative_to_patch,0,0,,,,,,nan,nan,
+PA2022038-19-20,37,Primary,FCOS_proposal_miss,1755.0,1696.0,3.427734375,large_relative_to_patch,0,0,,,,,,nan,nan,
+PA2022038-19-20,38,Primary,candidate_exists_binary_rejected,1471.0,2852.0,5.5703125,large_relative_to_patch,1,1,65,0.19731784363587698,0.30389177799224854,150.04782318702283,47,8,0.1702127659574468,Joint FCOS Epoch4
+PA2022038-19-20,41,Primary,FCOS_proposal_miss,3257.0,4240.0,8.28125,large_relative_to_patch,0,0,,,,,,nan,nan,
+PA2022038-19-20,43,Primary,FCOS_proposal_miss,2270.0,2070.0,4.43359375,large_relative_to_patch,0,0,,,,,,nan,nan,
+PA2022038-19-20,45,Primary,FCOS_proposal_miss,2785.0,1230.0,5.439453125,large_relative_to_patch,0,0,,,,,,nan,nan,
+PA2022038-19-20,49,Primary,candidate_exists_positive_support_insufficient,828.0,915.0,1.787109375,medium_relative_to_patch,1,1,56,0.23430522282918295,0.32596975564956665,314.908087239457,11,2,0.18181818181818182,Joint FCOS Epoch4
+PA2022038-19-20,50,Primary,FCOS_proposal_miss,1181.0,1530.0,2.98828125,medium_relative_to_patch,0,0,,,,,,nan,nan,
+PA2022038-19-20,51,Primary,candidate_exists_binary_rejected,1110.0,1393.0,2.720703125,medium_relative_to_patch,1,1,79,0.023590749440093834,0.2756105959415436,324.0341442684149,17,4,0.23529411764705882,Joint FCOS Epoch4
+PA2022038-19-20,52,Primary,FCOS_proposal_miss,2293.0,1942.0,4.478515625,large_relative_to_patch,0,0,,,,,,nan,nan,
+PA2022038-19-20,54,Primary,FCOS_proposal_miss,1517.0,1481.0,2.962890625,medium_relative_to_patch,0,0,,,,,,nan,nan,
+PA2022038-19-20,67,Secondary,FCOS_proposal_miss,1652.0,2676.0,5.2265625,large_relative_to_patch,0,0,,,,,,nan,nan,
+PA2026020-09-10,0,Primary,candidate_exists_binary_rejected,1173.0,875.0,2.291015625,medium_relative_to_patch,1,2,3,0.33505871891975403,0.6415467262268066,379.2005830931305,20,3,0.15,Joint FCOS Epoch4
+PA2026020-13-14,2,Primary,candidate_exists_binary_rejected,992.0,1533.0,2.994140625,medium_relative_to_patch,1,1,7,0.18988742182652155,0.4697572588920593,228.33229553469448,12,3,0.25,Joint FCOS Epoch4
+PA2026020-13-14,4,Primary,candidate_exists_binary_rejected,3866.0,2958.0,7.55078125,large_relative_to_patch,1,2,3,0.24827286849419275,0.6217373013496399,230.73070547126065,99,23,0.23232323232323232,Joint FCOS Epoch4
+PA2026020-13-14,6,Primary,candidate_exists_binary_rejected,1462.0,943.0,2.85546875,medium_relative_to_patch,1,1,9,0.05968212460478147,0.4294939935207367,211.09594968472777,20,4,0.2,Joint FCOS Epoch4
+PA2026020-13-14,8,Secondary,candidate_exists_positive_support_insufficient,2156.0,1800.0,4.2109375,large_relative_to_patch,1,1,1,0.8938735723495483,0.6578041315078735,366.01719759054674,90,8,0.08888888888888889,Joint FCOS Epoch4
+"PA2113400,21+22,",1,Primary,candidate_exists_binary_rejected,5154.0,7313.0,7.1416015625,large_relative_to_patch,1,2,32,0.04831740508476893,0.2044086754322052,1917.7781247754679,62,25,0.4032258064516129,Joint FCOS Epoch4
+"PA2113400,21+22,",2,Primary,candidate_exists_binary_rejected,8741.0,6443.0,8.5361328125,large_relative_to_patch,1,2,31,0.07778063416481018,0.207111656665802,1488.7381369322293,112,37,0.33035714285714285,Joint FCOS Epoch4
+"PA2113400,21+22,",3,Primary,candidate_exists_binary_rejected,5502.0,4980.0,5.373046875,large_relative_to_patch,1,1,4,0.1327879192928473,0.5906311273574829,168.2565514477892,62,15,0.24193548387096775,Joint FCOS Epoch4
+"PA2113400,21+22,",4,Primary,candidate_exists_binary_rejected,5155.0,2890.0,5.0341796875,large_relative_to_patch,1,1,8,0.07229320456584294,0.5067532062530518,464.91303324278175,53,9,0.16981132075471697,Joint FCOS Epoch4
+"PA2113400,21+22,",5,Primary,candidate_exists_binary_rejected,3726.0,5189.0,5.0673828125,large_relative_to_patch,1,1,16,0.1820168395837148,0.3227730393409729,603.2320812107724,37,10,0.2702702702702703,Joint FCOS Epoch4
+"PA2113400,21+22,",6,Primary,candidate_exists_positive_support_insufficient,4905.0,1494.0,4.7900390625,large_relative_to_patch,1,1,9,0.20182898143927255,0.47103267908096313,304.06941163537834,56,4,0.07142857142857142,Joint FCOS Epoch4
+"PA2113400,21+22,",7,Secondary,candidate_exists_binary_rejected,9746.0,5890.0,9.517578125,large_relative_to_patch,1,4,2,0.31037309269110364,0.6699947118759155,1840.752212259895,170,30,0.17647058823529413,Joint FCOS Epoch4
+"PA2115061,31+32,",9,Primary,candidate_exists_binary_rejected,4293.0,4309.0,4.2080078125,large_relative_to_patch,1,1,26,0.10138977939883868,0.37468335032463074,527.8833764053221,22,11,0.5,Joint FCOS Epoch4
+"PA2115061,31+32,",10,Primary,candidate_exists_binary_rejected,6103.0,3282.0,5.9599609375,large_relative_to_patch,1,2,16,0.16180355101823807,0.47640135884284973,491.0709499366707,23,14,0.6086956521739131,Joint FCOS Epoch4
+"PA2115061,31+32,",11,Primary,FCOS_proposal_miss,1402.0,2430.0,2.373046875,medium_relative_to_patch,0,0,,,,,,nan,nan,
+"PA2115061,33+34,",0,Primary,FCOS_proposal_miss,2188.0,3098.0,3.025390625,large_relative_to_patch,0,0,,,,,,nan,nan,
+"PA2115061,33+34,",2,Primary,FCOS_proposal_miss,5336.0,3317.0,5.2109375,large_relative_to_patch,0,0,,,,,,nan,nan,
+"PA2115061,33+34,",18,Primary,candidate_exists_binary_rejected,2898.0,3014.0,2.943359375,medium_relative_to_patch,1,1,6,0.27904897431532544,0.5503705143928528,264.78524531980366,22,7,0.3181818181818182,Joint FCOS Epoch4
+"PA2115061,33+34,",19,Primary,FCOS_proposal_miss,3707.0,1600.0,3.6201171875,large_relative_to_patch,0,0,,,,,,nan,nan,
+"PA2115061,33+34,",20,Primary,FCOS_proposal_miss,4125.0,4709.0,4.5986328125,large_relative_to_patch,0,0,,,,,,nan,nan,
+"PA2116058,19+20,",10,Primary,candidate_exists_binary_rejected,4161.0,2418.0,4.0634765625,large_relative_to_patch,1,1,12,0.09393236289421718,0.5229104161262512,646.8503236466549,24,4,0.16666666666666666,Joint FCOS Epoch4
+"PA2116058,19+20,",11,Primary,FCOS_proposal_miss,2505.0,10347.0,10.1044921875,large_relative_to_patch,0,0,,,,,,nan,nan,
+"PA2116058,19+20,",12,Primary,candidate_exists_binary_rejected,3916.0,5707.0,5.5732421875,large_relative_to_patch,1,1,18,0.07163916155695915,0.4696609377861023,745.9762670101394,59,18,0.3050847457627119,Joint FCOS Epoch4
+"PA2116058,19+20,",15,Primary,candidate_exists_binary_rejected,2405.0,2159.0,2.3486328125,medium_relative_to_patch,1,1,49,0.3522346417109172,0.22339703142642975,442.4295538910686,16,4,0.25,Joint FCOS Epoch4
+"PA2116058,19+20,",19,Secondary,candidate_exists_binary_rejected,4163.0,5326.0,5.201171875,large_relative_to_patch,1,1,10,0.3254001537958781,0.5366730690002441,627.7698745893232,61,13,0.21311475409836064,Joint FCOS Epoch4
+PA2225008-17-18,4,Primary,candidate_exists_binary_rejected,788.0,2960.0,5.78125,large_relative_to_patch,1,1,13,0.16538953532775244,0.3556157648563385,657.4066428050827,15,4,0.26666666666666666,Joint FCOS Epoch4
+PA2225008-17-18,5,Primary,candidate_exists_positive_support_insufficient,1202.0,826.0,2.34765625,medium_relative_to_patch,1,1,14,0.23878207306067148,0.34989720582962036,406.5834324566803,5,2,0.4,Joint FCOS Epoch4
+PA2225008-17-18,8,Primary,FCOS_proposal_miss,2142.0,1991.0,4.18359375,large_relative_to_patch,0,0,,,,,,nan,nan,
+PA2225008-17-18,12,Primary,FCOS_proposal_miss,995.0,1033.0,2.017578125,medium_relative_to_patch,0,0,,,,,,nan,nan,
+PA2225008-19-20,2,Primary,FCOS_proposal_miss,1690.0,1586.0,3.30078125,large_relative_to_patch,0,0,,,,,,nan,nan,
+PA2225008-19-20,7,Primary,FCOS_proposal_miss,709.0,2128.0,4.15625,large_relative_to_patch,0,0,,,,,,nan,nan,
+PA2225008-19-20,8,Primary,FCOS_proposal_miss,1397.0,842.0,2.728515625,medium_relative_to_patch,0,0,,,,,,nan,nan,
+PA2225008-19-20,11,Primary,candidate_exists_positive_support_insufficient,1147.0,760.0,2.240234375,medium_relative_to_patch,1,2,9,0.08190416544675827,0.4854183793067932,320.9064093130706,19,2,0.10526315789473684,Joint FCOS Epoch4
+PA2225008-21-22,6,Primary,FCOS_proposal_miss,1297.0,1659.0,3.240234375,large_relative_to_patch,0,0,,,,,,nan,nan,
+PA2225008-21-22,8,Primary,FCOS_proposal_miss,825.0,690.0,1.611328125,medium_relative_to_patch,0,0,,,,,,nan,nan,
+PA2225008-21-22,9,Primary,FCOS_proposal_miss,1169.0,771.0,2.283203125,medium_relative_to_patch,0,0,,,,,,nan,nan,
+PA2225008-21-22,11,Primary,FCOS_proposal_miss,1025.0,1423.0,2.779296875,medium_relative_to_patch,0,0,,,,,,nan,nan,
+PA2225008-21-22,12,Primary,candidate_exists_positive_support_insufficient,816.0,874.0,1.70703125,medium_relative_to_patch,1,1,8,0.01941321852306525,0.5451953411102295,215.13479966979116,20,1,0.05,Joint FCOS Epoch4
+PA2225008-21-22,13,Primary,FCOS_proposal_miss,918.0,1320.0,2.578125,medium_relative_to_patch,0,0,,,,,,nan,nan,
+PA2225008-21-22,15,Primary,candidate_exists_binary_rejected,2778.0,1697.0,5.42578125,large_relative_to_patch,1,1,14,0.12593682731191316,0.3426124155521393,430.836004375587,56,11,0.19642857142857142,Joint FCOS Epoch4
+PA2227269-23-24,9,Primary,candidate_exists_binary_rejected,749.0,1382.0,2.69921875,medium_relative_to_patch,1,1,41,0.23520711064338684,0.3036589026451111,502.9898471689251,14,3,0.21428571428571427,Joint FCOS Epoch4
+PA2227269-23-24,14,Primary,candidate_exists_binary_rejected,1800.0,973.0,3.515625,large_relative_to_patch,1,1,15,0.33840223650137585,0.47180721163749695,143.50911501602218,25,6,0.24,Joint FCOS Epoch4
+PA2227269-25,0,Primary,candidate_exists_positive_support_insufficient,528.0,1163.0,2.271484375,medium_relative_to_patch,1,1,11,0.0036537806348254285,0.22511491179466248,243.78619729479163,16,1,0.0625,Joint FCOS Epoch4
+PA2228110-25,2,Primary,candidate_exists_binary_rejected,2145.0,564.0,4.189453125,large_relative_to_patch,1,3,11,0.11749111860990524,0.22388526797294617,605.5564594390765,18,3,0.16666666666666666,Joint FCOS Epoch4
+PA2228110-25,5,Secondary,FCOS_proposal_miss,1918.0,1469.0,3.74609375,large_relative_to_patch,0,0,,,,,,nan,nan,
+PA2229193-23-24,0,Primary,candidate_exists_binary_rejected,811.0,2620.0,5.1171875,large_relative_to_patch,1,2,7,0.00880347720036904,0.46071547269821167,388.7252676600097,58,6,0.10344827586206896,Joint FCOS Epoch4
+PA2229193-23-24,3,Primary,candidate_exists_binary_rejected,3116.0,3434.0,6.70703125,large_relative_to_patch,1,1,10,0.016776162354896467,0.3870687782764435,260.46832164781813,48,6,0.125,Joint FCOS Epoch4
+"PA2238640,15,#1_7",0,Primary,candidate_exists_positive_support_insufficient,3898.0,1745.0,3.806640625,large_relative_to_patch,1,1,3,0.09723261371254921,0.3119611442089081,412.3497067476916,40,3,0.075,Joint FCOS Epoch4
+"PA2238640,15,#1_7",1,Primary,candidate_exists_positive_support_insufficient,5008.0,4408.0,4.890625,large_relative_to_patch,1,2,1,0.11353861664732297,0.5246210694313049,273.59815687707624,99,7,0.0707070707070707,Joint FCOS Epoch4
+"PA2238640,15,#1_7",2,Primary,candidate_exists_binary_rejected,4476.0,6723.0,6.5654296875,large_relative_to_patch,1,2,0,0.07058734508852164,0.6712170243263245,130.9878669536324,135,17,0.1259259259259259,Joint FCOS Epoch4
+"PA2238640,15,#1_7",3,Primary,candidate_exists_positive_support_insufficient,1514.0,2063.0,2.0146484375,medium_relative_to_patch,1,1,5,0.04281874870260557,0.284417986869812,378.11297259409827,20,2,0.1,Joint FCOS Epoch4
+"PA2238640,15,#1_7",4,Primary,FCOS_proposal_miss,1938.0,6560.0,6.40625,large_relative_to_patch,0,0,,,,,,nan,nan,
+"PA2238640,16,#1_8",0,Primary,candidate_exists_binary_rejected,2425.0,2905.0,2.8369140625,medium_relative_to_patch,1,1,2,0.08608212197820346,0.39714914560317993,731.7732776768452,15,4,0.26666666666666666,Joint FCOS Epoch4
+"PA2238640,16,#1_8",1,Primary,candidate_exists_positive_support_insufficient,1286.0,3717.0,3.6298828125,large_relative_to_patch,1,1,3,0.0316877036044995,0.32133081555366516,88.23096742800257,24,2,0.08333333333333333,Joint FCOS Epoch4
+"PA2238640,16,#1_8",4,Primary,candidate_exists_positive_support_insufficient,1793.0,1901.0,1.8564453125,medium_relative_to_patch,1,1,9,0.44407209753990173,0.20572055876255035,1671.8893574378042,18,2,0.1111111111111111,Joint FCOS Epoch4
+"PA2238640,17+18,#1_9",0,Primary,FCOS_proposal_miss,2839.0,2168.0,2.7724609375,medium_relative_to_patch,0,0,,,,,,nan,nan,
+"PA2238640,17+18,#1_9",1,Primary,candidate_exists_positive_support_insufficient,2717.0,2300.0,2.6533203125,medium_relative_to_patch,1,1,25,0.1759223242600759,0.2353590875864029,1125.2778467742748,36,3,0.08333333333333333,Joint FCOS Epoch4
+"PA2238640,17+18,#1_9",3,Primary,candidate_exists_binary_rejected,2875.0,1827.0,2.8076171875,medium_relative_to_patch,1,1,17,0.17045700550079346,0.29860445857048035,807.6328712604393,30,3,0.1,Joint FCOS Epoch4
+"PA2238640,17+18,#1_9",9,Primary,FCOS_proposal_miss,2880.0,2122.0,2.8125,medium_relative_to_patch,0,0,,,,,,nan,nan,
+"PA2238640,17+18,#1_9",16,Primary,candidate_exists_binary_rejected,2280.0,3986.0,3.892578125,large_relative_to_patch,1,1,6,0.28019045293331146,0.43216872215270996,429.9821709063799,28,3,0.10714285714285714,Joint FCOS Epoch4
+"PA2238640,17+18,#1_9",18,Primary,candidate_exists_positive_support_insufficient,1690.0,1894.0,1.849609375,medium_relative_to_patch,1,1,12,0.32263579964637756,0.36541441082954407,888.946045009544,24,2,0.08333333333333333,Joint FCOS Epoch4
+"PA2238640,17+18,#1_9",19,Primary,candidate_exists_positive_support_insufficient,2377.0,1820.0,2.3212890625,medium_relative_to_patch,1,1,12,0.32263579964637756,0.36541441082954407,1194.6577474063902,24,2,0.08333333333333333,Joint FCOS Epoch4
+"PA2238640,17+18,#1_9",20,Primary,candidate_exists_positive_support_insufficient,2304.0,1828.0,2.25,medium_relative_to_patch,1,1,7,0.11269047111272812,0.40089404582977295,84.67283452713953,22,1,0.045454545454545456,Joint FCOS Epoch4
+"PA2238640,17+18,#1_9",22,Primary,candidate_exists_binary_rejected,3941.0,2524.0,3.8486328125,large_relative_to_patch,1,1,34,0.021476346378525097,0.20328596234321594,1497.873083648691,40,5,0.125,Joint FCOS Epoch4
+"PA2238640,17+18,#1_9",23,Primary,FCOS_proposal_miss,8029.0,3949.0,7.8408203125,large_relative_to_patch,0,0,,,,,,nan,nan,
+"PA2238640,17+18,#1_9",24,Primary,FCOS_proposal_miss,7873.0,1409.0,7.6884765625,large_relative_to_patch,0,0,,,,,,nan,nan,
+"PA2238640,17+18,#1_9",25,Primary,FCOS_proposal_miss,2639.0,1963.0,2.5771484375,medium_relative_to_patch,0,0,,,,,,nan,nan,
+"PA2238640,17+18,#1_9",27,Primary,candidate_exists_binary_rejected,8786.0,3477.0,8.580078125,large_relative_to_patch,1,1,21,0.06512288376688957,0.2712594270706177,1979.3951716020042,32,4,0.125,Joint FCOS Epoch4
+"PA2238640,17+18,#1_9",28,Primary,FCOS_proposal_miss,3859.0,4438.0,4.333984375,large_relative_to_patch,0,0,,,,,,nan,nan,
+"PA2238640,19+20,#1_10",1,Primary,FCOS_proposal_miss,6076.0,3948.0,5.93359375,large_relative_to_patch,0,0,,,,,,nan,nan,
+"PA2238640,19+20,#1_10",2,Primary,candidate_exists_binary_rejected,2089.0,3468.0,3.38671875,large_relative_to_patch,1,1,5,0.0963763768474261,0.2717589735984802,532.3239701716994,20,5,0.25,Joint FCOS Epoch4
+"PA2238640,19+20,#1_10",3,Primary,candidate_exists_binary_rejected,3898.0,2968.0,3.806640625,large_relative_to_patch,1,1,7,0.24765517314275107,0.24854576587677002,447.525935319746,30,7,0.23333333333333334,Joint FCOS Epoch4
+"PA2238640,19+20,#1_10",5,Primary,FCOS_proposal_miss,3468.0,2279.0,3.38671875,large_relative_to_patch,0,0,,,,,,nan,nan,
+"PA2238640,19+20,#1_10",6,Primary,candidate_exists_binary_rejected,3999.0,3444.0,3.9052734375,large_relative_to_patch,1,1,3,0.15408231814702353,0.36171838641166687,378.73927347334626,24,7,0.2916666666666667,Joint FCOS Epoch4
+"PA2238640,19+20,#1_10",7,Primary,candidate_exists_binary_rejected,2351.0,2790.0,2.724609375,medium_relative_to_patch,1,1,4,0.1200588196516037,0.3457896411418915,386.033795255949,25,3,0.12,Joint FCOS Epoch4
+"PA2238640,19+20,#1_10",8,Primary,candidate_exists_binary_rejected,3777.0,3277.0,3.6884765625,large_relative_to_patch,1,1,2,0.2100168764591217,0.4614161252975464,674.5876288475357,24,9,0.375,Joint FCOS Epoch4
+"PA2345622,15+16,",2,Secondary,FCOS_proposal_miss,2445.0,2416.0,2.3876953125,medium_relative_to_patch,0,0,,,,,,nan,nan,
+"PA2345622,15+16,",3,Secondary,candidate_exists_binary_rejected,3495.0,2782.0,3.4130859375,large_relative_to_patch,1,2,8,0.29530556003252667,0.39194202423095703,1006.7529791538519,60,6,0.1,Joint FCOS Epoch4
+"PA2345622,15+16,",4,Secondary,candidate_exists_positive_support_insufficient,2624.0,1891.0,2.5625,medium_relative_to_patch,1,2,38,0.3380993107954661,0.25171390175819397,986.5372119426034,62,2,0.03225806451612903,Joint FCOS Epoch4
+"PA2347244,21+22,",0,Secondary,candidate_exists_binary_rejected,2208.0,3444.0,3.36328125,large_relative_to_patch,1,1,5,0.23670199265082678,0.45787227153778076,336.88931207209504,32,6,0.1875,Joint FCOS Epoch4
+"PA2347244,21+22,",2,Secondary,candidate_exists_binary_rejected,3863.0,3457.0,3.7724609375,large_relative_to_patch,1,1,7,0.34164637823899585,0.37908709049224854,987.3534536052383,66,8,0.12121212121212122,Joint FCOS Epoch4
+"PA2347244,23+24,",1,Secondary,candidate_exists_positive_support_insufficient,3278.0,2080.0,3.201171875,large_relative_to_patch,1,1,11,0.27634790043036145,0.4316011369228363,777.9360078123242,24,2,0.08333333333333333,Joint FCOS Epoch4
+"PA2347359,27+28,",0,Secondary,candidate_exists_binary_rejected,8604.0,6558.0,8.40234375,large_relative_to_patch,1,4,21,0.1733185350894928,0.22149619460105896,1647.1228006994822,152,31,0.20394736842105263,Joint FCOS Epoch4
+"PA2347580,13+14,",0,Secondary,candidate_exists_binary_rejected,3812.0,8541.0,8.3408203125,large_relative_to_patch,1,1,20,0.057051870971918106,0.3344363272190094,1833.9520205822616,77,21,0.2727272727272727,Joint FCOS Epoch4
+"PA2352335,27+28,",1,Secondary,candidate_exists_binary_rejected,6053.0,4222.0,5.9111328125,large_relative_to_patch,1,1,7,0.21282118807236353,0.3708384931087494,772.8953317247297,72,20,0.2777777777777778,Joint FCOS Epoch4
+"PA2352335,27+28,",2,Secondary,candidate_exists_binary_rejected,5231.0,7143.0,6.9755859375,large_relative_to_patch,1,1,8,0.1508773866419991,0.32299941778182983,1058.7151732498492,60,17,0.2833333333333333,Joint FCOS Epoch4
+"PA2352649,33+34,",2,Secondary,FCOS_proposal_miss,4375.0,3576.0,4.2724609375,large_relative_to_patch,0,0,,,,,,nan,nan,

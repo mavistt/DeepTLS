@@ -1,0 +1,5 @@
+failure_category,count,fraction_of_fn
+candidate_exists_binary_rejected,73,0.453416149068323
+FCOS_proposal_miss,54,0.33540372670807456
+candidate_exists_positive_support_insufficient,33,0.20496894409937888
+accepted_candidate_not_matched_or_mixed,1,0.006211180124223602
