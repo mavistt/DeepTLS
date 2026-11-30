@@ -1,0 +1,14 @@
+candidate_source: Joint FCOS
+checkpoint: /data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/route_a_joint_fcos_20261129/checkpoints/best.pt
+checkpoint_epoch: 4
+model_internal_score_threshold: 0.0
+external_score_threshold: 0.20
+model_internal_nms_iou: 0.60
+model_internal_pre_nms_topk: 1000
+model_internal_final_cap: 100
+external_final_topk: 100
+bag_expansion: 0.5
+bag_center_rule: patch_center_inside_expanded_roi
+fallback_max_patches: 8
+matching_rule_for_validation_only: center_distance_le_2x_patch_size
+test_used_for_selection: false
