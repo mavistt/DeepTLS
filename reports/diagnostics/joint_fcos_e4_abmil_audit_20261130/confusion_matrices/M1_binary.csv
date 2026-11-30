@@ -1,0 +1,12 @@
+metric,value
+threshold,0.5
+tp,627
+fp,416
+tn,490
+fn,152
+tls_precision,0.6011505273250239
+tls_recall,0.8048780487804879
+background_precision,0.7632398753894081
+background_recall,0.5408388520971302
+specificity,0.5408388520971302
+f1,0.6882546652030735

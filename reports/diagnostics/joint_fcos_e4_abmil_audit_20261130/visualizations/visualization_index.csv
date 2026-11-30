@@ -1,0 +1,8 @@
+case,slide_id,candidate_id,path,description
+high_score_true_tls,PA2225008-21-22,0,/data2/lyt/TLS_Detection_Starter/experiments/diagnostics/joint_fcos_e4_abmil_audit_20261130/visualizations/01_high_score_true_tls_PA2225008-21-22_0.png,coordinate overlay; not a raw WSI image
+low_score_true_tls,"PA2345622,11+12,",77,"/data2/lyt/TLS_Detection_Starter/experiments/diagnostics/joint_fcos_e4_abmil_audit_20261130/visualizations/02_low_score_true_tls_PA2345622,11+12,_77.png",coordinate overlay; not a raw WSI image
+high_score_background,"PA2113400,21+22,",0,"/data2/lyt/TLS_Detection_Starter/experiments/diagnostics/joint_fcos_e4_abmil_audit_20261130/visualizations/03_high_score_background_PA2113400,21+22,_0.png",coordinate overlay; not a raw WSI image
+abmil_background_error,PA2227269-25,11,/data2/lyt/TLS_Detection_Starter/experiments/diagnostics/joint_fcos_e4_abmil_audit_20261130/visualizations/04_abmil_background_error_PA2227269-25_11.png,coordinate overlay; not a raw WSI image
+fusion_filtered_tls,"PA2342679,13+14,",13,"/data2/lyt/TLS_Detection_Starter/experiments/diagnostics/joint_fcos_e4_abmil_audit_20261130/visualizations/05_fusion_filtered_tls_PA2342679,13+14,_13.png",coordinate overlay; not a raw WSI image
+primary_secondary_error,2020361-19-20,7,/data2/lyt/TLS_Detection_Starter/experiments/diagnostics/joint_fcos_e4_abmil_audit_20261130/visualizations/06_primary_secondary_error_2020361-19-20_7.png,coordinate overlay; not a raw WSI image
+duplicate_or_overlap,PA2225008-21-22,1,/data2/lyt/TLS_Detection_Starter/experiments/diagnostics/joint_fcos_e4_abmil_audit_20261130/visualizations/07_duplicate_or_overlap_PA2225008-21-22_1.png,coordinate overlay; not a raw WSI image

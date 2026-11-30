@@ -1,0 +1,129 @@
+{
+  "experiment": "TLS_Joint_FCOS_E4_ABMIL_Full_Diagnostic_Audit_20261130",
+  "scope": {
+    "split": "Split V2",
+    "train_wsi": 195,
+    "val_wsi": 57,
+    "test_used": false,
+    "val_gt": 549,
+    "candidates": 1964
+  },
+  "branch": "fcos/route-b-abmil-20261130",
+  "checkpoint": {
+    "joint_fcos_e4": "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/route_a_joint_fcos_20261129/checkpoints/best.pt",
+    "sha256": "3b6c5a6ac1b613660944634ba5465cf7d6223a329fc022bd6e955443497a0b76",
+    "epoch": 4,
+    "checkpoint_config": {
+      "experiment": "Route_A_joint_fcos_20261129",
+      "init_checkpoint": "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/early_checkpoint_high_recall_20261121/run_20ep/epoch_checkpoints/epoch_11.pt",
+      "init_sha256": "6003be9409c94781687311ea8da473fee346313e6d650b4587692e1f06394320",
+      "train_wsi": 195,
+      "val_wsi": 57,
+      "epochs": 10,
+      "patience": 3,
+      "lr_head_fpn": 3e-05,
+      "lr_projection": 3e-06,
+      "weight_decay": 0.0001,
+      "augmentation": [
+        "horizontal_flip",
+        "vertical_flip",
+        "rotation_90"
+      ],
+      "loss": "historical official FCOS assignment/Focal/GIoU/Centerness via SingleClassTLSFCOS",
+      "hard_positive": "existing Train hard-WSI weights applied to total slide loss; model API has no per-GT loss output, so no synthetic WSI duplication was used",
+      "feature_extraction": "reused H-Optimus features; frozen outside model",
+      "selection": "Validation Center Recall at budget 100, tie-break precision; Test untouched",
+      "runtime": {
+        "torch": "2.3.0+cu121",
+        "device": "cuda:6"
+      }
+    }
+  },
+  "candidate_interface": {
+    "manifest": "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/route_a_candidate_finalization_20261130_v7/final_candidate_manifest.csv",
+    "sha256": "633b2ad396ab71620216f1d8cfad8c9f787059e63d3c2fecbfbffe22fc67952d",
+    "config": "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/route_a_candidate_finalization_20261130_v7/final_candidate_config.yaml",
+    "config_sha256": "dd70eb521c15c030ad9636cd69788c5436ea05e59a96061983a30b48f65e6320"
+  },
+  "abmil_checkpoints": {
+    "M0": {
+      "path": "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/next_stage_e11_hps_mil/abmil_optimization_20261128_v3/stage2_bag_augmentation/checkpoints/best.pt",
+      "sha256": "bd472a1af9a4b11aa0d30eb47422ac7cf560019a71073576759b578d6900b08e"
+    },
+    "M1": {
+      "path": "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/final_abmil_optimization_20261130/checkpoints/M1_best.pt",
+      "sha256": "f405f611c994597a77db88c47032590da89afc299d406dfb160d3b34d7586c1d"
+    },
+    "M3": {
+      "path": "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/final_abmil_optimization_20261130/checkpoints/M3_best.pt",
+      "sha256": "ae20127864e59c9be5bb34673db5e2a3b35eda59ebf4705208984517b1aeeafc"
+    },
+    "M4": {
+      "path": "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/final_abmil_optimization_20261130/checkpoints/M4_best.pt",
+      "sha256": "687fca6954ab166572567a68a08a570a9107e0ea3b69d8bd0c803d5662578f51"
+    }
+  },
+  "fusion": {
+    "coefficients": [
+      2.2123652449062843,
+      1.374280703179088
+    ],
+    "intercept": -0.0102458085,
+    "threshold": 0.8,
+    "source": "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/final_abmil_optimization_20261130/confidence_fusion_results.csv"
+  },
+  "source_code": {
+    "model": "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/early_checkpoint_high_recall_20261121/single_class_early_training.py",
+    "base_model": "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/adapter_repair_model.py",
+    "masked_fcos": "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/support_aware_masked_fcos.py",
+    "bag_label": "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/next_stage_e11_hps_mil/scripts/build_mil_dataset_e11.py",
+    "abmil_script": "/data2/lyt/TLS_Detection_Starter/DeepTLS-fcos-mainline/DeepTLS-fcos-route-b-abmil-20261130/work/final_abmil_optimization_20261130.py"
+  },
+  "raw_recovery": {
+    "pure_inference": true,
+    "raw_fields": [
+      "classification_probability",
+      "centerness_probability",
+      "joint_score",
+      "decoded_box",
+      "valid_feature_cell"
+    ],
+    "alignment_file": "/data2/lyt/TLS_Detection_Starter/experiments/diagnostics/joint_fcos_e4_abmil_audit_20261130/fcos_raw_alignment.csv"
+  },
+  "outputs": [
+    "__pycache__/audit_joint_fcos_e4_abmil.cpython-310.pyc",
+    "abmil_candidate_predictions.csv",
+    "audit_joint_fcos_e4_abmil.py",
+    "audit_report.md",
+    "bag_audit.csv",
+    "candidate_audit.csv",
+    "config_and_hashes.json",
+    "confusion_matrices/M0_binary.csv",
+    "confusion_matrices/M0_three_class.csv",
+    "confusion_matrices/M1_binary.csv",
+    "confusion_matrices/M1_three_class.csv",
+    "confusion_matrices/M2_binary.csv",
+    "confusion_matrices/M3_binary.csv",
+    "confusion_matrices/M3_three_class.csv",
+    "confusion_matrices/M4_binary.csv",
+    "confusion_matrices/M4_three_class.csv",
+    "fcos_output_audit.md",
+    "fcos_raw_alignment.csv",
+    "gt_trace.csv",
+    "visualizations/01_high_score_true_tls_PA2225008-21-22_0.png",
+    "visualizations/02_low_score_true_tls_PA2345622,11+12,_77.png",
+    "visualizations/03_high_score_background_PA2113400,21+22,_0.png",
+    "visualizations/04_abmil_background_error_PA2227269-25_11.png",
+    "visualizations/05_fusion_filtered_tls_PA2342679,13+14,_13.png",
+    "visualizations/06_primary_secondary_error_2020361-19-20_7.png",
+    "visualizations/07_duplicate_or_overlap_PA2225008-21-22_1.png",
+    "visualizations/visualization_index.csv"
+  ],
+  "notes": [
+    "No model training.",
+    "No feature extraction.",
+    "No checkpoint modification.",
+    "No Test data.",
+    "Raw WSI image was not available in the supplied audit inputs; visualizations are coordinate overlays."
+  ]
+}
