@@ -1,0 +1,31 @@
+{
+  "decision": "PASS",
+  "errors": [],
+  "warnings": [
+    "dry-run requested: formal training intentionally skipped",
+    "no Validation labels enter gradient updates"
+  ],
+  "training_manifest_rows": 5864,
+  "training_class_counts": {
+    "Primary": 2066,
+    "Secondary": 866,
+    "Background": 2932
+  },
+  "raw_train_slides": 195,
+  "feature_cache_slides": 195,
+  "manifest_loader_error_rows": 0,
+  "validation": {
+    "rows": 1964,
+    "records": 1964,
+    "slides": 57,
+    "raw_val_slides": 57,
+    "raw_val_gt": 549,
+    "errors": [],
+    "source_counts": {
+      "Joint FCOS Epoch4": 1964
+    }
+  },
+  "checkpoint_strict_load": "PASS",
+  "optimizer_step_called": false,
+  "checkpoint_saved": false
+}

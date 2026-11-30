@@ -1,0 +1,11 @@
+{
+  "manifest_sha256": "adb0df1d079cdaad1ccc41a52b4347c52c0080c0632e66f891e1a43411ef785e",
+  "stage2_sha256": "bd472a1af9a4b11aa0d30eb47422ac7cf560019a71073576759b578d6900b08e",
+  "m1_config_sha256": "39f68212da7ef4e19b7137dfc9e71a89580a1cbe0cc131f07841f42964583e48",
+  "final_validation_manifest_sha256": "633b2ad396ab71620216f1d8cfad8c9f787059e63d3c2fecbfbffe22fc67952d",
+  "test_used": false,
+  "feature_extraction": false,
+  "formal_training_run": false,
+  "optimizer_step": false,
+  "checkpoint_saved": false
+}
