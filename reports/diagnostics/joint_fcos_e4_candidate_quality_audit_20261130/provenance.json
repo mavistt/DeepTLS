@@ -1,0 +1,29 @@
+{
+  "experiment": "Joint_FCOS_E4_Candidate_Quality_Audit_Extension_20261130",
+  "test_used": false,
+  "training": false,
+  "feature_extraction": false,
+  "checkpoint": "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/route_a_joint_fcos_20261129/checkpoints/best.pt",
+  "checkpoint_sha256": "3b6c5a6ac1b613660944634ba5465cf7d6223a329fc022bd6e955443497a0b76",
+  "previous_audit_dir": "/data2/lyt/TLS_Detection_Starter/experiments/diagnostics/joint_fcos_e4_abmil_audit_20261130",
+  "candidate_manifest": "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/route_a_candidate_finalization_20261130_v7/final_candidate_manifest.csv",
+  "candidate_manifest_sha256": "633b2ad396ab71620216f1d8cfad8c9f787059e63d3c2fecbfbffe22fc67952d",
+  "m1_training_manifest": "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/final_abmil_optimization_20261130/final_training_candidate_manifest.csv",
+  "m1_training_manifest_sha256": "ce737a8fd79a834c77d820f0995ce944e92212252629074b8adf5c6af89c0e47",
+  "size_bin_rule": "max(GT width,height)/patch_size: Small <1.5, Medium <=3.0, Large >3.0; reused historical relative-to-patch bins",
+  "stage_rule": "raw head -> internal score >0.0 -> topk 1000 -> NMS IoU 0.60 -> cap 100 -> external score >=0.20 -> final Top100",
+  "outputs": [
+    "__pycache__/audit_candidate_quality_extension.cpython-310.pyc",
+    "audit_candidate_quality_extension.py",
+    "candidate_localization_audit.csv",
+    "candidate_quality_report.md",
+    "fcos_stage_slide_summary.csv",
+    "fcos_stage_survival.csv",
+    "localization_summary.csv",
+    "provenance.json",
+    "roi_patch_composition.csv",
+    "train_class_distribution.csv",
+    "wsi_class_distribution.csv"
+  ],
+  "device": "cuda:0"
+}
