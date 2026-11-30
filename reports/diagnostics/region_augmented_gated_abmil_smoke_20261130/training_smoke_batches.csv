@@ -1,0 +1,4 @@
+batch_index,batch_size,class_counts,logits_shape,loss,loss_finite,grad_nan_inf_count,grad_norm_before_clip,clip_returned_norm,optimizer_step_called,parameter_changed
+1,4,"{""Primary"": 2, ""Secondary"": 2}","[4, 3]",0.2612479329109192,1,0,5.995239978667726,5.995198726654053,1,1
+2,4,"{""Background"": 2, ""Primary"": 2}","[4, 3]",1.3702306747436523,1,0,15.095606724816763,15.095534324645996,1,1
+3,4,"{""Secondary"": 2, ""Background"": 2}","[4, 3]",0.7223370671272278,1,0,9.5217223442613,9.521687507629395,1,1

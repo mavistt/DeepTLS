@@ -1,0 +1,40 @@
+{
+  "experiment": "Region-Augmented_Gated_ABMIL_Training_Pipeline_Smoke_20261130",
+  "manifest": "/data2/lyt/TLS_Detection_Starter/experiments/diagnostics/region_augmented_gated_abmil_20261130/region_augmented_train_manifest.csv",
+  "training_use_filter": "1",
+  "uncertain_filter": "0",
+  "mini_batches": 3,
+  "batch_size": 2,
+  "model": {
+    "class": "tlsdet.model.TLSCandidateMIL",
+    "input_dim": 1536,
+    "hidden_dim": 256,
+    "attention_dim": 128,
+    "classes": 3,
+    "dropout": 0.1
+  },
+  "optimizer": {
+    "name": "AdamW",
+    "lr": 0.0001,
+    "weight_decay": 0.0001,
+    "class_weights": [
+      0.5,
+      1.0,
+      1.0
+    ],
+    "gradient_clip_norm": 10.0
+  },
+  "validation_inference": {
+    "source": "route_b_abmil_pilot_20261130/candidate_cache/val",
+    "max_candidates": 6,
+    "gt_derived_used": 0,
+    "score_fusion": false
+  },
+  "outputs": [
+    "manifest_loader_audit.csv",
+    "smoke_run.log",
+    "smoke_test_summary.json",
+    "training_smoke_batches.csv",
+    "validation_inference.csv"
+  ]
+}
