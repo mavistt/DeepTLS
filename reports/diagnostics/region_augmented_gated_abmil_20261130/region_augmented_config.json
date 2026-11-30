@@ -1,0 +1,56 @@
+{
+  "experiment": "GT_guided_Region_Augmentation_Data_Construction_20261130",
+  "split": "Train only, Split V2",
+  "seed": 42,
+  "score_threshold": 0.2,
+  "max_positive_bags_per_unique_gt": 2,
+  "positive_sources": [
+    "real_fcos_proposal",
+    "gt_derived_proposal"
+  ],
+  "real_selection": "quality-passing candidate with lowest IoU to retain real localization error; one per GT",
+  "jitter": "empirical Train FCOS error by size bin, center clipped to +/-0.25 patch, log scale clipped to [1/1.5,1.5]",
+  "quality_thresholds": {
+    "train_real_positive_n": 3060,
+    "target_polygon_patch_count_p10": 3.0,
+    "target_polygon_patch_ratio_p10": 0.09090909090909091,
+    "min_target_polygon_patch_count": 3,
+    "min_target_polygon_patch_ratio": 0.09090909090909091
+  },
+  "background": {
+    "positive_background_target_ratio": 1.0,
+    "hard_background_ratio": 0.25,
+    "target": 2932,
+    "hard_target": 733,
+    "hard_cut_score": 0.347118616104126,
+    "pool_size": 3037,
+    "selected": 2932
+  },
+  "frozen_baseline": {
+    "m1_checkpoint": "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/final_abmil_optimization_20261130/checkpoints/M1_best.pt",
+    "m1_sha256": "f405f611c994597a77db88c47032590da89afc299d406dfb160d3b34d7586c1d",
+    "m1_config": "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/final_abmil_optimization_20261130/final_abmil_config.yaml",
+    "m1_config_sha256": "39f68212da7ef4e19b7137dfc9e71a89580a1cbe0cc131f07841f42964583e48",
+    "m1_train_manifest": "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/final_abmil_optimization_20261130/final_training_candidate_manifest.csv",
+    "m1_train_manifest_sha256": "ce737a8fd79a834c77d820f0995ce944e92212252629074b8adf5c6af89c0e47",
+    "m1_train_counts": {
+      "Primary": 1965,
+      "Secondary": 733,
+      "Background": 2314
+    }
+  },
+  "feature_read_for_selected_bag_nan_check": true,
+  "test_used": false,
+  "feature_extraction": false,
+  "outputs": [
+    "__pycache__/build_region_augmented_gated_abmil.cpython-310.pyc",
+    "build_region_augmented_gated_abmil.py",
+    "region_augmented_bag_quality.csv",
+    "region_augmented_class_distribution.csv",
+    "region_augmented_config.json",
+    "region_augmented_data_audit.md",
+    "region_augmented_train_manifest.csv",
+    "region_augmented_wsi_distribution.csv",
+    "run.log"
+  ]
+}
