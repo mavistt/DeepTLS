@@ -1,0 +1,22 @@
+{
+  "method": "B6_wsi_balanced",
+  "seed": 43,
+  "epoch": 1,
+  "loss": 0.4897638761997223,
+  "threshold": 0.37,
+  "gt_total": 549,
+  "pred_total": 924,
+  "tp": 391,
+  "fp": 533,
+  "fn": 158,
+  "precision": 0.4231601731601732,
+  "recall": 0.7122040072859745,
+  "f1": 0.5308893414799728,
+  "fp_per_wsi": 9.350877192982455,
+  "total_count_mae": 7.982456140350878,
+  "dedup": "box_nms_050",
+  "auroc": 0.7649913607730348,
+  "auprc": 0.6458876379467033,
+  "training_seconds": 9.076750964857638,
+  "checkpoint": "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/tls_detection_iteration_20261130/B6_wsi_balanced/seed_43/best.pt"
+}

@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "loss": 0.8906041979789734,
+  "shape": [
+    64,
+    2
+  ],
+  "parameters_changed": true
+}

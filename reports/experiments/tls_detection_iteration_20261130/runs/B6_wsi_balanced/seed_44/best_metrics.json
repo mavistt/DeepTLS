@@ -1,0 +1,20 @@
+{
+  "method": "B6_wsi_balanced",
+  "seed": 44,
+  "epoch": 5,
+  "loss": 0.2870738610625267,
+  "threshold": 0.15,
+  "gt_total": 549,
+  "pred_total": 1050,
+  "tp": 423,
+  "fp": 627,
+  "fn": 126,
+  "precision": 0.40285714285714286,
+  "recall": 0.7704918032786885,
+  "f1": 0.5290806754221389,
+  "fp_per_wsi": 11.0,
+  "total_count_mae": 9.491228070175438,
+  "dedup": "box_nms_050",
+  "auroc": 0.7662913071502466,
+  "auprc": 0.6399155031156742
+}

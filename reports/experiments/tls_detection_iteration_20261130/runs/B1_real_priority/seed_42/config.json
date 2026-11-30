@@ -1,0 +1,8 @@
+{
+  "shared_config": "../../../config.json",
+  "method": "B1_real_priority",
+  "seed": 42,
+  "best_epoch": 3,
+  "train_manifest_sha256": "1d8d4721ada104510c991c1e28a36c11e10969cdde5b7abd1bf16e6d18d60a5d",
+  "init_checkpoint_sha256": "66aefc2e427ce627ff19cbd885a1948b7b8f6d2efb6509112acb91a2f45398c8"
+}

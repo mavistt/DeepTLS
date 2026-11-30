@@ -1,0 +1,204 @@
+{
+  "selected": {
+    "recall_first": {
+      "method": "B6_wsi_balanced_ensemble",
+      "threshold": 0.37,
+      "gt_total": 549,
+      "pred_total": 894,
+      "tp": 387,
+      "fp": 507,
+      "fn": 162,
+      "precision": 0.43288590604026844,
+      "recall": 0.7049180327868853,
+      "f1": 0.5363825363825363,
+      "fp_per_wsi": 8.894736842105264,
+      "total_count_mae": 7.421052631578948,
+      "dedup": "box_nms_050",
+      "bootstrap_ci95": {
+        "recall": [
+          0.6463567293148113,
+          0.7518909004354462
+        ],
+        "precision": [
+          0.36496813725490196,
+          0.5011666299801893
+        ],
+        "f1": [
+          0.4762736070256214,
+          0.5899770806325525
+        ],
+        "count_mae": [
+          5.578508771929824,
+          9.56140350877193
+        ]
+      }
+    },
+    "balanced": {
+      "method": "historical_ensemble",
+      "threshold": 0.37,
+      "gt_total": 549,
+      "pred_total": 830,
+      "tp": 378,
+      "fp": 452,
+      "fn": 171,
+      "precision": 0.45542168674698796,
+      "recall": 0.6885245901639344,
+      "f1": 0.5482233502538071,
+      "fp_per_wsi": 7.9298245614035086,
+      "total_count_mae": 6.508771929824562,
+      "dedup": "box_nms_050",
+      "bootstrap_ci95": {
+        "recall": [
+          0.6283101425214908,
+          0.7404479446774103
+        ],
+        "precision": [
+          0.389394515551945,
+          0.5232045880511544
+        ],
+        "f1": [
+          0.49192653036461814,
+          0.5997284344020457
+        ],
+        "count_mae": [
+          4.8767543859649125,
+          8.386842105263158
+        ]
+      }
+    }
+  },
+  "checkpoints": [
+    {
+      "method": "B0_control",
+      "seed": 42,
+      "epoch": 1,
+      "loss": 0.4012561422586441,
+      "threshold": 0.37,
+      "gt_total": 549,
+      "pred_total": 963,
+      "tp": 394,
+      "fp": 569,
+      "fn": 155,
+      "precision": 0.4091381100726895,
+      "recall": 0.7176684881602914,
+      "f1": 0.5211640211640212,
+      "fp_per_wsi": 9.982456140350877,
+      "total_count_mae": 8.24561403508772,
+      "dedup": "box_nms_050",
+      "auroc": 0.7591372689209903,
+      "auprc": 0.6436577263148131,
+      "training_seconds": 137.83562421798706,
+      "checkpoint": "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/tls_detection_iteration_20261130/B0_control/seed_42/best.pt",
+      "sha256": "e66a37e8a88d1c2a9632473d00820264e56fb6d1f0bc131e831627733c63e7e1"
+    },
+    {
+      "method": "B1_real_priority",
+      "seed": 42,
+      "epoch": 3,
+      "loss": 0.3079002118110657,
+      "threshold": 0.37,
+      "gt_total": 549,
+      "pred_total": 934,
+      "tp": 391,
+      "fp": 543,
+      "fn": 158,
+      "precision": 0.41862955032119914,
+      "recall": 0.7122040072859745,
+      "f1": 0.5273095077545515,
+      "fp_per_wsi": 9.526315789473685,
+      "total_count_mae": 7.807017543859649,
+      "dedup": "box_nms_050",
+      "auroc": 0.7547304507022419,
+      "auprc": 0.6317669607624772,
+      "training_seconds": 15.36947210226208,
+      "checkpoint": "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/tls_detection_iteration_20261130/B1_real_priority/seed_42/best.pt",
+      "sha256": "667dd6618fc001bb09f0a2d38ed709575ae979add856bc8caa7467c0a25d773c"
+    },
+    {
+      "method": "B6_wsi_balanced",
+      "seed": 42,
+      "epoch": 4,
+      "loss": 0.28003857642412183,
+      "threshold": 0.25,
+      "gt_total": 549,
+      "pred_total": 993,
+      "tp": 411,
+      "fp": 582,
+      "fn": 138,
+      "precision": 0.41389728096676737,
+      "recall": 0.7486338797814208,
+      "f1": 0.5330739299610895,
+      "fp_per_wsi": 10.210526315789474,
+      "total_count_mae": 8.771929824561404,
+      "dedup": "box_nms_050",
+      "auroc": 0.7781782334812022,
+      "auprc": 0.6635884788089178,
+      "training_seconds": 17.911255361512303,
+      "checkpoint": "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/tls_detection_iteration_20261130/B6_wsi_balanced/seed_42/best.pt",
+      "sha256": "82235cf9a7fd36a01a301d563bd1a4576937f6fdcfdc3167f9809348af0d6778"
+    },
+    {
+      "method": "B6_wsi_balanced",
+      "seed": 43,
+      "epoch": 1,
+      "loss": 0.4897638761997223,
+      "threshold": 0.37,
+      "gt_total": 549,
+      "pred_total": 924,
+      "tp": 391,
+      "fp": 533,
+      "fn": 158,
+      "precision": 0.4231601731601732,
+      "recall": 0.7122040072859745,
+      "f1": 0.5308893414799728,
+      "fp_per_wsi": 9.350877192982455,
+      "total_count_mae": 7.982456140350878,
+      "dedup": "box_nms_050",
+      "auroc": 0.7649913607730348,
+      "auprc": 0.6458876379467033,
+      "training_seconds": 9.076750964857638,
+      "checkpoint": "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/tls_detection_iteration_20261130/B6_wsi_balanced/seed_43/best.pt",
+      "sha256": "786e194dcad1db8730790d06515832cfd746b177265fece0e2a5d71682d5514e"
+    },
+    {
+      "method": "B6_wsi_balanced",
+      "seed": 44,
+      "epoch": 5,
+      "loss": 0.2870738610625267,
+      "threshold": 0.15,
+      "gt_total": 549,
+      "pred_total": 1050,
+      "tp": 423,
+      "fp": 627,
+      "fn": 126,
+      "precision": 0.40285714285714286,
+      "recall": 0.7704918032786885,
+      "f1": 0.5290806754221389,
+      "fp_per_wsi": 11.0,
+      "total_count_mae": 9.491228070175438,
+      "dedup": "box_nms_050",
+      "auroc": 0.7662913071502466,
+      "auprc": 0.6399155031156742,
+      "training_seconds": 18.58795657660812,
+      "checkpoint": "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/tls_detection_iteration_20261130/B6_wsi_balanced/seed_44/best.pt",
+      "sha256": "85d1fd7dfbd4ef4b214c18f8f598e5c38dc1a0ce8dbdd288d040de4a6704e2f5"
+    }
+  ],
+  "feature": "existing frozen 1536-D H-Optimus",
+  "FCOS": "Joint E4 frozen",
+  "candidate_manifest": "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/route_a_candidate_finalization_20261130_v7/final_candidate_manifest.csv",
+  "manifest_hash": "1d8d4721ada104510c991c1e28a36c11e10969cdde5b7abd1bf16e6d18d60a5d",
+  "test_used": false,
+  "historical_ensemble_checkpoints": [
+    "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/binary_gated_abmil_20261130/seed_42/phase2/checkpoints/best.pt",
+    "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/binary_gated_abmil_20261130/seed_43/phase1/checkpoints/best.pt",
+    "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/binary_gated_abmil_20261130/seed_44/phase2/checkpoints/best.pt"
+  ],
+  "hashes": {
+    "/data2/lyt/TLS_Detection_Starter/DeepTLS-fcos-mainline/DeepTLS-fcos-route-b-abmil-20261130/work/tls_iteration_20261130.py": "9da7a8b9afec3280f64f0e5d4d42ff78ba9ff2ce1a011d239b19e2b8840a0454",
+    "/data2/lyt/TLS_Detection_Starter/DeepTLS-fcos-mainline/DeepTLS-fcos-route-b-abmil-20261130/work/finalize_tls_iteration_20261130.py": "d503ba705c0673ba1fad2c8b788d9ffcdee1b3c4aade712aebfebf264de7f668",
+    "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/route_a_candidate_finalization_20261130_v7/final_candidate_manifest.csv": "633b2ad396ab71620216f1d8cfad8c9f787059e63d3c2fecbfbffe22fc67952d",
+    "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/binary_gated_abmil_20261130/binary_train_manifest.csv": "1d8d4721ada104510c991c1e28a36c11e10969cdde5b7abd1bf16e6d18d60a5d",
+    "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/region_augmented_gated_abmil_training_20261130/checkpoints/best.pt": "66aefc2e427ce627ff19cbd885a1948b7b8f6d2efb6509112acb91a2f45398c8"
+  }
+}

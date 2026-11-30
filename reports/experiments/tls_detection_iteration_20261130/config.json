@@ -1,0 +1,22 @@
+{
+  "methods": [
+    "B0_control",
+    "B1_real_priority",
+    "B6_wsi_balanced"
+  ],
+  "max_epochs": 6,
+  "patience": 2,
+  "lr": 0.0001,
+  "seed_screen": 42,
+  "architecture": "unchanged TLSCandidateMIL 1536/256/128/2",
+  "device": "cuda:4",
+  "init": "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/region_augmented_gated_abmil_training_20261130/checkpoints/best.pt",
+  "test_used": false,
+  "phase2_classifier_reset_avoided": true,
+  "manifest_sha256": "1d8d4721ada104510c991c1e28a36c11e10969cdde5b7abd1bf16e6d18d60a5d",
+  "val_manifest_sha256": "633b2ad396ab71620216f1d8cfad8c9f787059e63d3c2fecbfbffe22fc67952d",
+  "checkpoint_sha256": "66aefc2e427ce627ff19cbd885a1948b7b8f6d2efb6509112acb91a2f45398c8",
+  "selection": "best F1 among fixed workpoints with recall>=0.70",
+  "resume": "last.pt restores optimizer and RNG",
+  "validation_feature_cache": "loaded once per process"
+}

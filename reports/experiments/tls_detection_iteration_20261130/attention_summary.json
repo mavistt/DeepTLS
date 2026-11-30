@@ -1,0 +1,12 @@
+{
+  "rejected_FN": {
+    "n": 73,
+    "mean_polygon_attention": 0.5642453879117966,
+    "mean_top5_hits": 2.73972602739726
+  },
+  "background_FP": {
+    "n": 278,
+    "mean_polygon_attention": 0.0,
+    "mean_top5_hits": 0.0
+  }
+}
