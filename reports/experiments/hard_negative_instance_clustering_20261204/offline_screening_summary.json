@@ -90,6 +90,58 @@
       "polygon_iou_metrics": "NOT_COMPUTED_STOPPED_SCREENING"
     }
   },
+  "postprocess_ablation": {
+    "WP50_bag_aware_clustering": {
+      "model": "WP50",
+      "method": "bag_aware_clustering",
+      "threshold": "0.37",
+      "n_fixed_predictions": "587",
+      "n_all_predictions_after_postprocess": "1138",
+      "tp_center": "336",
+      "fp_center": "251",
+      "fn_center": "213",
+      "precision_center": "0.5724020442930153",
+      "recall_center": "0.6120218579234973",
+      "f1_center": "0.5915492957746479",
+      "fp_per_wsi_center": "4.4035087719298245",
+      "total_count_mae": "3.43859649122807",
+      "precision_box_iou50": "0.3730834752981261",
+      "recall_box_iou50": "0.3989071038251366",
+      "f1_box_iou50": "0.3855633802816902",
+      "precision_box_iou75": "0.08517887563884156",
+      "recall_box_iou75": "0.09107468123861566",
+      "f1_box_iou75": "0.0880281690140845",
+      "ap50_box": "0.22951944380843745",
+      "ap75_box": "0.013769618712090528",
+      "map50_95_box": "0.062406124753720885",
+      "polygon_iou_metrics": "NOT_COMPUTED_STOPPED_SCREENING"
+    },
+    "HARD_NEGATIVE_bag_aware_clustering": {
+      "model": "HARD_NEGATIVE",
+      "method": "bag_aware_clustering",
+      "threshold": "0.37",
+      "n_fixed_predictions": "510",
+      "n_all_predictions_after_postprocess": "1137",
+      "tp_center": "303",
+      "fp_center": "207",
+      "fn_center": "246",
+      "precision_center": "0.5941176470588235",
+      "recall_center": "0.5519125683060109",
+      "f1_center": "0.5722379603399432",
+      "fp_per_wsi_center": "3.6315789473684212",
+      "total_count_mae": "3.3508771929824563",
+      "precision_box_iou50": "0.3941176470588235",
+      "recall_box_iou50": "0.366120218579235",
+      "f1_box_iou50": "0.3796033994334278",
+      "precision_box_iou75": "0.1",
+      "recall_box_iou75": "0.09289617486338798",
+      "f1_box_iou75": "0.0963172804532578",
+      "ap50_box": "0.22097502096181315",
+      "ap75_box": "0.015362949064302255",
+      "map50_95_box": "0.06302840709551558",
+      "polygon_iou_metrics": "NOT_COMPUTED_STOPPED_SCREENING"
+    }
+  },
   "history_best": {
     "CONTROL_seed42": {
       "arm": "CONTROL",

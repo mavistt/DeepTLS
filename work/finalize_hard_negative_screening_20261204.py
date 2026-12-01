@@ -15,6 +15,7 @@ def main() -> None:
     comparison = exp.read_csv(exp.REPORT / "final_comparison.csv")
     fixed = [r for r in comparison if r.get("method") == "hard_nms"]
     by_model = {r["model"]: r for r in fixed}
+    by_model_method = {(r["model"], r["method"]): r for r in comparison}
     histories = {
         "CONTROL_seed42": best_history_row(exp.OUT / "training/seed_42/CONTROL/training_history.csv"),
         "HARD_NEGATIVE_seed42": best_history_row(exp.OUT / "training/seed_42/HARD_NEGATIVE/training_history.csv"),
@@ -71,6 +72,10 @@ def main() -> None:
         "completed_seeds": [42],
         "not_started_seeds": [43, 44],
         "fixed_hard_nms": by_model,
+        "postprocess_ablation": {
+            "WP50_bag_aware_clustering": by_model_method[("WP50", "bag_aware_clustering")],
+            "HARD_NEGATIVE_bag_aware_clustering": by_model_method[("HARD_NEGATIVE", "bag_aware_clustering")],
+        },
         "history_best": histories,
         "hard_pool": pool_summary,
         "pair_affinity": pair_summary,
@@ -81,13 +86,17 @@ def main() -> None:
         "experiment_config": config,
     }
     exp.save_json(exp.REPORT / "offline_screening_summary.json", summary)
-    exp.write_csv(exp.REPORT / "seed_summary.csv", [
+    seed_summary_path = exp.REPORT / "seed_summary.csv"
+    exp.write_csv(seed_summary_path, [
         {"model": "WP50", "seed": "ensemble", **by_model["WP50"]},
         {"model": "CONTROL_CONTINUATION", "seed": 42, **by_model["CONTROL_CONTINUATION"], "best_epoch": histories["CONTROL_seed42"].get("epoch", "")},
         {"model": "HARD_NEGATIVE", "seed": 42, **by_model["HARD_NEGATIVE"], "best_epoch": histories["HARD_NEGATIVE_seed42"].get("epoch", "")},
     ])
+    seed_summary_path.write_text(seed_summary_path.read_text(encoding="utf-8").replace("\r\n", "\n"), encoding="utf-8")
     wp = by_model["WP50"]
     hard = by_model["HARD_NEGATIVE"]
+    wp_cluster = by_model_method[("WP50", "bag_aware_clustering")]
+    hard_cluster = by_model_method[("HARD_NEGATIVE", "bag_aware_clustering")]
     report = [
         "# Hard Negative Mining + Instance-aware Clustering — Seed-42 Screening",
         "",
@@ -105,6 +114,18 @@ def main() -> None:
         "",
         "Hard Negative reduced FP/WSI and Count MAE at this fixed threshold, but also reduced center recall enough that overall F1 remained below WP50. This is a trade-off signal, not a validated replacement.",
         "",
+        "## Spatial post-processing ablation",
+        "",
+        "The same frozen WP50 predictions were also evaluated with Bag-aware clustering. It improves precision, F1 and counting error, but does not preserve the recall-first objective:",
+        "",
+        "| Frozen predictions / method | Recall | Precision | F1 | FP/WSI | Count MAE |",
+        "|---|---:|---:|---:|---:|---:|",
+        f"| WP50 + hard NMS (baseline) | {float(wp['recall_center']):.4f} | {float(wp['precision_center']):.4f} | {float(wp['f1_center']):.4f} | {float(wp['fp_per_wsi_center']):.2f} | {float(wp['total_count_mae']):.2f} |",
+        f"| WP50 + Bag-aware clustering | {float(wp_cluster['recall_center']):.4f} | {float(wp_cluster['precision_center']):.4f} | {float(wp_cluster['f1_center']):.4f} | {float(wp_cluster['fp_per_wsi_center']):.2f} | {float(wp_cluster['total_count_mae']):.2f} |",
+        f"| Hard Negative + Bag-aware clustering | {float(hard_cluster['recall_center']):.4f} | {float(hard_cluster['precision_center']):.4f} | {float(hard_cluster['f1_center']):.4f} | {float(hard_cluster['fp_per_wsi_center']):.2f} | {float(hard_cluster['total_count_mae']):.2f} |",
+        "",
+        "WP50 + Bag-aware clustering is therefore retained as an optional precision/counting-oriented analysis point, not adopted as the recall-first mainline. No further threshold or clustering search was started.",
+        "",
         "## Additional evidence",
         "",
         f"- Train-only hard-negative pool and quarantine completed; see `hard_negative_summary.json` ({pool_summary.get('eligible_rows', 'n/a')} eligible rows; {pool_summary.get('quarantine_rows', 'n/a')} quarantined).",
@@ -116,7 +137,7 @@ def main() -> None:
         "",
         "## Recommendation",
         "",
-        "Do not promote Hard Negative mining or Bag-aware clustering to the main pipeline on the current 57-WSI validation set. Preserve the artifacts as a screening result and revisit after additional WSI are annotated; if revisited, use the same matched Control/Hard design and evaluate the recall-preserving workpoint before optimizing FP.",
+        "Do not promote Hard Negative mining to the main pipeline on the current 57-WSI validation set. Keep WP50 hard-NMS as the recall-first mainline. Preserve Bag-aware clustering as an optional precision/counting-oriented workpoint only if a later project decision accepts the recall loss; revisit both directions after additional WSI are annotated.",
         "",
         "## Artifacts",
         "",

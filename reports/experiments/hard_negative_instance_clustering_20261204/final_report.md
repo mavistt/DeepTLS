@@ -14,6 +14,18 @@ The experiment was intentionally stopped after Seed 42. Seed 43/44 were not star
 
 Hard Negative reduced FP/WSI and Count MAE at this fixed threshold, but also reduced center recall enough that overall F1 remained below WP50. This is a trade-off signal, not a validated replacement.
 
+## Spatial post-processing ablation
+
+The same frozen WP50 predictions were also evaluated with Bag-aware clustering. It improves precision, F1 and counting error, but does not preserve the recall-first objective:
+
+| Frozen predictions / method | Recall | Precision | F1 | FP/WSI | Count MAE |
+|---|---:|---:|---:|---:|---:|
+| WP50 + hard NMS (baseline) | 0.7104 | 0.4519 | 0.5524 | 8.30 | 6.91 |
+| WP50 + Bag-aware clustering | 0.6120 | 0.5724 | 0.5915 | 4.40 | 3.44 |
+| Hard Negative + Bag-aware clustering | 0.5519 | 0.5941 | 0.5722 | 3.63 | 3.35 |
+
+WP50 + Bag-aware clustering is therefore retained as an optional precision/counting-oriented analysis point, not adopted as the recall-first mainline. No further threshold or clustering search was started.
+
 ## Additional evidence
 
 - Train-only hard-negative pool and quarantine completed; see `hard_negative_summary.json` (2613 eligible rows; 0 quarantined).
@@ -25,7 +37,7 @@ Hard Negative reduced FP/WSI and Count MAE at this fixed threshold, but also red
 
 ## Recommendation
 
-Do not promote Hard Negative mining or Bag-aware clustering to the main pipeline on the current 57-WSI validation set. Preserve the artifacts as a screening result and revisit after additional WSI are annotated; if revisited, use the same matched Control/Hard design and evaluate the recall-preserving workpoint before optimizing FP.
+Do not promote Hard Negative mining to the main pipeline on the current 57-WSI validation set. Keep WP50 hard-NMS as the recall-first mainline. Preserve Bag-aware clustering as an optional precision/counting-oriented workpoint only if a later project decision accepts the recall loss; revisit both directions after additional WSI are annotated.
 
 ## Artifacts
 
