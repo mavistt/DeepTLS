@@ -33,8 +33,10 @@ BINARY_MANIFEST = ROOT / 'experiments/fcos_adapter_repair_v1/binary_gated_abmil_
 WEAK_MANIFEST = REPO / 'reports/experiments/weak_positive_iteration_20261201/weak_positive_manifest.csv'
 SPLIT_MANIFEST = ROOT / 'reports/dataset_split_v2/wsi_level_dataset_manifest.csv'
 REGION_CKPT = ROOT / 'experiments/fcos_adapter_repair_v1/region_augmented_gated_abmil_training_20261130/checkpoints/best.pt'
-OUT = ROOT / 'experiments/fcos_adapter_repair_v1/tls_instance_bag_aux_20261203_preflight'
-REPORT = REPO / 'reports/experiments/tls_instance_bag_aux_20261203'
+OUT = ROOT / 'experiments/fcos_adapter_repair_v1/tls_instance_bag_aux_20261203_preflight_v2'
+REPORT = REPO / 'reports/experiments/tls_instance_bag_aux_20261203_v2'
+TRAIN_OUT = ROOT / 'experiments/fcos_adapter_repair_v1/tls_instance_bag_aux_20261203_seed42'
+TRAIN_REPORT = REPO / 'reports/experiments/tls_instance_bag_aux_20261203_seed42'
 
 INSTANCE_COVERAGE_THRESHOLD = 0.25
 AMBIGUITY_RATIO_THRESHOLD = 0.50
@@ -573,7 +575,10 @@ def aux_loss(model: AuxMIL, bags: list[torch.Tensor], rows: list[dict], target_m
         if bool(mask.any()):
             logits = output['instance_logits'][patch_offset:patch_offset + count][mask]
             term = F.binary_cross_entropy_with_logits(logits, targets[mask], reduction='none')
-            term = (term * weights[mask]).sum() / weights[mask].sum().clamp_min(EPS)
+            # Normalize by the number of supervised patches, not by the sum
+            # of patch weights.  Otherwise a safe negative Bag with weight
+            # 0.25 would be rescaled back to the same loss as a positive Bag.
+            term = (term * weights[mask]).sum() / mask.sum().clamp_min(1)
             instance_terms.append(term)
         per_bag.append({'slide_id': row['slide_id'], 'proposal_id': row['proposal_id'], 'status': bundle.get('status', 'runtime'), 'supervised_patch_count': int(mask.sum())})
         patch_offset += count
@@ -765,9 +770,737 @@ def provenance(init_info: dict, split_info: dict, manifest_info: dict) -> dict:
     }
 
 
+def train_emit_csv(name: str, rows: list[dict]) -> None:
+    write_csv(TRAIN_OUT / name, rows)
+    write_csv(TRAIN_REPORT / name, rows)
+
+
+def train_emit_json(name: str, payload: dict) -> None:
+    for root in (TRAIN_OUT, TRAIN_REPORT):
+        path = root / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(payload, indent=2, ensure_ascii=False, default=str) + '\n', encoding='utf-8')
+
+
+def train_emit_text(name: str, text: str) -> None:
+    for root in (TRAIN_OUT, TRAIN_REPORT):
+        path = root / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding='utf-8')
+
+
+def train_select_positions(length: int, generator: torch.Generator) -> list[int]:
+    if length < 16:
+        return list(range(length))
+    keep = max(4, int(round(length * 0.90)))
+    return torch.randperm(length, generator=generator)[:keep].tolist()
+
+
+def train_build_epoch_plan(dataset: binary.BinaryBagDataset, weak_pool: list[dict], seed: int, epoch: int) -> dict:
+    token = seed * 1000 + epoch
+    rows = wp50_sampling(dataset, weak_pool, token)
+    generator = torch.Generator(device='cpu')
+    generator.manual_seed(token + 193847)
+    items = []
+    for position, row in enumerate(rows):
+        bag_ids = parse_ids(row['bag_indices'])
+        selected_positions = train_select_positions(len(bag_ids), generator)
+        items.append({
+            'position': position,
+            'batch_index': position // 64,
+            'slide_id': str(row['slide_id']),
+            'proposal_id': str(row['proposal_id']),
+            'candidate_id': str(row.get('candidate_id', '')),
+            'binary_label': int(row['binary_label']),
+            'source': str(row.get('source', '')),
+            'weight': float(row.get('weight', 1.0)),
+            'selected_positions': selected_positions,
+            'selected_patch_indices': [bag_ids[index] for index in selected_positions],
+            '_row': row,
+        })
+    sampling_payload = [(item['slide_id'], item['proposal_id'], item['binary_label'], item['weight']) for item in items]
+    augmentation_payload = [(item['slide_id'], item['proposal_id'], item['selected_positions']) for item in items]
+    sampling_signature_value = hashlib.sha256(json.dumps(sampling_payload, separators=(',', ':')).encode()).hexdigest()
+    augmentation_signature_value = hashlib.sha256(json.dumps(augmentation_payload, separators=(',', ':')).encode()).hexdigest()
+    return {
+        'seed': seed,
+        'epoch': epoch,
+        'token': token,
+        'items': items,
+        'sampling_signature': sampling_signature_value,
+        'augmentation_signature': augmentation_signature_value,
+        'weak_bags': sum(item['weight'] == WP50_WEAK_SAMPLE_WEIGHT for item in items),
+    }
+
+
+def train_plan_json(plan: dict) -> dict:
+    return {
+        key: plan[key] for key in ('seed', 'epoch', 'token', 'sampling_signature', 'augmentation_signature', 'weak_bags')
+    } | {
+        'row_count': len(plan['items']),
+        'batch_count': max((item['batch_index'] for item in plan['items']), default=-1) + 1,
+        'items': [{key: item[key] for key in (
+            'position', 'batch_index', 'slide_id', 'proposal_id', 'candidate_id',
+            'binary_label', 'source', 'weight', 'selected_positions', 'selected_patch_indices',
+        )} for item in plan['items']],
+    }
+
+
+def train_save_plan(plan: dict) -> None:
+    path = TRAIN_OUT / 'matched_plans' / f'epoch_{plan["epoch"]}.json'
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(train_plan_json(plan), indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
+
+
+def train_prepare_sample(dataset: binary.BinaryBagDataset, item: dict, target_map: dict[tuple[str, str], dict]) -> dict:
+    row = item['_row']
+    full = dataset.bag(row, augment=False)
+    positions = list(item['selected_positions'])
+    if any(position < 0 or position >= len(full) for position in positions):
+        raise RuntimeError(f'augmentation position out of range: {item["slide_id"]}/{item["proposal_id"]}')
+    selection = torch.as_tensor(positions, dtype=torch.long)
+    selected = full.index_select(0, selection)
+    bundle = target_map[(item['slide_id'], item['proposal_id'])]
+    selected_bundle = {'status': bundle.get('status', 'runtime')}
+    for key in ('targets', 'weights', 'mask', 'valid_ids'):
+        if key in bundle:
+            value = np.asarray(bundle[key])
+            selected_bundle[key] = value[positions]
+    if len(selected_bundle['targets']) != len(selected) or len(selected_bundle['weights']) != len(selected) or len(selected_bundle['mask']) != len(selected):
+        raise RuntimeError(f'Feature/target alignment failed: {item["slide_id"]}/{item["proposal_id"]}')
+    return {'row': row, 'item': item, 'bag': selected.contiguous(), 'bundle': selected_bundle}
+
+
+def train_normalized_instance_loss(logits: torch.Tensor, bundle: dict) -> torch.Tensor | None:
+    mask = torch.as_tensor(bundle['mask'], dtype=torch.bool, device=logits.device)
+    if not bool(mask.any()):
+        return None
+    targets = torch.as_tensor(bundle['targets'], dtype=torch.float32, device=logits.device)
+    weights = torch.as_tensor(bundle['weights'], dtype=torch.float32, device=logits.device)
+    bce = F.binary_cross_entropy_with_logits(logits[mask], targets[mask], reduction='none')
+    # The denominator is supervised patch count. Patch weights therefore affect
+    # contribution as intended: a clean-negative Bag contributes 0.25 of an
+    # equal-BCE positive Bag, without becoming a weighted mean of weight one.
+    return (bce * weights[mask]).sum() / mask.sum().clamp_min(1)
+
+
+def train_corrected_aux_loss(model: AuxMIL, samples: list[dict], device: torch.device, instance_weight: float) -> tuple[dict[str, torch.Tensor], dict]:
+    bags = [sample['bag'] for sample in samples]
+    rows = [sample['row'] for sample in samples]
+    sizes = torch.tensor([len(bag) for bag in bags], dtype=torch.long, device=device)
+    features = torch.cat(bags, dim=0).to(device)
+    bag_ids = torch.repeat_interleave(torch.arange(len(bags), device=device), sizes)
+    output = model.forward_ragged(features, bag_ids, len(bags))
+    labels = torch.tensor([int(row['binary_label']) for row in rows], dtype=torch.long, device=device)
+    bag_weights = torch.tensor([float(row.get('weight', 1.0)) for row in rows], dtype=torch.float32, device=device)
+    bag_terms = F.cross_entropy(output['bag_logits'], labels, reduction='none')
+    bag_loss = (bag_terms * bag_weights).sum() / bag_weights.sum().clamp_min(EPS)
+
+    instance_terms = []
+    patch_offset = 0
+    for sample, size in zip(samples, sizes.tolist()):
+        logits = output['instance_logits'][patch_offset:patch_offset + size]
+        term = train_normalized_instance_loss(logits, sample['bundle'])
+        if term is not None:
+            instance_terms.append(term)
+        patch_offset += size
+    if not instance_terms:
+        raise RuntimeError('batch has no supervised instance Bag')
+    instance_loss = torch.stack(instance_terms).mean()
+    total = bag_loss + float(instance_weight) * instance_loss
+    return {
+        'total': total,
+        'bag': bag_loss,
+        'instance': instance_loss,
+        'bag_logits': output['bag_logits'],
+        'instance_logits': output['instance_logits'],
+    }, {'supervised_instance_bag_count': len(instance_terms), 'patch_count': int(sizes.sum().item())}
+
+
+def train_unit_tests() -> dict:
+    positive = {'mask': np.ones(4, dtype=bool), 'targets': np.full(4, 0.5, dtype=np.float32), 'weights': np.ones(4, dtype=np.float32)}
+    negative = {'mask': np.ones(4, dtype=bool), 'targets': np.zeros(4, dtype=np.float32), 'weights': np.full(4, 0.25, dtype=np.float32)}
+    pos_loss = train_normalized_instance_loss(torch.zeros(4), positive)
+    neg_loss = train_normalized_instance_loss(torch.zeros(4), negative)
+    if not np.isclose(float(neg_loss / pos_loss), 0.25, atol=1e-6):
+        raise AssertionError('safe-negative weight is not 0.25 after normalization')
+    if not np.isclose(float(train_normalized_instance_loss(torch.zeros(2), positive | {'mask': np.ones(2, dtype=bool), 'targets': np.full(2, 0.5, dtype=np.float32), 'weights': np.ones(2, dtype=np.float32)}) - pos_loss), 0.0, atol=1e-6):
+        raise AssertionError('Bag-size normalization failed')
+    ignored_logits = torch.zeros(2, requires_grad=True)
+    ignored_term = train_normalized_instance_loss(ignored_logits, {'mask': np.array([True, False]), 'targets': np.array([0.5, 0.0], dtype=np.float32), 'weights': np.ones(2, dtype=np.float32)})
+    ignored_term.backward()
+    if float(ignored_logits.grad[1]) != 0.0:
+        raise AssertionError('Ignore Patch produced a gradient')
+    ambiguous = {'mask': np.array([False, False]), 'targets': np.zeros(2, dtype=np.float32), 'weights': np.zeros(2, dtype=np.float32)}
+    if train_normalized_instance_loss(torch.zeros(2), ambiguous) is not None:
+        raise AssertionError('ambiguous Bag entered Instance loss')
+    return {
+        'status': 'PASS',
+        'safe_negative_to_positive_loss_ratio': float(neg_loss / pos_loss),
+        'bag_size_normalization': 'PASS',
+        'ignore_gradient': 'PASS',
+        'ambiguous_bag_exclusion': 'PASS',
+    }
+
+
+def train_augmentation_tests(dataset: binary.BinaryBagDataset, plan: dict, target_map: dict[tuple[str, str], dict]) -> dict:
+    samples = [train_prepare_sample(dataset, item, target_map) for item in plan['items'][:min(64, len(plan['items']))]]
+    long_item = next((item for item in plan['items'] if len(parse_ids(item['_row']['bag_indices'])) >= 16), None)
+    short_item = next((item for item in plan['items'] if len(parse_ids(item['_row']['bag_indices'])) < 16), None)
+    if long_item is None or short_item is None:
+        raise RuntimeError('augmentation test could not find both long and unaugmented Bags')
+    long_sample_a = train_prepare_sample(dataset, long_item, target_map)
+    long_sample_b = train_prepare_sample(dataset, long_item, target_map)
+    if not torch.equal(long_sample_a['bag'], long_sample_b['bag']):
+        raise AssertionError('Control/Treatment augmentation is not shared')
+    if not np.array_equal(long_sample_a['bundle']['mask'], long_sample_b['bundle']['mask']) or not np.array_equal(long_sample_a['bundle']['weights'], long_sample_b['bundle']['weights']):
+        raise AssertionError('Control/Treatment target selection is not shared')
+    short_sample = train_prepare_sample(dataset, short_item, target_map)
+    if short_item['selected_positions'] != list(range(len(short_sample['bag']))):
+        raise AssertionError('unaugmented Bag order changed')
+    return {
+        'status': 'PASS',
+        'shared_feature_selection': True,
+        'shared_target_selection': True,
+        'shared_weight_selection': True,
+        'shared_mask_selection': True,
+        'unaugmented_order': True,
+        'smoke_batch_patch_count': sum(len(sample['bag']) for sample in samples),
+    }
+
+
+def train_smoke_arm(name: str, instance_weight: float, initial_state: dict[str, torch.Tensor], samples: list[dict], device: torch.device, seed: int) -> dict:
+    seed_all(seed)
+    model = AuxMIL().to(device)
+    model.load_state_dict(initial_state, strict=True)
+    optimizer = torch.optim.AdamW(model.parameters(), lr=1e-4, weight_decay=1e-4)
+    before = {key: value.detach().cpu().clone() for key, value in model.state_dict().items()}
+    optimizer.zero_grad(set_to_none=True)
+    losses, metadata = train_corrected_aux_loss(model, samples, device, instance_weight)
+    if not torch.isfinite(losses['total']):
+        raise RuntimeError(f'{name}: non-finite loss')
+    losses['total'].backward()
+    grad_finite, grad_norms = finite_gradients(model)
+    if not grad_finite:
+        raise RuntimeError(f'{name}: non-finite gradient')
+    grad_norm = torch.nn.utils.clip_grad_norm_(model.parameters(), 10.0)
+    if not torch.isfinite(grad_norm):
+        raise RuntimeError(f'{name}: non-finite clipped gradient')
+    optimizer.step()
+    change = state_change(before, model)
+    result = {
+        'arm': name,
+        'instance_loss_weight': instance_weight,
+        'batch_size': len(samples),
+        'patch_count': metadata['patch_count'],
+        'positive_bags': sum(int(sample['row']['binary_label']) == 1 for sample in samples),
+        'background_bags': sum(int(sample['row']['binary_label']) == 0 for sample in samples),
+        'weak_wp50_bags': sum(float(sample['row'].get('weight', 1.0)) == WP50_WEAK_SAMPLE_WEIGHT for sample in samples),
+        'bag_logits_shape': list(losses['bag_logits'].shape),
+        'instance_logits_shape': list(losses['instance_logits'].shape),
+        'bag_loss': float(losses['bag'].detach().cpu()),
+        'instance_loss': float(losses['instance'].detach().cpu()),
+        'total_loss': float(losses['total'].detach().cpu()),
+        'gradient_finite': True,
+        'clipped_gradient_norm': float(grad_norm.detach().cpu()),
+        'supervised_instance_bag_count': metadata['supervised_instance_bag_count'],
+        'grad_norms': grad_norms,
+        **change,
+    }
+    if result['bag_logits_shape'] != [len(samples), 2] or result['instance_logits_shape'] != [metadata['patch_count']]:
+        raise RuntimeError(f'{name}: output shape mismatch')
+    if not result['encoder_changed'] or not result['attention_changed'] or not result['classifier_changed']:
+        raise RuntimeError(f'{name}: Bag path did not update')
+    if instance_weight > 0 and not result['instance_head_changed']:
+        raise RuntimeError(f'{name}: instance head did not update')
+    if instance_weight == 0 and result['instance_head_changed']:
+        raise RuntimeError(f'{name}: control instance head unexpectedly updated')
+    del optimizer, model
+    if device.type == 'cuda':
+        torch.cuda.empty_cache()
+    return result
+
+
+def train_run_smoke(dataset: binary.BinaryBagDataset, weak_pool: list[dict], target_map: dict[tuple[str, str], dict], device: torch.device, init_info: dict) -> dict:
+    plan = train_build_epoch_plan(dataset, weak_pool, 42, 1)
+    block = plan['items'][:64]
+    if weak_pool and not any(item['weight'] == WP50_WEAK_SAMPLE_WEIGHT for item in block):
+        for start in range(0, len(plan['items']), 64):
+            candidate = plan['items'][start:start + 64]
+            if len(candidate) == 64 and any(item['weight'] == WP50_WEAK_SAMPLE_WEIGHT for item in candidate):
+                block = candidate
+                break
+    samples = [train_prepare_sample(dataset, item, target_map) for item in block]
+    unit_tests = train_unit_tests()
+    augmentation_tests = train_augmentation_tests(dataset, plan, target_map)
+    initial_state, _ = load_aux_initial_state(42, device)
+    control = train_smoke_arm('BAG_ONLY_CONTROL', 0.0, initial_state, samples, device, 42)
+    treatment = train_smoke_arm('BAG_PLUS_INSTANCE', 0.1, initial_state, samples, device, 42)
+    result = {
+        'status': 'PASS',
+        'device': str(device),
+        'test_used': False,
+        'validation_loaded': False,
+        'sample_seed': 42,
+        'sample_epoch_token': 42001,
+        'same_rows_for_control_and_treatment': True,
+        'sampling_signature': plan['sampling_signature'],
+        'augmentation_signature': plan['augmentation_signature'],
+        'feature_target_selection_shared': True,
+        'initialization': init_info,
+        'unit_tests': unit_tests,
+        'augmentation_tests': augmentation_tests,
+        'arms': [control, treatment],
+        'optimizer': {'name': 'AdamW', 'lr': 1e-4, 'weight_decay': 1e-4, 'gradient_clip': 10.0},
+        'loss': {'bag': 'WP50 weighted CrossEntropy', 'instance': 'per-Bag sum(weight_i*BCE_i)/supervised_patch_count', 'total': 'L_bag + instance_loss_weight * L_instance'},
+    }
+    emit_csv('smoke_sampling.csv', [{
+        'position': item['position'], 'batch_index': item['batch_index'], 'slide_id': item['slide_id'], 'proposal_id': item['proposal_id'],
+        'binary_label': item['binary_label'], 'sampling_weight': item['weight'], 'selected_positions': json.dumps(item['selected_positions']),
+        'selected_patch_indices': json.dumps(item['selected_patch_indices']), 'target_status': target_map[(item['slide_id'], item['proposal_id'])].get('status'),
+    } for item in block])
+    emit_json('smoke_results.json', result)
+    emit_text('smoke_report.md', '\n'.join([
+        '# Stage B — Corrected matched optimizer-step smoke test', '',
+        '- Decision: **PASS**',
+        f"- Same WP50 row and augmentation signatures: `{plan['sampling_signature']}` / `{plan['augmentation_signature']}`.",
+        f"- Batch: **{control['batch_size']} Bags**, **{control['patch_count']} Patch rows**, weak Bags: **{control['weak_wp50_bags']}**.",
+        '- Corrected Instance denominator: supervised Patch count; safe-negative weight 0.25 is not cancelled.',
+        '- Features, targets, weights and masks use the same selected Patch positions.',
+        '- Control instance head stayed unchanged; treatment instance head updated.',
+        '- No checkpoint was written and Validation/Test was not loaded.',
+    ]) + '\n')
+    return result
+
+
+def train_load_validation_context() -> dict:
+    val_slides = binary.load_slides('val')
+    records = binary.load_validation_records(val_slides)
+    feature_cache: dict[str, torch.Tensor] = {}
+    bags = [binary.load_record_bag(record, val_slides, feature_cache) for record in records]
+    meta = {(row['slide_id'], int(row['candidate_id'])): [float(row[key]) for key in ('box_x1', 'box_y1', 'box_x2', 'box_y2')] for row in read_csv(binary.VAL_MANIFEST)}
+    if len(records) != 1964 or len(val_slides) != 57 or sum(len(slide.get('gt', [])) for slide in val_slides.values()) != 549:
+        raise RuntimeError('Validation frozen precondition mismatch')
+    return {'slides': val_slides, 'records': records, 'bags': bags, 'meta': meta, 'feature_cache_slides': len(feature_cache)}
+
+
+def train_load_support_map() -> dict[tuple[str, int], dict]:
+    relation_path = REPO / 'reports/diagnostics/gt_candidate_patch_audit_20261202/gt_candidate_relations.csv'
+    support: dict[tuple[str, int], dict] = {}
+    for row in read_csv(relation_path):
+        if not str(row.get('target_gt_id', '')).strip():
+            continue
+        try:
+            patch_count = float(row.get('target_polygon_patch_count', 0) or 0)
+            union_coverage = float(row.get('target_polygon_union_coverage', 0) or 0)
+        except ValueError:
+            continue
+        if patch_count <= 0 and union_coverage <= 0:
+            continue
+        key = (str(row['slide_id']), int(row['candidate_id']))
+        score = (patch_count, union_coverage, float(row.get('target_max_single_patch_coverage', 0) or 0))
+        previous = support.get(key)
+        if previous is None or score > previous['_score']:
+            support[key] = {'gt_id': str(row['target_gt_id']), 'gt_type': str(row.get('gt_type', '')), 'patch_count': patch_count, 'union_coverage': union_coverage, '_score': score}
+    for row in support.values():
+        row.pop('_score', None)
+    return support
+
+
+def train_build_val_support_bundles(val_context: dict, support_map: dict[tuple[str, int], dict]) -> dict[tuple[str, int], dict]:
+    polygons = {sid: polygons_for_slide(slide) for sid, slide in val_context['slides'].items()}
+    bundles = {}
+    for record in val_context['records']:
+        key = (record['slide_id'], int(record['candidate_id']))
+        support = support_map.get(key)
+        if support is None:
+            continue
+        pseudo = {
+            'slide_id': record['slide_id'],
+            'proposal_id': str(record['candidate_id']),
+            'source': 'validation_geometric_proxy',
+            'binary_label': '1',
+            'gt_id': support['gt_id'],
+            'bag_indices': record['bag_indices'],
+            'bag_size': record['bag_size'],
+        }
+        _, bundle = target_bundle(pseudo, val_context['slides'][record['slide_id']], polygons[record['slide_id']])
+        bundles[key] = bundle
+    return bundles
+
+
+def train_safe_auc(labels: list[int], scores: list[float]) -> tuple[float | None, float | None]:
+    if len(set(labels)) < 2:
+        return None, None
+    from sklearn.metrics import average_precision_score, roc_auc_score
+    return float(roc_auc_score(labels, scores)), float(average_precision_score(labels, scores))
+
+
+def train_evaluate_model(model: AuxMIL, val_context: dict, support_map: dict[tuple[str, int], dict], support_bundles: dict[tuple[str, int], dict], device: torch.device, collect_proxy: bool = False) -> tuple[list[dict], dict]:
+    model.eval()
+    outputs = []
+    attention_rows = []
+    patch_labels: list[int] = []
+    patch_scores: list[float] = []
+    records = val_context['records']
+    bags = val_context['bags']
+    with torch.inference_mode():
+        for start in range(0, len(records), 64):
+            batch_records = records[start:start + 64]
+            batch_bags = bags[start:start + 64]
+            sizes = torch.tensor([len(bag) for bag in batch_bags], dtype=torch.long, device=device)
+            features = torch.cat(batch_bags, dim=0).to(device)
+            bag_ids = torch.repeat_interleave(torch.arange(len(batch_bags), device=device), sizes)
+            result = model.forward_ragged(features, bag_ids, len(batch_bags))
+            probs = result['bag_logits'].softmax(dim=1)[:, 1].cpu().tolist()
+            instance_probs = result['instance_logits'].sigmoid().cpu()
+            attention_logits = result['attention_logits'].cpu()
+            offset = 0
+            for record, probability, size in zip(batch_records, probs, sizes.tolist()):
+                key = (record['slide_id'], int(record['candidate_id']))
+                outputs.append({**record, 'p_tls': float(probability)})
+                if collect_proxy:
+                    local_attention = attention_logits[offset:offset + size].softmax(dim=0).numpy()
+                    local_instance = instance_probs[offset:offset + size].numpy()
+                    support = support_map.get(key)
+                    bundle = support_bundles.get(key)
+                    if bundle is not None and bool(np.asarray(bundle['mask']).any()):
+                        mask = np.asarray(bundle['mask'], dtype=bool)
+                        attention_rows.append({
+                            'slide_id': record['slide_id'],
+                            'candidate_id': int(record['candidate_id']),
+                            'gt_id': support['gt_id'] if support else '',
+                            'p_tls': float(probability),
+                            'support_patch_count': int(mask.sum()),
+                            'attention_mass_tls_support': float(local_attention[mask].sum()),
+                            'attention_mass_footprint_weighted': float((local_attention * np.asarray(bundle['targets'], dtype=np.float32)).sum()),
+                            'geometric_proxy': True,
+                        })
+                        patch_labels.extend([1] * int(mask.sum()))
+                        patch_scores.extend(local_instance[mask].astype(float).tolist())
+                    elif int(record['label']) == 0 and support is None:
+                        # Negative patch labels are only taken from candidates
+                        # without a geometric GT-support relation; this is a
+                        # conservative geometric proxy, not a histological label.
+                        patch_labels.extend([0] * len(local_instance))
+                        patch_scores.extend(local_instance.astype(float).tolist())
+                offset += size
+    if collect_proxy:
+        patch_auroc, patch_auprc = train_safe_auc(patch_labels, patch_scores)
+        proxy = {
+            'patch_proxy_auroc': patch_auroc,
+            'patch_proxy_auprc': patch_auprc,
+            'patch_proxy_positive_count': sum(label == 1 for label in patch_labels),
+            'patch_proxy_negative_count': sum(label == 0 for label in patch_labels),
+            'attention_rows': attention_rows,
+            'attention_mass_mean': float(np.mean([row['attention_mass_tls_support'] for row in attention_rows])) if attention_rows else None,
+            'attention_mass_median': float(np.median([row['attention_mass_tls_support'] for row in attention_rows])) if attention_rows else None,
+        }
+    else:
+        proxy = {'patch_proxy_auroc': None, 'patch_proxy_auprc': None, 'patch_proxy_positive_count': None, 'patch_proxy_negative_count': None, 'attention_rows': []}
+    return outputs, proxy
+
+
+def train_match_gt_keys(kept: list[dict], slides: dict[str, dict]) -> set[tuple[str, str]]:
+    by_slide: dict[str, list[dict]] = defaultdict(list)
+    for row in kept:
+        by_slide[row['slide_id']].append(row)
+    matched = set()
+    for sid, rows in by_slide.items():
+        used: set[int] = set()
+        for row in sorted(rows, key=lambda item: -item['p_tls']):
+            options = [(float(np.linalg.norm(np.asarray(row['center']) - np.asarray(gt['center']))), index) for index, gt in enumerate(slides[sid].get('gt', [])) if index not in used]
+            if options:
+                distance, index = min(options)
+                if distance <= 2.0 * float(slides[sid]['_patch_size']):
+                    used.add(index)
+                    matched.add((sid, str(slides[sid]['gt'][index]['gt_id'])))
+    return matched
+
+
+def train_validation_metrics(predictions: list[dict], val_context: dict) -> dict:
+    slides, meta = val_context['slides'], val_context['meta']
+    fixed_kept = old.dedup(predictions, meta, 'box_nms_050', 0.37)
+    fixed, fixed_per = binary.binary_system_metrics(fixed_kept, slides, 0.0)
+    fixed.update({'workpoint': 'threshold_0.37_box_nms_0.50', 'candidate_count': len(fixed_kept), 'external_threshold': 0.37, 'nms_iou': 0.50})
+    workpoints = old.workpoints(predictions, slides, meta)
+    eligible = [row for row in workpoints if row['dedup'] == 'box_nms_050' and row['recall'] >= 0.70]
+    selected = max(eligible or [row for row in workpoints if row['dedup'] == 'box_nms_050'], key=lambda row: (row['f1'], row['recall']))
+    auroc, auprc = binary.auc_metrics(predictions)
+    matched = train_match_gt_keys(fixed_kept, slides)
+    return {
+        'fixed': {**fixed, 'auroc': auroc, 'auprc': auprc},
+        'fixed_per_wsi': fixed_per,
+        'selection': {**selected, 'auroc': auroc, 'auprc': auprc},
+        'matched_gt_keys_fixed': matched,
+        'fixed_kept': fixed_kept,
+    }
+
+
+def train_load_gt_buckets() -> dict[str, set[tuple[str, str]]]:
+    rows = read_csv(REPO / 'reports/diagnostics/gt_candidate_patch_audit_20261202/fn_audit.csv')
+    buckets: dict[str, set[tuple[str, str]]] = defaultdict(set)
+    for row in rows:
+        key = (str(row['slide_id']), str(row['gt_id']))
+        buckets['all_current_fn'].add(key)
+        buckets[f"failure_{row['failure_category']}"] .add(key)
+        if int(row.get('adequate_support_candidate_count', 0) or 0) > 0:
+            buckets['adequate_support_candidate_83_reference'].add(key)
+    return dict(buckets)
+
+
+def train_write_bucket_recovery(arm: str, epoch: int | str, matched: set[tuple[str, str]], buckets: dict[str, set[tuple[str, str]]], rows: list[dict]) -> None:
+    for bucket, keys in buckets.items():
+        rows.append({'arm': arm, 'epoch': epoch, 'bucket': bucket, 'gt_count': len(keys), 'recovered': len(keys.intersection(matched)), 'recall': len(keys.intersection(matched)) / max(len(keys), 1)})
+
+
+def train_train_epoch(model: AuxMIL, optimizer: torch.optim.Optimizer, samples: list[dict], device: torch.device, instance_weight: float) -> dict:
+    model.train()
+    total_loss = 0.0
+    bag_loss_total = 0.0
+    instance_loss_total = 0.0
+    updates = 0
+    supervised_bags = 0
+    for start in range(0, len(samples), 64):
+        batch = samples[start:start + 64]
+        optimizer.zero_grad(set_to_none=True)
+        losses, metadata = train_corrected_aux_loss(model, batch, device, instance_weight)
+        if not torch.isfinite(losses['total']):
+            raise RuntimeError('non-finite training loss')
+        losses['total'].backward()
+        grad_finite, _ = finite_gradients(model)
+        if not grad_finite:
+            raise RuntimeError('non-finite training gradient')
+        grad_norm = torch.nn.utils.clip_grad_norm_(model.parameters(), 10.0)
+        if not torch.isfinite(grad_norm):
+            raise RuntimeError('non-finite clipped gradient norm')
+        optimizer.step()
+        updates += 1
+        total_loss += float(losses['total'].detach().cpu())
+        bag_loss_total += float(losses['bag'].detach().cpu())
+        instance_loss_total += float(losses['instance'].detach().cpu())
+        supervised_bags += int(metadata['supervised_instance_bag_count'])
+    return {
+        'train_loss': total_loss / max(updates, 1),
+        'train_bag_loss': bag_loss_total / max(updates, 1),
+        'train_instance_loss': instance_loss_total / max(updates, 1),
+        'updates': updates,
+        'supervised_instance_bag_count': supervised_bags,
+    }
+
+
+def train_run_seed42(dataset: binary.BinaryBagDataset, weak_pool: list[dict], target_map: dict[tuple[str, str], dict], init_state: dict[str, torch.Tensor], init_info: dict, device: torch.device, split_info: dict, manifest_info: dict) -> dict:
+    TRAIN_OUT.mkdir(parents=True, exist_ok=True)
+    TRAIN_REPORT.mkdir(parents=True, exist_ok=True)
+    val_context = train_load_validation_context()
+    support_map = train_load_support_map()
+    support_bundles = train_build_val_support_bundles(val_context, support_map)
+    arms = {'BAG_ONLY_CONTROL': 0.0, 'BAG_PLUS_INSTANCE': 0.1}
+    models = {}
+    optimizers = {}
+    for arm in arms:
+        models[arm] = AuxMIL().to(device)
+        models[arm].load_state_dict(init_state, strict=True)
+        optimizers[arm] = torch.optim.AdamW(models[arm].parameters(), lr=1e-4, weight_decay=1e-4)
+        (TRAIN_OUT / arm / 'checkpoints').mkdir(parents=True, exist_ok=True)
+    histories: list[dict] = []
+    best_info = {arm: {'score': -float('inf'), 'epoch': None, 'stale': 0, 'updates': 0} for arm in arms}
+    stop_epoch = None
+    stop_reason = ''
+    signature_rows = []
+    bucket_rows: list[dict] = []
+    contract_tests = train_unit_tests()
+    for epoch in range(1, 7):
+        plan = train_build_epoch_plan(dataset, weak_pool, 42, epoch)
+        train_save_plan(plan)
+        signature_rows.append({'epoch': epoch, 'row_count': len(plan['items']), 'batch_count': max((item['batch_index'] for item in plan['items']), default=-1) + 1, 'sampling_signature': plan['sampling_signature'], 'augmentation_signature': plan['augmentation_signature'], 'weak_bags': plan['weak_bags'], 'arms_share_plan': True})
+        samples = [train_prepare_sample(dataset, item, target_map) for item in plan['items']]
+        if epoch == 1:
+            contract_tests['augmentation'] = train_augmentation_tests(dataset, plan, target_map)
+        for arm, instance_weight in arms.items():
+            seed_all(42 + epoch)
+            train_stats = train_train_epoch(models[arm], optimizers[arm], samples, device, instance_weight)
+            predictions, proxy = train_evaluate_model(models[arm], val_context, support_map, support_bundles, device, collect_proxy=False)
+            metrics = train_validation_metrics(predictions, val_context)
+            selection = metrics['selection']
+            score = float(selection['f1']) if float(selection['recall']) >= 0.70 else float(selection['f1']) - 1.0
+            improved = score > best_info[arm]['score'] + 1e-8
+            if improved:
+                best_info[arm].update({'score': score, 'epoch': epoch, 'stale': 0})
+            else:
+                best_info[arm]['stale'] += 1
+            best_info[arm]['updates'] += train_stats['updates']
+            row = {
+                'arm': arm,
+                'epoch': epoch,
+                'instance_loss_weight': instance_weight,
+                'train_updates_this_epoch': train_stats['updates'],
+                'train_updates_total': best_info[arm]['updates'],
+                'best_epoch_so_far': best_info[arm]['epoch'],
+                'stale': best_info[arm]['stale'],
+                'checkpoint_selected': improved,
+                'train_loss': train_stats['train_loss'],
+                'train_bag_loss': train_stats['train_bag_loss'],
+                'train_instance_loss': train_stats['train_instance_loss'],
+                'selection_threshold': selection['threshold'],
+                'selection_dedup': selection['dedup'],
+                'selection_f1': selection['f1'],
+                'selection_recall': selection['recall'],
+                'selection_precision': selection['precision'],
+                'selection_fp_per_wsi': selection['fp_per_wsi'],
+                'selection_total_count_mae': selection['total_count_mae'],
+                'fixed_threshold_0.37_f1': metrics['fixed']['f1'],
+                'fixed_threshold_0.37_recall': metrics['fixed']['recall'],
+                'fixed_threshold_0.37_precision': metrics['fixed']['precision'],
+                'fixed_threshold_0.37_fp_per_wsi': metrics['fixed']['fp_per_wsi'],
+                'fixed_threshold_0.37_total_count_mae': metrics['fixed']['total_count_mae'],
+                'candidate_auroc': metrics['fixed']['auroc'],
+                'candidate_auprc': metrics['fixed']['auprc'],
+                'supervised_instance_bag_count': train_stats['supervised_instance_bag_count'],
+            }
+            histories.append(row)
+            payload = {'model': models[arm].state_dict(), 'optimizer': optimizers[arm].state_dict(), 'epoch': epoch, 'seed': 42, 'arm': arm, 'history': histories, 'best_info': best_info[arm], 'plan_sampling_signature': plan['sampling_signature'], 'plan_augmentation_signature': plan['augmentation_signature']}
+            torch.save(payload, TRAIN_OUT / arm / 'checkpoints/last.pt')
+            if improved:
+                torch.save(payload, TRAIN_OUT / arm / 'checkpoints/best.pt')
+            train_write_bucket_recovery(arm, epoch, metrics['matched_gt_keys_fixed'], train_load_gt_buckets(), bucket_rows)
+            print(json.dumps({'arm': arm, **row}, ensure_ascii=False), flush=True)
+        if best_info['BAG_ONLY_CONTROL']['stale'] >= 2 and best_info['BAG_PLUS_INSTANCE']['stale'] >= 2:
+            stop_epoch = epoch
+            stop_reason = 'both_arms_patience_2'
+            break
+    if stop_epoch is None:
+        stop_epoch = 6
+        stop_reason = 'max_epochs_6'
+    train_emit_csv('training_history.csv', histories)
+    train_emit_csv('matched_sampling_signatures.csv', signature_rows)
+    train_emit_csv('gt_bucket_recovery_by_epoch.csv', bucket_rows)
+    final_predictions: list[dict] = []
+    comparison: list[dict] = []
+    fixed_rows: list[dict] = []
+    final_bucket_rows: list[dict] = []
+    attention_rows: list[dict] = []
+    buckets = train_load_gt_buckets()
+    for arm in arms:
+        best_path = TRAIN_OUT / arm / 'checkpoints/best.pt'
+        checkpoint = torch.load(best_path, map_location='cpu', weights_only=False)
+        model = AuxMIL().to(device)
+        model.load_state_dict(checkpoint['model'], strict=True)
+        predictions, proxy = train_evaluate_model(model, val_context, support_map, support_bundles, device, collect_proxy=True)
+        metrics = train_validation_metrics(predictions, val_context)
+        for prediction in predictions:
+            final_predictions.append({
+                'arm': arm,
+                'best_epoch': checkpoint['epoch'],
+                'slide_id': prediction['slide_id'],
+                'candidate_id': prediction['candidate_id'],
+                'label': prediction['label'],
+                'p_tls': prediction['p_tls'],
+                'native_score': prediction['native_score'],
+                'center': json.dumps(prediction['center']),
+            })
+        fixed_rows.append({'arm': arm, 'checkpoint_epoch': checkpoint['epoch'], **metrics['fixed']})
+        comparison.append({
+            'arm': arm,
+            'best_epoch': checkpoint['epoch'],
+            'stop_epoch': stop_epoch,
+            'stop_reason': stop_reason,
+            'optimizer_updates': best_info[arm]['updates'],
+            'candidate_auroc': metrics['fixed']['auroc'],
+            'candidate_auprc': metrics['fixed']['auprc'],
+            'fixed_threshold': 0.37,
+            'fixed_nms_iou': 0.50,
+            'tp': metrics['fixed']['tp'],
+            'fp': metrics['fixed']['fp'],
+            'fn': metrics['fixed']['fn'],
+            'recall': metrics['fixed']['recall'],
+            'precision': metrics['fixed']['precision'],
+            'f1': metrics['fixed']['f1'],
+            'fp_per_wsi': metrics['fixed']['fp_per_wsi'],
+            'total_count_mae': metrics['fixed']['total_count_mae'],
+            'selection_threshold': metrics['selection']['threshold'],
+            'selection_f1': metrics['selection']['f1'],
+            'selection_recall': metrics['selection']['recall'],
+            'selection_precision': metrics['selection']['precision'],
+            'patch_proxy_auroc': proxy['patch_proxy_auroc'],
+            'patch_proxy_auprc': proxy['patch_proxy_auprc'],
+            'patch_proxy_positive_count': proxy['patch_proxy_positive_count'],
+            'patch_proxy_negative_count': proxy['patch_proxy_negative_count'],
+            'attention_mass_mean': proxy['attention_mass_mean'],
+            'attention_mass_median': proxy['attention_mass_median'],
+        })
+        train_write_bucket_recovery(arm, 'best', metrics['matched_gt_keys_fixed'], buckets, final_bucket_rows)
+        attention_rows.extend([{**row, 'arm': arm, 'best_epoch': checkpoint['epoch']} for row in proxy['attention_rows']])
+        del model
+        if device.type == 'cuda':
+            torch.cuda.empty_cache()
+    train_emit_csv('validation_predictions.csv', final_predictions)
+    train_emit_csv('experiment_comparison.csv', comparison)
+    train_emit_csv('fixed_workpoint_comparison.csv', fixed_rows)
+    train_emit_csv('gt_bucket_recovery.csv', final_bucket_rows)
+    train_emit_csv('attention_diagnostics.csv', attention_rows)
+    model_index = {'seed': 42, 'stop_epoch': stop_epoch, 'stop_reason': stop_reason, 'arms': {arm: {'best_checkpoint_hpc': str(TRAIN_OUT / arm / 'checkpoints/best.pt'), 'last_checkpoint_hpc': str(TRAIN_OUT / arm / 'checkpoints/last.pt'), 'best_epoch': best_info[arm]['epoch'], 'optimizer_updates': best_info[arm]['updates'], 'best_checkpoint_sha256': sha256(TRAIN_OUT / arm / 'checkpoints/best.pt'), 'last_checkpoint_sha256': sha256(TRAIN_OUT / arm / 'checkpoints/last.pt')} for arm in arms}, 'checkpoints_not_published_to_public_git': True}
+    train_emit_json('model_index.json', model_index)
+    train_emit_json('provenance.json', {
+        'experiment': 'tls_instance_bag_aux_20261203_seed42',
+        'branch': 'experiments/tls-instance-bag-aux-20261203',
+        'base_preflight_commit': 'b65b7ee277d1b92872ddc3bd48878de25bebf388',
+        'seed': 42,
+        'arms': list(arms),
+        'test_used': False,
+        'validation_used_for_gradient': False,
+        'fcos_retrained': False,
+        'feature_extracted': False,
+        'stage_a_warning_uncovered_train_gt': 228,
+        'region_checkpoint_sha256': sha256(REGION_CKPT),
+        'binary_manifest_sha256': sha256(BINARY_MANIFEST),
+        'weak_manifest_sha256': sha256(WEAK_MANIFEST),
+        'split_manifest_sha256': sha256(SPLIT_MANIFEST),
+        'source_script_sha256': sha256(Path(__file__)),
+        'validation_precondition': {'wsi': 57, 'gt': 549, 'candidates': 1964, 'threshold': 0.37, 'box_nms_iou': 0.50, 'center_match_radius': '2*patch_size'},
+        'synchronized_plan': True,
+        'synchronized_early_stopping': True,
+    })
+    train_emit_json('training_config.json', {
+        'architecture': 'AuxMIL(TLSCandidateMIL binary + Linear(256,1) instance_head)',
+        'input_dim': 1536, 'hidden_dim': 256, 'attention_dim': 128, 'num_classes': 2, 'dropout': 0.10,
+        'arms': {'BAG_ONLY_CONTROL': {'instance_loss_weight': 0.0}, 'BAG_PLUS_INSTANCE': {'instance_loss_weight': 0.1}},
+        'optimizer': {'name': 'AdamW', 'lr': 1e-4, 'weight_decay': 1e-4, 'batch_size': 64, 'gradient_clip': 10.0},
+        'epochs': 6, 'patience': 2, 'seed': 42, 'sampling': 'historical WP50 sampler; same epoch plan and same augmentation positions for both arms',
+        'augmentation': 'if Bag size >=16 keep round(0.90*K), min 4; selected positions applied to Feature/target/weight/mask together',
+        'validation': {'wsi': 57, 'gt': 549, 'candidates': 1964, 'threshold': 0.37, 'box_nms_iou': 0.50},
+        'secondary_oversampling': False, 'test_used': False,
+    })
+    report_lines = [
+        '# TLS Instance + Candidate Bag Joint Supervision — Seed 42', '',
+        '## Decision', '',
+        '**Seed 42 completed for both matched arms. Seed 43/44 and ensemble were not started.**', '',
+        f'- Synchronized stop: epoch **{stop_epoch}**, reason: `{stop_reason}`.',
+        f'- Both arms used identical epoch sampling and augmentation plans; total optimizer updates are recorded in `experiment_comparison.csv`.',
+        '', '## Fixed Validation workpoint', '',
+        '- 57 WSI / 549 GT / 1964 real FCOS candidate Bags.',
+        '- Probability threshold 0.37, Box NMS IoU 0.50, greedy center matching <= 2*patch_size.',
+        '', '## Results', '',
+        '| Arm | Best epoch | TP | FP | FN | Recall | Precision | F1 | FP/WSI | Count MAE |',
+        '|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|',
+    ]
+    for row in comparison:
+        report_lines.append(f"| {row['arm']} | {row['best_epoch']} | {row['tp']} | {row['fp']} | {row['fn']} | {row['recall']:.4f} | {row['precision']:.4f} | {row['f1']:.4f} | {row['fp_per_wsi']:.2f} | {row['total_count_mae']:.4f} |")
+    report_lines += [
+        '', '## Diagnostics', '',
+        '- `gt_bucket_recovery.csv` reports recovery of the historical 77 geometry-adequate FN bucket and the 83 adequate-support reference bucket.',
+        '- Patch AUROC/AUPRC are explicitly geometric-proxy metrics, not histological instance labels.',
+        '- `attention_diagnostics.csv` reports attention mass on Polygon-supporting patches.',
+        '- The 228 Train-GT coverage warning from Stage A remains unchanged; no Validation FN/FP was used for training.',
+        '- Checkpoints remain on HPC and are indexed by hash in `model_index.json`; they are not published to public GitHub.',
+    ]
+    train_emit_text('final_report.md', '\n'.join(report_lines) + '\n')
+    return {'status': 'COMPLETED_SEED42', 'stop_epoch': stop_epoch, 'stop_reason': stop_reason, 'comparison': comparison, 'model_index': model_index}
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument('--stage', choices=['audit', 'smoke', 'all'], default='all')
+    parser.add_argument('--stage', choices=['audit', 'smoke', 'all', 'train_seed42'], default='all')
     parser.add_argument('--device', default='cuda:6')
     args = parser.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
@@ -781,29 +1514,31 @@ def main() -> None:
     init_state, init_info = load_aux_initial_state(42, device)
     emit_json('training_config.json', {
         'architecture': 'AuxMIL(TLSCandidateMIL binary + Linear(256,1) instance_head)',
-        'input_dim': 1536,
-        'hidden_dim': 256,
-        'attention_dim': 128,
-        'num_classes': 2,
-        'dropout': 0.10,
+        'input_dim': 1536, 'hidden_dim': 256, 'attention_dim': 128, 'num_classes': 2, 'dropout': 0.10,
         'arms': {'BAG_ONLY_CONTROL': {'instance_loss_weight': 0.0}, 'BAG_PLUS_INSTANCE': {'instance_loss_weight': 0.1}},
         'optimizer': {'name': 'AdamW', 'lr': 1e-4, 'weight_decay': 1e-4, 'gradient_clip': 10.0},
         'sampling': {'base': 'B6_wsi_balanced', 'weak_pool': 'conservative_weak real_fcos_proposal', 'replacement_probability': 0.20, 'weak_sample_weight': 0.50, 'secondary_oversampling': False},
-        'smoke': {'batch_size': 64, 'seed': 42, 'optimizer_steps_per_arm': 1, 'full_training_started': False},
-        'test_used': False,
-        'validation_loaded': False,
+        'smoke': {'batch_size': 64, 'seed': 42, 'optimizer_steps_per_arm': 1, 'full_training_started': args.stage == 'train_seed42'},
+        'test_used': False, 'validation_loaded': False,
     })
     emit_json('provenance.json', provenance(init_info, split_info, manifest_info))
-    if args.stage in {'smoke', 'all'}:
-        smoke_result = run_smoke(binary.BinaryBagDataset(BINARY_MANIFEST, train_slides), weak_pool, audit_rows, target_map, device, init_info)
+    if args.stage in {'smoke', 'all', 'train_seed42'}:
+        smoke_result = train_run_smoke(binary.BinaryBagDataset(BINARY_MANIFEST, train_slides), weak_pool, target_map, device, init_info)
     else:
         smoke_result = {'status': 'NOT_RUN'}
     stage_a_ok = summary['status'] in {'PASS', 'PASS_WITH_WARNINGS'}
     stage_b_ok = smoke_result.get('status', 'PASS') == 'PASS'
     overall = 'PASS' if summary['status'] == 'PASS' and stage_b_ok else ('PASS_WITH_WARNINGS' if stage_a_ok and stage_b_ok else 'FAIL')
-    final = {'stage_a_status': summary['status'], 'stage_b_status': smoke_result.get('status'), 'overall_status': overall, 'stage_a_summary': summary, 'stage_b_summary': smoke_result, 'test_used': False, 'validation_loaded': False}
-    emit_json('preflight_summary.json', final)
-    print(json.dumps({'status': final['overall_status'], 'stage_a': summary['status'], 'stage_b': smoke_result.get('status'), 'train_bags': manifest_info['binary_training_rows'], 'weak_pool': manifest_info['wp50_weak_pool_rows'], 'test_used': False}, ensure_ascii=False), flush=True)
+    preflight = {'stage_a_status': summary['status'], 'stage_b_status': smoke_result.get('status'), 'overall_status': overall, 'stage_a_summary': summary, 'stage_b_summary': smoke_result, 'test_used': False, 'validation_loaded': False}
+    emit_json('preflight_summary.json', preflight)
+    if args.stage == 'train_seed42':
+        if not stage_a_ok or not stage_b_ok:
+            raise RuntimeError(f'preflight gate failed: {preflight}')
+        dataset = binary.BinaryBagDataset(BINARY_MANIFEST, train_slides)
+        result = train_run_seed42(dataset, weak_pool, target_map, init_state, init_info, device, split_info, manifest_info)
+        print(json.dumps(result, ensure_ascii=False, default=str), flush=True)
+    else:
+        print(json.dumps({'status': overall, 'stage_a': summary['status'], 'stage_b': smoke_result.get('status'), 'train_bags': manifest_info['binary_training_rows'], 'weak_pool': manifest_info['wp50_weak_pool_rows'], 'test_used': False}, ensure_ascii=False), flush=True)
 
 
 if __name__ == '__main__':

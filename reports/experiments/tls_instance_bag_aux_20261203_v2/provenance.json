@@ -1,0 +1,70 @@
+{
+  "experiment": "tls_instance_bag_aux_20261203",
+  "base_commit": "76a6a252d899d73f988412f5784887d7d7e78fbc",
+  "branch_expected": "experiments/tls-instance-bag-aux-20261203",
+  "test_used": false,
+  "validation_loaded": false,
+  "feature_extraction": false,
+  "model_training": false,
+  "optimizer_step": true,
+  "stage_scope": [
+    "Stage A Train-only target audit",
+    "Stage B matched one-step smoke"
+  ],
+  "source_sha256": {
+    "source_script": "d4f68cab9dcfc638b97db54f515f1ca20661bb9d35df123d8903dfb1b5185f58",
+    "binary_gated_abmil_source": "445a69baed10b9732667a0e162923cd8157da7fdd1921f4b1a6fbbbb42dddb7f",
+    "tls_iteration_source": "9da7a8b9afec3280f64f0e5d4d42ff78ba9ff2ce1a011d239b19e2b8840a0454",
+    "binary_manifest": "1d8d4721ada104510c991c1e28a36c11e10969cdde5b7abd1bf16e6d18d60a5d",
+    "weak_manifest": "9b76fedd998290cb79e9a57b660c6aa3e8bb67834ba8261ef6cb504e0d3779ac",
+    "split_manifest": "25891edd29d103965a857b413b1cd4e81a1f085ac4db1e4d8ff9af8b83d8774e",
+    "region_checkpoint": "66aefc2e427ce627ff19cbd885a1948b7b8f6d2efb6509112acb91a2f45398c8"
+  },
+  "device_scope": "requested device is checked; no silent CPU fallback for cuda specs",
+  "manifest_info": {
+    "binary_manifest_rows_all": 6769,
+    "binary_training_rows": 5632,
+    "binary_training_positive_rows": 3019,
+    "binary_training_background_rows": 2613,
+    "binary_unique_positive_gt": 1601,
+    "weak_manifest_rows_all": 813,
+    "wp50_weak_pool_rows": 395,
+    "wp50_weak_pool_unique_gt": 323,
+    "weak_gt_derived_rows_not_used_in_wp50_pool": 358,
+    "weak_pool_status": "conservative_weak real_fcos_proposal only"
+  },
+  "split_info": {
+    "checks": {
+      "train_manifest_rows": 195,
+      "val_manifest_rows": 57,
+      "train_cache_rows": 195,
+      "train_cache_matches_split": true,
+      "train_val_slide_disjoint": true,
+      "train_val_case_disjoint": true,
+      "train_val_patient_disjoint": true,
+      "test_rows_not_loaded": true,
+      "test_labels_used": false,
+      "test_feature_or_gt_loaded": false
+    },
+    "train_cases": 108,
+    "val_cases": 33,
+    "train_patients": 108,
+    "val_patients": 33,
+    "test_rows_present_in_metadata_only": 29
+  },
+  "initialization_info": {
+    "region_checkpoint": "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/region_augmented_gated_abmil_training_20261130/checkpoints/best.pt",
+    "region_checkpoint_sha256": "66aefc2e427ce627ff19cbd885a1948b7b8f6d2efb6509112acb91a2f45398c8",
+    "encoder_attention_restored_strictly_by_key_and_shape": true,
+    "binary_classifier_initialization": "seeded fresh 2-class classifier; Region checkpoint classifier is 3-class and intentionally not transplanted",
+    "instance_head_initialization": "seeded fresh Linear(256,1)",
+    "seed": 42
+  },
+  "target_rules": {
+    "coverage_threshold": 0.25,
+    "ambiguity_ratio": 0.5,
+    "safe_background_weight": 0.25,
+    "wp50_sample_weight": 0.5,
+    "coordinate_rule": "H5 upper-left Level-0 coordinates + patch_size*downsample physical extent"
+  }
+}
