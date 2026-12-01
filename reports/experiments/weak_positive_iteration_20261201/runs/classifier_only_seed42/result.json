@@ -1,0 +1,21 @@
+{
+  "method": "classifier_only",
+  "seed": 42,
+  "epoch": 2,
+  "loss": 0.2189091446995735,
+  "threshold": 0.25,
+  "gt_total": 549,
+  "pred_total": 963,
+  "tp": 403,
+  "fp": 560,
+  "fn": 146,
+  "precision": 0.4184839044652129,
+  "recall": 0.7340619307832422,
+  "f1": 0.533068783068783,
+  "fp_per_wsi": 9.824561403508772,
+  "total_count_mae": 8.385964912280702,
+  "dedup": "box_nms_050",
+  "auroc": 0.7721129003428608,
+  "auprc": 0.6548690076017045,
+  "checkpoint": "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/weak_positive_iteration_20261201/classifier_only/seed_42/best.pt"
+}

@@ -1,0 +1,27 @@
+{
+  "train_only": true,
+  "test_used": false,
+  "main_quality": "conservative",
+  "min_max_patch_fraction": 0.25,
+  "min_union_polygon_coverage": 0.25,
+  "dominance_max_other_over_target": 0.5,
+  "main_source": "real_fcos_proposal",
+  "strong_unchanged": true,
+  "selected_rows": 395,
+  "selected_gt": 323,
+  "feasible": true,
+  "reason_counts": {
+    "historical_strong": 3019,
+    "multi_gt_ambiguous": 412,
+    "conservative_weak": 767,
+    "moderate_weak": 64,
+    "insufficient_footprint_evidence": 52,
+    "no_valid_polygon_support": 2701,
+    "strong_support_outside_current_manifest": 1041,
+    "uncertain": 694,
+    "conflicts_with_existing_background": 87,
+    "same_bag_as_strong": 7
+  },
+  "manifest_sha256": "1d8d4721ada104510c991c1e28a36c11e10969cdde5b7abd1bf16e6d18d60a5d",
+  "shapely": "2.1.2"
+}

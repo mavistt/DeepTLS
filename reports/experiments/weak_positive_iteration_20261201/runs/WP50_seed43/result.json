@@ -1,0 +1,23 @@
+{
+  "method": "WP50",
+  "seed": 43,
+  "epoch": 1,
+  "loss": 0.4945472739636898,
+  "threshold": 0.25,
+  "gt_total": 549,
+  "pred_total": 913,
+  "tp": 391,
+  "fp": 522,
+  "fn": 158,
+  "precision": 0.42825848849945236,
+  "recall": 0.7122040072859745,
+  "f1": 0.5348837209302326,
+  "fp_per_wsi": 9.157894736842104,
+  "total_count_mae": 7.684210526315789,
+  "dedup": "box_nms_050",
+  "auroc": 0.7680884830167422,
+  "auprc": 0.6541202292209273,
+  "positive_weight_counts": "{\"1.0\": 1576, \"0.5\": 216}",
+  "checkpoint": "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/weak_positive_iteration_20261201/WP50/seed_43/best.pt",
+  "training_seconds": 10.368503078818321
+}

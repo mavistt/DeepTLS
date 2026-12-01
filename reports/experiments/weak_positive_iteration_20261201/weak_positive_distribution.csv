@@ -1,0 +1,7 @@
+patch_coverage_threshold,union_polygon_threshold,source,rows,unique_gt,wsi,median_bag_size,mean_union_coverage
+0.1,0.1,real_fcos_proposal,455,366,124,31.0,0.7760450073213623
+0.1,0.1,gt_derived_proposal,358,358,110,20.0,0.9626489602951817
+0.25,0.25,real_fcos_proposal,395,323,114,28.0,0.8695103727770656
+0.25,0.25,gt_derived_proposal,354,354,110,20.0,0.9692768094863796
+0.5,0.5,real_fcos_proposal,327,277,107,25.0,0.9476555201418794
+0.5,0.5,gt_derived_proposal,321,321,107,20.0,0.9837680828526515

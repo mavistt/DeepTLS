@@ -1,0 +1,23 @@
+{
+  "recovered_gt": 11,
+  "lost_gt": 8,
+  "paired_wsi_bootstrap_delta_ci95": {
+    "recall": [
+      -0.011667740046838345,
+      0.022588198128722294
+    ],
+    "precision": [
+      0.005651644817598745,
+      0.03215571996997811
+    ],
+    "f1": [
+      0.004563359795929034,
+      0.028364202128848097
+    ],
+    "count_mae": [
+      -1.1228070175438596,
+      0.05263157894736816
+    ]
+  },
+  "validation_selection_caveat": "same Validation used for checkpoint/threshold selection; bootstrap is descriptive, not independent confirmation"
+}

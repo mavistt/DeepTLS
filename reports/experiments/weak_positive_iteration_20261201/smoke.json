@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "loss": 0.6113654971122742,
+  "shape": [
+    64,
+    2
+  ],
+  "weighted_loss": true,
+  "weak_in_smoke": 1
+}

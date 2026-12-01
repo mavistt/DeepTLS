@@ -1,0 +1,13 @@
+{
+  "device": "cuda:6",
+  "test_used": false,
+  "manifest_sha256": "1d8d4721ada104510c991c1e28a36c11e10969cdde5b7abd1bf16e6d18d60a5d",
+  "validation_sha256": "633b2ad396ab71620216f1d8cfad8c9f787059e63d3c2fecbfbffe22fc67952d",
+  "init_sha256": "66aefc2e427ce627ff19cbd885a1948b7b8f6d2efb6509112acb91a2f45398c8",
+  "b6_hashes": {
+    "42": "82235cf9a7fd36a01a301d563bd1a4576937f6fdcfdc3167f9809348af0d6778",
+    "43": "786e194dcad1db8730790d06515832cfd746b177265fece0e2a5d71682d5514e",
+    "44": "85d1fd7dfbd4ef4b214c18f8f598e5c38dc1a0ce8dbdd288d040de4a6704e2f5"
+  },
+  "source_sha256": "016aa21cca9ea9cb470b768d47efca0e3eab6f96bb38d9cf29fb618ea51acd34"
+}

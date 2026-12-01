@@ -1,0 +1,9 @@
+baseline_status,wp50_status,count
+TP,TP,379
+binary_rejection,binary_rejection,86
+proposal_miss,proposal_miss,54
+binary_rejection,TP,9
+dedup_or_matching_loss,dedup_or_matching_loss,10
+TP,binary_rejection,8
+dedup_or_matching_loss,TP,2
+dedup_or_matching_loss,binary_rejection,1

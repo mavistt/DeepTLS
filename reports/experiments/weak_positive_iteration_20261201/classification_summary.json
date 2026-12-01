@@ -1,0 +1,23 @@
+{
+  "original_73_rejected": {
+    "n": 73,
+    "margin_mean": -1.7892254942084012,
+    "p_tls_mean": 0.20891745827696606,
+    "within_margin_1": 22,
+    "b6_p_ge_037": 13
+  },
+  "reliable_positive": {
+    "n": 714,
+    "margin_mean": 1.9751112828819024,
+    "p_tls_mean": 0.779124349831957,
+    "within_margin_1": 138,
+    "b6_p_ge_037": 637
+  },
+  "geometric_background": {
+    "n": 906,
+    "margin_mean": -1.5693025239075125,
+    "p_tls_mean": 0.31771463512828935,
+    "within_margin_1": 275,
+    "b6_p_ge_037": 349
+  }
+}
