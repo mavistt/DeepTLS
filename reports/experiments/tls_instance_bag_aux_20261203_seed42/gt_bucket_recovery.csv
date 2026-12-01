@@ -1,0 +1,13 @@
+arm,epoch,bucket,gt_count,recovered,recall
+BAG_ONLY_CONTROL,best,all_current_fn,159,9,0.05660377358490566
+BAG_ONLY_CONTROL,best,failure_C_adequate_geometry_but_mil_rejects,77,9,0.11688311688311688
+BAG_ONLY_CONTROL,best,adequate_support_candidate_83_reference,83,9,0.10843373493975904
+BAG_ONLY_CONTROL,best,failure_A_no_usable_fcos_candidate,35,0,0.0
+BAG_ONLY_CONTROL,best,failure_B_candidate_exists_insufficient_spatial_or_polygon_support,37,0,0.0
+BAG_ONLY_CONTROL,best,failure_D_mil_accepts_but_nms_or_matching_removes,10,0,0.0
+BAG_PLUS_INSTANCE,best,all_current_fn,159,9,0.05660377358490566
+BAG_PLUS_INSTANCE,best,failure_C_adequate_geometry_but_mil_rejects,77,9,0.11688311688311688
+BAG_PLUS_INSTANCE,best,adequate_support_candidate_83_reference,83,9,0.10843373493975904
+BAG_PLUS_INSTANCE,best,failure_A_no_usable_fcos_candidate,35,0,0.0
+BAG_PLUS_INSTANCE,best,failure_B_candidate_exists_insufficient_spatial_or_polygon_support,37,0,0.0
+BAG_PLUS_INSTANCE,best,failure_D_mil_accepts_but_nms_or_matching_removes,10,0,0.0

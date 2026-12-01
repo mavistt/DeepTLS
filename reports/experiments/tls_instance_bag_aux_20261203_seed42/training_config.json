@@ -1,0 +1,37 @@
+{
+  "architecture": "AuxMIL(TLSCandidateMIL binary + Linear(256,1) instance_head)",
+  "input_dim": 1536,
+  "hidden_dim": 256,
+  "attention_dim": 128,
+  "num_classes": 2,
+  "dropout": 0.1,
+  "arms": {
+    "BAG_ONLY_CONTROL": {
+      "instance_loss_weight": 0.0
+    },
+    "BAG_PLUS_INSTANCE": {
+      "instance_loss_weight": 0.1
+    }
+  },
+  "optimizer": {
+    "name": "AdamW",
+    "lr": 0.0001,
+    "weight_decay": 0.0001,
+    "batch_size": 64,
+    "gradient_clip": 10.0
+  },
+  "epochs": 6,
+  "patience": 2,
+  "seed": 42,
+  "sampling": "historical WP50 sampler; same epoch plan and same augmentation positions for both arms",
+  "augmentation": "if Bag size >=16 keep round(0.90*K), min 4; selected positions applied to Feature/target/weight/mask together",
+  "validation": {
+    "wsi": 57,
+    "gt": 549,
+    "candidates": 1964,
+    "threshold": 0.37,
+    "box_nms_iou": 0.5
+  },
+  "secondary_oversampling": false,
+  "test_used": false
+}

@@ -1,0 +1,30 @@
+{
+  "experiment": "tls_instance_bag_aux_20261203_seed42",
+  "branch": "experiments/tls-instance-bag-aux-20261203",
+  "base_preflight_commit": "b65b7ee277d1b92872ddc3bd48878de25bebf388",
+  "seed": 42,
+  "arms": [
+    "BAG_ONLY_CONTROL",
+    "BAG_PLUS_INSTANCE"
+  ],
+  "test_used": false,
+  "validation_used_for_gradient": false,
+  "fcos_retrained": false,
+  "feature_extracted": false,
+  "stage_a_warning_uncovered_train_gt": 228,
+  "region_checkpoint_sha256": "66aefc2e427ce627ff19cbd885a1948b7b8f6d2efb6509112acb91a2f45398c8",
+  "binary_manifest_sha256": "1d8d4721ada104510c991c1e28a36c11e10969cdde5b7abd1bf16e6d18d60a5d",
+  "weak_manifest_sha256": "9b76fedd998290cb79e9a57b660c6aa3e8bb67834ba8261ef6cb504e0d3779ac",
+  "split_manifest_sha256": "25891edd29d103965a857b413b1cd4e81a1f085ac4db1e4d8ff9af8b83d8774e",
+  "source_script_sha256": "d4f68cab9dcfc638b97db54f515f1ca20661bb9d35df123d8903dfb1b5185f58",
+  "validation_precondition": {
+    "wsi": 57,
+    "gt": 549,
+    "candidates": 1964,
+    "threshold": 0.37,
+    "box_nms_iou": 0.5,
+    "center_match_radius": "2*patch_size"
+  },
+  "synchronized_plan": true,
+  "synchronized_early_stopping": true
+}

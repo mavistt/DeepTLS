@@ -30,7 +30,7 @@
     "batch_size": 64,
     "seed": 42,
     "optimizer_steps_per_arm": 1,
-    "full_training_started": false
+    "full_training_started": true
   },
   "test_used": false,
   "validation_loaded": false

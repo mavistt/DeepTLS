@@ -1,0 +1,24 @@
+{
+  "seed": 42,
+  "stop_epoch": 6,
+  "stop_reason": "both_arms_patience_2",
+  "arms": {
+    "BAG_ONLY_CONTROL": {
+      "best_checkpoint_hpc": "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/tls_instance_bag_aux_20261203_seed42/BAG_ONLY_CONTROL/checkpoints/best.pt",
+      "last_checkpoint_hpc": "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/tls_instance_bag_aux_20261203_seed42/BAG_ONLY_CONTROL/checkpoints/last.pt",
+      "best_epoch": 4,
+      "optimizer_updates": 336,
+      "best_checkpoint_sha256": "0b2cc06641d8d8f504a53e23223cf8bab3ffa8f1d6a59b5471360dd88b6ff648",
+      "last_checkpoint_sha256": "01b3872c371d38d0239513961cd1101cf55777c3f181733f0f0d8af1fd74f31f"
+    },
+    "BAG_PLUS_INSTANCE": {
+      "best_checkpoint_hpc": "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/tls_instance_bag_aux_20261203_seed42/BAG_PLUS_INSTANCE/checkpoints/best.pt",
+      "last_checkpoint_hpc": "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/tls_instance_bag_aux_20261203_seed42/BAG_PLUS_INSTANCE/checkpoints/last.pt",
+      "best_epoch": 4,
+      "optimizer_updates": 336,
+      "best_checkpoint_sha256": "356fe06332b50463072de93e278037c1142f1efeeb8a226807682caf92c4690d",
+      "last_checkpoint_sha256": "66de0cdbff045e286725d683b80d9b085be4c0e4d2ad9865285251f4ce6091b8"
+    }
+  },
+  "checkpoints_not_published_to_public_git": true
+}
