@@ -1,0 +1,123 @@
+{
+  "status": "PASS",
+  "device": "cuda:6",
+  "test_used": false,
+  "validation_loaded": false,
+  "sample_seed": 42,
+  "sample_epoch_token": 42001,
+  "sample_signature": "bf31179a25d0dab3a924ee238eb8885f1a225f61907c6434fbee90fe669a5c61",
+  "same_rows_for_control_and_treatment": true,
+  "feature_cache_slides_loaded": 53,
+  "feature_cache_load_policy": "BinaryBagDataset cache; one Feature tensor per Train WSI in this process",
+  "initialization": {
+    "region_checkpoint": "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/region_augmented_gated_abmil_training_20261130/checkpoints/best.pt",
+    "region_checkpoint_sha256": "66aefc2e427ce627ff19cbd885a1948b7b8f6d2efb6509112acb91a2f45398c8",
+    "encoder_attention_restored_strictly_by_key_and_shape": true,
+    "binary_classifier_initialization": "seeded fresh 2-class classifier; Region checkpoint classifier is 3-class and intentionally not transplanted",
+    "instance_head_initialization": "seeded fresh Linear(256,1)",
+    "seed": 42
+  },
+  "arms": [
+    {
+      "arm": "BAG_ONLY_CONTROL",
+      "instance_loss_weight": 0.0,
+      "batch_size": 64,
+      "patch_count": 3127,
+      "positive_bags": 32,
+      "background_bags": 32,
+      "weak_wp50_bags": 1,
+      "bag_logits_shape": [
+        64,
+        2
+      ],
+      "instance_logits_shape": [
+        3127
+      ],
+      "bag_loss": 0.6174033880233765,
+      "instance_loss": 0.7382856011390686,
+      "total_loss": 0.6174033880233765,
+      "loss_finite": true,
+      "gradient_finite": true,
+      "clipped_gradient_norm": 2.662905693054199,
+      "supervised_instance_bag_count": 60,
+      "grad_norms": {
+        "base.encoder.0.weight": 1.7662771940231323,
+        "base.encoder.0.bias": 0.04024925455451012,
+        "base.attention.value.0.weight": 0.2570618987083435,
+        "base.attention.value.0.bias": 0.009538901038467884,
+        "base.attention.gate.0.weight": 0.04855873063206673,
+        "base.attention.gate.0.bias": 0.0024823490530252457,
+        "base.attention.score.weight": 0.16372811794281006,
+        "base.attention.score.bias": 9.313225746154785e-10,
+        "base.classifier.weight": 1.968325138092041,
+        "base.classifier.bias": 0.008075263351202011,
+        "instance_head.weight": 0.0,
+        "instance_head.bias": 0.0
+      },
+      "encoder_delta_l1": 39.34505916014314,
+      "attention_delta_l1": 6.588110095821321,
+      "classifier_delta_l1": 0.05140037648379803,
+      "instance_head_delta_l1": 0.0,
+      "encoder_changed": true,
+      "attention_changed": true,
+      "classifier_changed": true,
+      "instance_head_changed": false
+    },
+    {
+      "arm": "BAG_PLUS_INSTANCE",
+      "instance_loss_weight": 0.1,
+      "batch_size": 64,
+      "patch_count": 3127,
+      "positive_bags": 32,
+      "background_bags": 32,
+      "weak_wp50_bags": 1,
+      "bag_logits_shape": [
+        64,
+        2
+      ],
+      "instance_logits_shape": [
+        3127
+      ],
+      "bag_loss": 0.6174033880233765,
+      "instance_loss": 0.7382856011390686,
+      "total_loss": 0.6912319660186768,
+      "loss_finite": true,
+      "gradient_finite": true,
+      "clipped_gradient_norm": 2.687086582183838,
+      "supervised_instance_bag_count": 60,
+      "grad_norms": {
+        "base.encoder.0.weight": 1.771852731704712,
+        "base.encoder.0.bias": 0.04149087518453598,
+        "base.attention.value.0.weight": 0.2570618987083435,
+        "base.attention.value.0.bias": 0.009538901038467884,
+        "base.attention.gate.0.weight": 0.04855872690677643,
+        "base.attention.gate.0.bias": 0.002482348820194602,
+        "base.attention.score.weight": 0.16372811794281006,
+        "base.attention.score.bias": 3.725290298461914e-09,
+        "base.classifier.weight": 1.968325138092041,
+        "base.classifier.bias": 0.008075272664427757,
+        "instance_head.weight": 0.33025693893432617,
+        "instance_head.bias": 0.02167758159339428
+      },
+      "encoder_delta_l1": 39.34520962834358,
+      "attention_delta_l1": 6.588128716684878,
+      "classifier_delta_l1": 0.05140037648379803,
+      "instance_head_delta_l1": 0.025699900463223457,
+      "encoder_changed": true,
+      "attention_changed": true,
+      "classifier_changed": true,
+      "instance_head_changed": true
+    }
+  ],
+  "optimizer": {
+    "name": "AdamW",
+    "lr": 0.0001,
+    "weight_decay": 0.0001,
+    "gradient_clip": 10.0
+  },
+  "loss": {
+    "bag": "weighted CrossEntropy with WP50 row weights",
+    "instance": "per-Bag normalized BCEWithLogits with soft Polygon target and patch weights",
+    "total": "L_bag + instance_loss_weight * L_instance"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "architecture": "AuxMIL(TLSCandidateMIL binary + Linear(256,1) instance_head)",
+  "input_dim": 1536,
+  "hidden_dim": 256,
+  "attention_dim": 128,
+  "num_classes": 2,
+  "dropout": 0.1,
+  "arms": {
+    "BAG_ONLY_CONTROL": {
+      "instance_loss_weight": 0.0
+    },
+    "BAG_PLUS_INSTANCE": {
+      "instance_loss_weight": 0.1
+    }
+  },
+  "optimizer": {
+    "name": "AdamW",
+    "lr": 0.0001,
+    "weight_decay": 0.0001,
+    "gradient_clip": 10.0
+  },
+  "sampling": {
+    "base": "B6_wsi_balanced",
+    "weak_pool": "conservative_weak real_fcos_proposal",
+    "replacement_probability": 0.2,
+    "weak_sample_weight": 0.5,
+    "secondary_oversampling": false
+  },
+  "smoke": {
+    "batch_size": 64,
+    "seed": 42,
+    "optimizer_steps_per_arm": 1,
+    "full_training_started": false
+  },
+  "test_used": false,
+  "validation_loaded": false
+}
