@@ -1,0 +1,19 @@
+panel_path,item_type,slide_id,gt_id,candidate_id,failure_category,pixel_image_available,limitation
+pathology_review_panels/001_2020361-19-20_4.png,FN,2020361-19-20,4,,C_adequate_geometry_but_mil_rejects,1,genuine WSI crop and coordinate overlay
+pathology_review_panels/002_2027278-11-12_19.png,FN,2027278-11-12,19,,C_adequate_geometry_but_mil_rejects,1,genuine WSI crop and coordinate overlay
+pathology_review_panels/003_PA2015013-13-14_3.png,FN,PA2015013-13-14,3,,C_adequate_geometry_but_mil_rejects,1,genuine WSI crop and coordinate overlay
+pathology_review_panels/004_2020361-23-24_4.png,FN,2020361-23-24,4,,B_candidate_exists_insufficient_spatial_or_polygon_support,1,genuine WSI crop and coordinate overlay
+pathology_review_panels/005_2027278-11-12_3.png,FN,2027278-11-12,3,,B_candidate_exists_insufficient_spatial_or_polygon_support,1,genuine WSI crop and coordinate overlay
+pathology_review_panels/006_PA2015013-13-14_4.png,FN,PA2015013-13-14,4,,B_candidate_exists_insufficient_spatial_or_polygon_support,1,genuine WSI crop and coordinate overlay
+pathology_review_panels/007_2020361-21-22_2.png,FN,2020361-21-22,2,,A_no_usable_fcos_candidate,1,genuine WSI crop and coordinate overlay
+pathology_review_panels/008_2020361-23-24_0.png,FN,2020361-23-24,0,,A_no_usable_fcos_candidate,1,genuine WSI crop and coordinate overlay
+pathology_review_panels/009_PA2015013-13-14_9.png,FN,PA2015013-13-14,9,,A_no_usable_fcos_candidate,1,genuine WSI crop and coordinate overlay
+pathology_review_panels/010_PA2019820-05-06_13.png,FN,PA2019820-05-06,13,,D_mil_accepts_but_nms_or_matching_removes,1,genuine WSI crop and coordinate overlay
+pathology_review_panels/011_PA2026020-13-14_8.png,FN,PA2026020-13-14,8,,D_mil_accepts_but_nms_or_matching_removes,1,genuine WSI crop and coordinate overlay
+"pathology_review_panels/012_PA2115061,31+32,_6.png",FN,"PA2115061,31+32,",6,,D_mil_accepts_but_nms_or_matching_removes,0,coordinate overlay only; raw WSI image unavailable
+pathology_review_panels/013_PA2024727-21-22_39.png,FP,PA2024727-21-22,,39,C_roi_or_bag_overlaps_gt_without_center_match,1,genuine WSI crop and coordinate overlay
+pathology_review_panels/014_PA2024727-21-22_48.png,FP,PA2024727-21-22,,48,B_duplicate_or_nearby_already_matched_gt,1,genuine WSI crop and coordinate overlay
+pathology_review_panels/015_PA2225008-21-22_17.png,FP,PA2225008-21-22,,17,D_multi_gt_or_spatial_ambiguity,1,genuine WSI crop and coordinate overlay
+pathology_review_panels/016_PA2225008-21-22_24.png,FP,PA2225008-21-22,,24,D_multi_gt_or_spatial_ambiguity,1,genuine WSI crop and coordinate overlay
+pathology_review_panels/017_PA2225008-21-22_18.png,FP,PA2225008-21-22,,18,D_multi_gt_or_spatial_ambiguity,1,genuine WSI crop and coordinate overlay
+pathology_review_panels/018_PA2225008-21-22_10.png,FP,PA2225008-21-22,,10,D_multi_gt_or_spatial_ambiguity,1,genuine WSI crop and coordinate overlay

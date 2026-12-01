@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "checks": {
+    "validation_wsi_57": true,
+    "validation_gt_549": true,
+    "candidate_rows_1964": true,
+    "gt_summary_rows_549": true,
+    "wp50_final_tp_390": true,
+    "wp50_final_fp_473": true,
+    "wp50_final_fn_159": true,
+    "stage_proposal_miss_54": true,
+    "stage_binary_rejection_95": true,
+    "stage_dedup_matching_loss_10": true,
+    "prediction_keys_unique": true,
+    "test_not_used": true
+  },
+  "counts": {
+    "wsi": 57,
+    "gt": 549,
+    "candidates": 1964,
+    "relations": 2478,
+    "final_tp": 390,
+    "final_fp": 473,
+    "final_fn": 159
+  }
+}

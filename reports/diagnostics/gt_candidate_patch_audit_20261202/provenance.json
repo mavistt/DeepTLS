@@ -1,0 +1,89 @@
+{
+  "experiment": "TLS_GT_Candidate_Patch_MIL_End_to_End_Failure_Audit_20261202",
+  "branch": "diagnostics/gt-candidate-patch-audit-20261202",
+  "base_commit": "2afab8b5485dd78a79c1d4dd345275113d8d5383",
+  "split": "Split V2 Validation only",
+  "test_used": false,
+  "frozen_counts": {
+    "val_wsi": 57,
+    "val_gt": 549,
+    "frozen_candidates": 1964
+  },
+  "official_matching": "greedy score-ordered one-to-one center distance <= 2 x per-WSI patch size",
+  "wp50_workpoint": {
+    "ensemble": "mean of seed 42/43/44 candidate P(TLS)",
+    "threshold": 0.37,
+    "box_nms_iou": 0.5
+  },
+  "geometric_support": {
+    "h5_coords": "upper-left Level-0",
+    "patch_center": "upper-left + physical patch extent / 2",
+    "coverage": "union of patch footprints intersected with repaired Polygon; overlapping areas are not summed",
+    "historical_support_gate": {
+      "count": 3,
+      "ratio": 0.09090909090909091
+    }
+  },
+  "sensitivity": {
+    "executed": true,
+    "note": "inference-only on cached Validation Feature/Coordinates; exploratory and not promoted"
+  },
+  "raw_wsi_images": {
+    "found_count": 29,
+    "examples": [
+      "/data2/lyt/TLS_Detection_Starter/outputs/prepath/full/labeled_wsi_links/2020361-19-20.svs",
+      "/data2/lyt/TLS_Detection_Starter/outputs/prepath/full/labeled_wsi_links/2020361-21-22.svs",
+      "/data2/lyt/TLS_Detection_Starter/outputs/prepath/full/labeled_wsi_links/2020361-23-24.svs",
+      "/data2/lyt/TLS_Detection_Starter/outputs/prepath/full/labeled_wsi_links/2027278-11-12.svs",
+      "/data2/lyt/TLS_Detection_Starter/outputs/prepath/full/labeled_wsi_links/PA2015013-13-14.svs",
+      "/data2/lyt/TLS_Detection_Starter/outputs/prepath/full/labeled_wsi_links/PA2019433-29-30.svs",
+      "/data2/lyt/TLS_Detection_Starter/outputs/prepath/full/labeled_wsi_links/PA2019433-31-32.svs",
+      "/data2/lyt/TLS_Detection_Starter/outputs/prepath/full/labeled_wsi_links/PA2019820-05-06.svs",
+      "/data2/lyt/TLS_Detection_Starter/outputs/prepath/full/labeled_wsi_links/PA2019820-07-08.svs",
+      "/data2/lyt/TLS_Detection_Starter/outputs/prepath/full/labeled_wsi_links/PA2019820-09-10.svs",
+      "/data2/lyt/TLS_Detection_Starter/outputs/prepath/full/labeled_wsi_links/PA2021531-23-24.svs",
+      "/data2/lyt/TLS_Detection_Starter/outputs/prepath/full/labeled_wsi_links/PA2021531-25-26.svs",
+      "/data2/lyt/TLS_Detection_Starter/outputs/prepath/full/labeled_wsi_links/PA2021531-27-28.svs",
+      "/data2/lyt/TLS_Detection_Starter/outputs/prepath/full/labeled_wsi_links/PA2021964-21-22.svs",
+      "/data2/lyt/TLS_Detection_Starter/outputs/prepath/full/labeled_wsi_links/PA2021964-23.svs",
+      "/data2/lyt/TLS_Detection_Starter/outputs/prepath/full/labeled_wsi_links/PA2022038-19-20.svs",
+      "/data2/lyt/TLS_Detection_Starter/outputs/prepath/full/labeled_wsi_links/PA2024727-21-22.svs",
+      "/data2/lyt/TLS_Detection_Starter/outputs/prepath/full/labeled_wsi_links/PA2025739-17-18.svs",
+      "/data2/lyt/TLS_Detection_Starter/outputs/prepath/full/labeled_wsi_links/PA2026020-09-10.svs",
+      "/data2/lyt/TLS_Detection_Starter/outputs/prepath/full/labeled_wsi_links/PA2026020-13-14.svs"
+    ],
+    "panels_are_coordinate_only": false
+  },
+  "source_sha256": {
+    "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/route_a_candidate_finalization_20261130_v7/final_candidate_manifest.csv": "633b2ad396ab71620216f1d8cfad8c9f787059e63d3c2fecbfbffe22fc67952d",
+    "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/route_a_joint_fcos_20261129/checkpoints/best.pt": "3b6c5a6ac1b613660944634ba5465cf7d6223a329fc022bd6e955443497a0b76",
+    "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/route_a_candidate_finalization_20261130_v7/final_candidate_config.yaml": "dd70eb521c15c030ad9636cd69788c5436ea05e59a96061983a30b48f65e6320",
+    "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/split_v2_20261120/manifests/val.csv": "823236e4afe86fc412b964ee2602414b4b2b02a7af91cf79fe2d718bc27d53e2",
+    "/data2/lyt/TLS_Detection_Starter/DeepTLS-fcos-mainline/DeepTLS-fcos-route-b-abmil-20261130/reports/diagnostics/joint_fcos_e4_abmil_audit_20261130/candidate_audit.csv": "d40a7f537c938887f90580bece9267f34a81aebd5fe686963025c87068371640",
+    "/data2/lyt/TLS_Detection_Starter/DeepTLS-fcos-mainline/DeepTLS-fcos-route-b-abmil-20261130/reports/diagnostics/joint_fcos_e4_abmil_audit_20261130/config_and_hashes.json": "a013754d232aa0ab282c912357e295e51a1d0bcf2d612ccac9415a574e769a09",
+    "/data2/lyt/TLS_Detection_Starter/DeepTLS-fcos-mainline/DeepTLS-fcos-route-b-abmil-20261130/reports/experiments/weak_positive_iteration_20261201/model_index.json": "69f17fdc0ef82588a94a37a2da12749e94ca29c11db76200eb2a8501e7da79b2",
+    "/data2/lyt/TLS_Detection_Starter/DeepTLS-fcos-mainline/DeepTLS-fcos-route-b-abmil-20261130/reports/experiments/weak_positive_iteration_20261201/provenance.json": "232b0de9c9fa59e9bafdd0b315a1ec18061cb0a2f9929bd5c84b3606afe9dd34",
+    "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/tls_detection_iteration_20261130/B6_wsi_balanced/seed_42/validation_predictions.csv": "c40a426ff4c7f1dfc6fa86729b3dcf6ed79603d045e1880677f33a2925dc414d",
+    "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/tls_detection_iteration_20261130/B6_wsi_balanced/seed_43/validation_predictions.csv": "d1b4fb4a813b42767c67045c2f8eaca08190958a44624c6d370d9aa5acb7b03a",
+    "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/tls_detection_iteration_20261130/B6_wsi_balanced/seed_44/validation_predictions.csv": "b8978bbc881db640d2959674c6a2708f3f06786490bdf98e9fd4df54d477977e",
+    "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/weak_positive_iteration_20261201/WP50/seed_42/validation_predictions.csv": "b14101080ea0b79b777886c0b2a070aaf3adf74955bffcb82ba5d4b6467eac10",
+    "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/weak_positive_iteration_20261201/WP50/seed_43/validation_predictions.csv": "aa322f1013555db794a04f9f01994f813ca8970a39b2a495ffde8cc8572f8e2d",
+    "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/weak_positive_iteration_20261201/WP50/seed_44/validation_predictions.csv": "dee3d2a7504417186882d9776007c783246fa19ca0acd51cf4f524b50423108a",
+    "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/tls_detection_iteration_20261130/B6_wsi_balanced/seed_42/best.pt": "82235cf9a7fd36a01a301d563bd1a4576937f6fdcfdc3167f9809348af0d6778",
+    "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/tls_detection_iteration_20261130/B6_wsi_balanced/seed_43/best.pt": "786e194dcad1db8730790d06515832cfd746b177265fece0e2a5d71682d5514e",
+    "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/tls_detection_iteration_20261130/B6_wsi_balanced/seed_44/best.pt": "85d1fd7dfbd4ef4b214c18f8f598e5c38dc1a0ce8dbdd288d040de4a6704e2f5",
+    "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/weak_positive_iteration_20261201/WP50/seed_42/best.pt": "9e00ef445cd0cacc237c2f6bc1d9fd2a5dee547db0ac70401b35017cd3aad23e",
+    "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/weak_positive_iteration_20261201/WP50/seed_43/best.pt": "3ddee14b9291b515e07095038e96f18a51455b43fd26ebbcdafc2fc3809a64d1",
+    "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/weak_positive_iteration_20261201/WP50/seed_44/best.pt": "4eff823c498d8f48a7b27d7795e4b0ba924879b93279bb9d2688cab941dd6d0c",
+    "/data2/lyt/TLS_Detection_Starter/DeepTLS-fcos-mainline/DeepTLS-fcos-route-b-abmil-20261130/work/gt_candidate_patch_audit_20261202.py": "ab292fd0f1069152ea8a9689fe5684ef375d4edf734727cb7b14bc295b6549a9"
+  },
+  "runtime": {
+    "python": "/data2/lyt/TLS_Detection_Starter/.venv/bin/python",
+    "torch": "2.3.0+cu121",
+    "device": "cuda:6"
+  },
+  "output": "/data2/lyt/TLS_Detection_Starter/DeepTLS-fcos-mainline/DeepTLS-fcos-route-b-abmil-20261130/reports/diagnostics/gt_candidate_patch_audit_20261202",
+  "no_training": true,
+  "no_feature_extraction": true,
+  "runtime_seconds": 115.56371760368347
+}
