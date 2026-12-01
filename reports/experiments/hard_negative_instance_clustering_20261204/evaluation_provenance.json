@@ -1,0 +1,10 @@
+{
+  "validation_candidates": 1964,
+  "validation_wsi": 57,
+  "validation_gt": 549,
+  "fixed_threshold": 0.37,
+  "box_nms_iou": 0.5,
+  "pair_affinity_threshold": 0.5,
+  "test_used": false,
+  "polygon_iou_metrics": "NOT_COMPUTED_STOPPED_SCREENING"
+}

@@ -1,0 +1,9 @@
+{
+  "nodes": 2941,
+  "wsi": 195,
+  "pairs": 4187,
+  "positive_pairs": 3831,
+  "negative_pairs": 356,
+  "fit_wsi": 152,
+  "holdout_wsi": 39
+}

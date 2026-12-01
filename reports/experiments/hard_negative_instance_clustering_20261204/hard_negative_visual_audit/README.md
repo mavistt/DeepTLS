@@ -1,0 +1,1 @@
+These are coordinate-space audit panels, not raw WSI histology images. Gray outlines are Train XML GT polygons, orange points are Bag patch centers, and red outlines are candidate boxes. They are used to check geometric contamination before treating high-score candidates as hard negatives.

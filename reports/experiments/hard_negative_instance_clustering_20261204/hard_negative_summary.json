@@ -1,0 +1,18 @@
+{
+  "all_clean_background_rows": 2613,
+  "eligible_rows": 2613,
+  "quarantine_rows": 0,
+  "hard_rows": 523,
+  "semi_hard_rows": 784,
+  "random_rows": 1306,
+  "hard_definition": "global top 20% by mean WP50 Train-background P(TLS)",
+  "semi_hard_definition": "ranks 20%-50% by mean WP50 Train-background P(TLS)",
+  "sampling_definition": "WSI-balanced draw: 50% hard, 25% semi-hard, 25% random",
+  "source_models": {
+    "42": "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/weak_positive_iteration_20261201/WP50/seed_42/best.pt",
+    "43": "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/weak_positive_iteration_20261201/WP50/seed_43/best.pt",
+    "44": "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/weak_positive_iteration_20261201/WP50/seed_44/best.pt"
+  },
+  "source_split": "Train only",
+  "test_used": false
+}

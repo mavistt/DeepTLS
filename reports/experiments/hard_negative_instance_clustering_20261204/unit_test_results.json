@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "tests": {
+    "isolated_background_remains_fp": true,
+    "five_overlapping_background_candidates_dedup_to_one": true,
+    "adjacent_candidates_not_forced_by_box_overlap": true,
+    "empty_prediction": true,
+    "empty_gt_prediction_is_fp": true,
+    "high_score_offset_is_not_iou_tp": true
+  }
+}

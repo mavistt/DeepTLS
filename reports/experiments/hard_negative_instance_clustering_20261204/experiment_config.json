@@ -1,0 +1,52 @@
+{
+  "experiment": "TLS Hard Negative Mining + Instance-aware Clustering",
+  "date": "2026-12-04",
+  "branch": "experiments/hard-negative-instance-clustering-20261204",
+  "status": "SCREENING_STOPPED_AFTER_SEED42",
+  "stop_reason": "Hard Negative Seed 42 did not improve overall fixed-workpoint F1 or recall over WP50; Seed 43/44 were not started per the stopping rule.",
+  "validation": {
+    "split": "Split V2",
+    "wsi": 57,
+    "candidates": 1964,
+    "gt": 549,
+    "score_threshold": 0.37,
+    "box_nms_iou": 0.5,
+    "matching": "official center-based one-to-one matching"
+  },
+  "training": {
+    "completed_seeds": [
+      42
+    ],
+    "not_started_seeds": [
+      43,
+      44
+    ],
+    "epochs_control_seed42": 5,
+    "epochs_hard_negative_seed42": 2,
+    "learning_rate": 5e-05,
+    "weight_decay": 0.0001,
+    "batch_size": 64,
+    "gradient_clip": 10.0,
+    "hard_negative_sampling": "50% hard / 25% semi-hard / 25% random, WSI-balanced",
+    "hard_negative_pool": {
+      "eligible_rows": 2613,
+      "quarantine_rows": 0,
+      "hard_rows": 523,
+      "semi_hard_rows": 784,
+      "random_rows": 1306
+    }
+  },
+  "frozen_inputs": [
+    "FCOS E4",
+    "H-Optimus features",
+    "coordinates",
+    "candidate manifests",
+    "WP50 checkpoints"
+  ],
+  "test_used": false,
+  "polygon_metrics": "NOT_COMPUTED_STOPPED_SCREENING",
+  "checkpoint_outputs": {
+    "control_seed42": "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/hard_negative_instance_clustering_20261204/training/seed_42/CONTROL",
+    "hard_negative_seed42": "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/hard_negative_instance_clustering_20261204/training/seed_42/HARD_NEGATIVE"
+  }
+}

@@ -1,0 +1,220 @@
+{
+  "status": "SCREENING_STOPPED_AFTER_SEED42",
+  "reason": "Hard Negative Seed 42 did not improve overall fixed-workpoint F1/recall over WP50; remaining seeds were intentionally not started.",
+  "validation": {
+    "wsi": 57,
+    "candidates": 1964,
+    "gt": 549
+  },
+  "completed_seeds": [
+    42
+  ],
+  "not_started_seeds": [
+    43,
+    44
+  ],
+  "fixed_hard_nms": {
+    "WP50": {
+      "model": "WP50",
+      "method": "hard_nms",
+      "threshold": "0.37",
+      "n_fixed_predictions": "863",
+      "n_all_predictions_after_postprocess": "1543",
+      "tp_center": "390",
+      "fp_center": "473",
+      "fn_center": "159",
+      "precision_center": "0.4519119351100811",
+      "recall_center": "0.7103825136612022",
+      "f1_center": "0.5524079320113314",
+      "fp_per_wsi_center": "8.298245614035087",
+      "total_count_mae": "6.912280701754386",
+      "precision_box_iou50": "0.31402085747392816",
+      "recall_box_iou50": "0.4936247723132969",
+      "f1_box_iou50": "0.38385269121813037",
+      "precision_box_iou75": "0.06488991888760139",
+      "recall_box_iou75": "0.10200364298724955",
+      "f1_box_iou75": "0.07932011331444759",
+      "ap50_box": "0.23204018347937308",
+      "ap75_box": "0.014125262931047364",
+      "map50_95_box": "0.06134637295549591",
+      "polygon_iou_metrics": "NOT_COMPUTED_STOPPED_SCREENING"
+    },
+    "CONTROL_CONTINUATION": {
+      "model": "CONTROL_CONTINUATION",
+      "method": "hard_nms",
+      "threshold": "0.37",
+      "n_fixed_predictions": "851",
+      "n_all_predictions_after_postprocess": "1542",
+      "tp_center": "374",
+      "fp_center": "477",
+      "fn_center": "175",
+      "precision_center": "0.4394829612220917",
+      "recall_center": "0.6812386156648452",
+      "f1_center": "0.5342857142857144",
+      "fp_per_wsi_center": "8.368421052631579",
+      "total_count_mae": "6.631578947368421",
+      "precision_box_iou50": "0.30669800235017625",
+      "recall_box_iou50": "0.47540983606557374",
+      "f1_box_iou50": "0.37285714285714283",
+      "precision_box_iou75": "0.06345475910693302",
+      "recall_box_iou75": "0.09836065573770492",
+      "f1_box_iou75": "0.07714285714285714",
+      "ap50_box": "0.22246595420677714",
+      "ap75_box": "0.012743767401365722",
+      "map50_95_box": "0.05850044654321721",
+      "polygon_iou_metrics": "NOT_COMPUTED_STOPPED_SCREENING"
+    },
+    "HARD_NEGATIVE": {
+      "model": "HARD_NEGATIVE",
+      "method": "hard_nms",
+      "threshold": "0.37",
+      "n_fixed_predictions": "746",
+      "n_all_predictions_after_postprocess": "1541",
+      "tp_center": "353",
+      "fp_center": "393",
+      "fn_center": "196",
+      "precision_center": "0.47319034852546915",
+      "recall_center": "0.6429872495446266",
+      "f1_center": "0.5451737451737453",
+      "fp_per_wsi_center": "6.894736842105263",
+      "total_count_mae": "5.315789473684211",
+      "precision_box_iou50": "0.33378016085790885",
+      "recall_box_iou50": "0.453551912568306",
+      "f1_box_iou50": "0.3845559845559846",
+      "precision_box_iou75": "0.07238605898123325",
+      "recall_box_iou75": "0.09836065573770492",
+      "f1_box_iou75": "0.0833976833976834",
+      "ap50_box": "0.22587880754132536",
+      "ap75_box": "0.012680457286560542",
+      "map50_95_box": "0.05966440042282452",
+      "polygon_iou_metrics": "NOT_COMPUTED_STOPPED_SCREENING"
+    }
+  },
+  "history_best": {
+    "CONTROL_seed42": {
+      "arm": "CONTROL",
+      "seed": "42",
+      "epoch": "4",
+      "train_loss": "0.26295307504811455",
+      "selection_threshold": "0.25",
+      "selection_f1": "0.5298457411133468",
+      "selection_recall": "0.7194899817850637",
+      "selection_precision": "0.41932059447983017",
+      "fixed_0.37_f1": "0.5342857142857144",
+      "fixed_0.37_recall": "0.6812386156648452",
+      "fixed_0.37_precision": "0.4394829612220917",
+      "fixed_0.37_fp_per_wsi": "8.368421052631579",
+      "fixed_0.37_count_mae": "6.631578947368421",
+      "sampled_background_counts": "{\"control\": 1792}"
+    },
+    "HARD_NEGATIVE_seed42": {
+      "arm": "HARD_NEGATIVE",
+      "seed": "42",
+      "epoch": "1",
+      "train_loss": "0.4416509387748582",
+      "selection_threshold": "0.25",
+      "selection_f1": "0.5415512465373962",
+      "selection_recall": "0.7122040072859745",
+      "selection_precision": "0.43687150837988825",
+      "fixed_0.37_f1": "0.5451737451737453",
+      "fixed_0.37_recall": "0.6429872495446266",
+      "fixed_0.37_precision": "0.47319034852546915",
+      "fixed_0.37_fp_per_wsi": "6.894736842105263",
+      "fixed_0.37_count_mae": "5.315789473684211",
+      "sampled_background_counts": "{\"hard\": 904, \"random\": 442, \"semi_hard\": 446}"
+    }
+  },
+  "hard_pool": {
+    "all_clean_background_rows": 2613,
+    "eligible_rows": 2613,
+    "quarantine_rows": 0,
+    "hard_rows": 523,
+    "semi_hard_rows": 784,
+    "random_rows": 1306,
+    "hard_definition": "global top 20% by mean WP50 Train-background P(TLS)",
+    "semi_hard_definition": "ranks 20%-50% by mean WP50 Train-background P(TLS)",
+    "sampling_definition": "WSI-balanced draw: 50% hard, 25% semi-hard, 25% random",
+    "source_models": {
+      "42": "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/weak_positive_iteration_20261201/WP50/seed_42/best.pt",
+      "43": "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/weak_positive_iteration_20261201/WP50/seed_43/best.pt",
+      "44": "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/weak_positive_iteration_20261201/WP50/seed_44/best.pt"
+    },
+    "source_split": "Train only",
+    "test_used": false
+  },
+  "pair_affinity": {
+    "nodes": 2941,
+    "wsi": 195,
+    "pairs": 4187,
+    "positive_pairs": 3831,
+    "negative_pairs": 356,
+    "fit_wsi": 152,
+    "holdout_wsi": 39
+  },
+  "unit_tests": {
+    "status": "PASS",
+    "tests": {
+      "isolated_background_remains_fp": true,
+      "five_overlapping_background_candidates_dedup_to_one": true,
+      "adjacent_candidates_not_forced_by_box_overlap": true,
+      "empty_prediction": true,
+      "empty_gt_prediction_is_fp": true,
+      "high_score_offset_is_not_iou_tp": true
+    }
+  },
+  "test_used": false,
+  "feature_or_fcos_changed": false,
+  "polygon_iou_metrics": "NOT_COMPUTED_STOPPED_SCREENING",
+  "experiment_config": {
+    "experiment": "TLS Hard Negative Mining + Instance-aware Clustering",
+    "date": "2026-12-04",
+    "branch": "experiments/hard-negative-instance-clustering-20261204",
+    "status": "SCREENING_STOPPED_AFTER_SEED42",
+    "stop_reason": "Hard Negative Seed 42 did not improve overall fixed-workpoint F1 or recall over WP50; Seed 43/44 were not started per the stopping rule.",
+    "validation": {
+      "split": "Split V2",
+      "wsi": 57,
+      "candidates": 1964,
+      "gt": 549,
+      "score_threshold": 0.37,
+      "box_nms_iou": 0.5,
+      "matching": "official center-based one-to-one matching"
+    },
+    "training": {
+      "completed_seeds": [
+        42
+      ],
+      "not_started_seeds": [
+        43,
+        44
+      ],
+      "epochs_control_seed42": 5,
+      "epochs_hard_negative_seed42": 2,
+      "learning_rate": 5e-05,
+      "weight_decay": 0.0001,
+      "batch_size": 64,
+      "gradient_clip": 10.0,
+      "hard_negative_sampling": "50% hard / 25% semi-hard / 25% random, WSI-balanced",
+      "hard_negative_pool": {
+        "eligible_rows": 2613,
+        "quarantine_rows": 0,
+        "hard_rows": 523,
+        "semi_hard_rows": 784,
+        "random_rows": 1306
+      }
+    },
+    "frozen_inputs": [
+      "FCOS E4",
+      "H-Optimus features",
+      "coordinates",
+      "candidate manifests",
+      "WP50 checkpoints"
+    ],
+    "test_used": false,
+    "polygon_metrics": "NOT_COMPUTED_STOPPED_SCREENING",
+    "checkpoint_outputs": {
+      "control_seed42": "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/hard_negative_instance_clustering_20261204/training/seed_42/CONTROL",
+      "hard_negative_seed42": "/data2/lyt/TLS_Detection_Starter/experiments/fcos_adapter_repair_v1/hard_negative_instance_clustering_20261204/training/seed_42/HARD_NEGATIVE"
+    }
+  }
+}

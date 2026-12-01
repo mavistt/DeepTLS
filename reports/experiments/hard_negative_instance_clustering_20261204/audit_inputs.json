@@ -1,0 +1,28 @@
+{
+  "branch": "experiments/hard-negative-instance-clustering-20261204",
+  "required_missing": [],
+  "train_wsi": 195,
+  "val_wsi": 57,
+  "train_manifest_rows": 6769,
+  "train_supervised_rows": 5632,
+  "train_tls_rows": 3019,
+  "train_background_rows": 2613,
+  "wp50_weak_rows": 395,
+  "validation_candidates": 1964,
+  "validation_gt": 549,
+  "wp50_prediction_rows_per_seed": 1964,
+  "test_used": false,
+  "coordinate_system": "Level-0 H5 patch centers and Level-0 candidate boxes/GT polygons",
+  "checkpoint_hashes": {
+    "42": "9e00ef445cd0cacc237c2f6bc1d9fd2a5dee547db0ac70401b35017cd3aad23e",
+    "43": "3ddee14b9291b515e07095038e96f18a51455b43fd26ebbcdafc2fc3809a64d1",
+    "44": "4eff823c498d8f48a7b27d7795e4b0ba924879b93279bb9d2688cab941dd6d0c"
+  },
+  "manifest_hashes": {
+    "binary_train_manifest": "1d8d4721ada104510c991c1e28a36c11e10969cdde5b7abd1bf16e6d18d60a5d",
+    "weak_positive_manifest": "9b76fedd998290cb79e9a57b660c6aa3e8bb67834ba8261ef6cb504e0d3779ac",
+    "validation_candidate_manifest": "633b2ad396ab71620216f1d8cfad8c9f787059e63d3c2fecbfbffe22fc67952d"
+  },
+  "validation_precondition": "PASS",
+  "input_status": "PASS"
+}
